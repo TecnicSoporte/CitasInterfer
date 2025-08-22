@@ -1,0 +1,746 @@
+﻿@page "/formulario/{token}"
+@inject IFormularioGeneradoService FormularioService
+@inject IJSRuntime JSRuntime
+@layout PrintLayout
+
+<style>
+	.formulario-container {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 20px;
+		font-family: Arial, sans-serif;
+		background: white;
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
+	.header-wrapper {
+		position: relative;
+		margin-bottom: 30px;
+	}
+
+	.header-red-bar {
+		background: #c41e3a;
+		height: 80px;
+		display: flex;
+		align-items: center;
+		padding: 0 20px;
+		margin-bottom: 20px;
+	}
+
+	.logo-interfer {
+		padding: 8px 16px;
+		display: flex;
+		align-items: center;
+	}
+
+		.logo-interfer img {
+			height: 60px;
+			width: auto;
+		}
+
+	.numero-formulario {
+		position: absolute;
+		top: 20px;
+		right: 20px;
+		background: white;
+		color: #c41e3a;
+		padding: 8px 20px;
+		border-radius: 20px;
+		font-weight: bold;
+		font-size: 16px;
+		border: 2px solid #c41e3a;
+	}
+
+	.titulo-principal {
+		text-align: center;
+		font-size: 25px !important;
+		font-weight: bold;
+		color: #2d5016 !important;
+		margin: 30px 0;
+		font-family: initial !important;
+	}
+
+	.info-cliente {
+		margin-bottom: 25px;
+	}
+
+	.estimado-line {
+		color: #c41e3a;
+		font-weight: bold;
+		margin-bottom: 15px;
+		font-size: 16px;
+	}
+
+	.descripcion-text {
+		text-align: justify;
+		margin-bottom: 20px;
+		line-height: 1.5;
+	}
+
+	.datos-principales {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+		margin: 20px 0;
+	}
+
+	.dato-item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.dato-label {
+		font-weight: bold;
+		color: #c41e3a;
+	}
+
+	.dato-valor {
+		border: 2px solid #ccc;
+		padding: 5px 10px;
+		border-radius: 15px;
+		background: white;
+		min-width: 120px;
+		text-align: center;
+	}
+
+	.seccion-requisitos {
+		margin: 30px 0;
+	}
+
+	.titulo-seccion {
+		color: #2d5016;
+		font-weight: bold;
+		font-size: 18px;
+		margin-bottom: 15px;
+	}
+
+	.requisitos-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: 20px;
+		margin-bottom: 30px;
+	}
+
+	.requisito-columna h4 {
+		color: #c41e3a !important;
+		margin-bottom: 10px;
+		font-size: 14px !important;
+		font-family: initial !important;
+		font-weight: bolder !important;
+	}
+
+	.requisito-columna ol {
+		margin: 0;
+		padding-left: 20px;
+	}
+
+	.requisito-columna li {
+		margin-bottom: 5px;
+		font-size: 11px;
+	}
+
+	/* Hacer que la nota tenga el mismo estilo que los elementos de lista */
+	.requisito-columna p {
+		margin-bottom: 5px;
+		font-size: 11px;
+		line-height: 1.4;
+	}
+
+		.requisito-columna p strong {
+			font-weight: bold;
+			font-size: 11px;
+		}
+
+	.instrucciones-importantes {
+		margin: 20px 0;
+	}
+
+		.instrucciones-importantes ul {
+			margin: 10px 0;
+			padding-left: 20px;
+		}
+
+		.instrucciones-importantes li {
+			margin-bottom: 8px;
+		}
+
+	.highlight-text {
+		font-weight: bold;
+		text-decoration: underline;
+	}
+
+	.formas-pago {
+		margin: 20px 0;
+	}
+
+		.formas-pago ul {
+			margin: 10px 0;
+			padding-left: 20px;
+		}
+
+		.formas-pago li {
+			margin-bottom: 5px;
+		}
+
+	.firma-section {
+		text-align: center;
+		margin: 40px 0;
+	}
+
+	.firma-box {
+		border: 2px solid #c41e3a;
+		border-radius: 15px;
+		padding: 40px 20px;
+		margin: 20px auto;
+		max-width: 400px;
+		height: 160px; /* Aumentado de 120px a 160px */
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		position: relative;
+	}
+
+		.firma-box::before {
+			content: "";
+			position: absolute;
+			bottom: 40px; /* Volvemos al valor original */
+			left: 20px;
+			right: 20px;
+			height: 1px;
+			background-color: #c41e3a;
+		}
+
+	.firma-text {
+		font-size: 12px;
+		color: #666;
+		background: white;
+		padding: 0 10px;
+		position: relative;
+		z-index: 1;
+		bottom: -27px; /* Posicionar cerca de la línea */
+		left: 20%;
+		transform: translateX(-50%);
+		z-index: 1;
+	}
+
+	.nota-legal {
+		font-size: 10px;
+		font-style: italic;
+		color: #666;
+		text-align: center;
+		margin-top: 30px;
+		border-top: 1px solid #ddd;
+		padding-top: 15px;
+	}
+
+	.btn-imprimir {
+		background: #007bff;
+		color: white;
+		border: none;
+		padding: 12px 30px;
+		font-size: 16px;
+		border-radius: 5px;
+		cursor: pointer;
+		margin: 20px auto;
+		display: block;
+	}
+
+		.btn-imprimir:hover {
+			background: #0056b3;
+		}
+
+	.error-message {
+		text-align: center;
+		color: #dc3545;
+		font-size: 18px;
+		margin: 50px 0;
+	}
+
+	.loading {
+		text-align: center;
+		font-size: 18px;
+		margin: 50px 0;
+	}
+
+	/* Estilos para impresión */
+	@@media print {
+		* {
+			print-color-adjust: exact !important;
+			-webkit-print-color-adjust: exact !important;
+		}
+
+		.btn-imprimir {
+			display: none !important;
+		}
+
+		.formulario-container {
+			box-shadow: none;
+			margin: 0;
+			padding: 10px !important; /* Aumentar un poco */
+			font-size: 12px !important; /* Aumentar fuente base */
+			max-width: none;
+			width: 100%;
+		}
+
+		.header-red-bar {
+			background: #c41e3a !important;
+			height: 50px !important; /* Aumentar altura */
+			margin-bottom: 10px !important; /* Aumentar margen */
+		}
+
+		.logo-interfer {
+			padding: 5px 10px !important; /* Aumentar padding */
+		}
+
+		.logo-interfer img {
+			height: 40px !important; /* Aumentar logo */
+			width: auto;
+		}
+
+		.numero-formulario {
+			top: 8px !important;
+			right: 8px !important;
+			font-size: 12px !important;
+			padding: 4px 12px !important;
+		}
+
+		.titulo-principal {
+			font-size: 20px !important; /* Aumentar título */
+			margin: 12px 0 !important; /* Aumentar márgenes */
+		}
+
+		.estimado-line {
+			font-size: 13px !important;
+			margin-bottom: 8px !important;
+		}
+
+		.descripcion-text {
+			font-size: 11px !important;
+			margin-bottom: 10px !important;
+			line-height: 1.3 !important;
+		}
+		/* Compactar datos principales */
+		.datos-principales {
+			display: block !important;
+			margin: 6px 0 !important;
+			font-size: 0;
+			line-height: 0;
+		}
+
+		.dato-item {
+			display: inline-block !important;
+			vertical-align: middle !important;
+			margin-right: 15px !important;
+			font-size: 11px !important;
+			line-height: 1.3 !important;
+			white-space: nowrap !important;
+		}
+
+		.datos-primera-fila .dato-item:nth-child(1) {
+			width: 160px;
+		}
+
+		.datos-primera-fila .dato-item:nth-child(2) {
+			width: 180px;
+		}
+
+		.datos-primera-fila .dato-item:nth-child(3) {
+			width: 220px;
+		}
+
+		.datos-segunda-fila .dato-item {
+			width: 180px;
+		}
+
+		.datos-tercera-fila {
+			position: relative !important;
+			height: 25px !important;
+			margin: 8px 0 !important;
+		}
+
+		.datos-tercera-fila .dato-item:first-child {
+			display: inline-block !important;
+			width: 60% !important;
+			position: absolute !important;
+			left: 0 !important;
+			top: 0 !important;
+		}
+
+		.datos-tercera-fila .dato-item:last-child {
+			display: inline-block !important;
+			width: 35% !important;
+			position: absolute !important;
+			right: 0 !important;
+			top: 0 !important;
+			text-align: right !important;
+		}
+
+		.dato-label {
+			font-weight: bold !important;
+			color: #c41e3a !important;
+			font-size: 11px !important;
+			display: inline !important;
+			margin-right: 4px !important;
+		}
+
+		.dato-valor {
+			font-size: 10px !important;
+			padding: 3px 8px !important;
+			border: 1px solid #666 !important;
+			border-radius: 10px !important;
+			display: inline-block !important;
+			min-width: 70px !important;
+			text-align: center !important;
+			background: white !important;
+		}
+		/* Compactar secciones principales */
+		.seccion-requisitos {
+			margin: 8px 0 !important;
+		}
+
+		.titulo-seccion {
+			font-size: 13px !important;
+			margin-bottom: 8px !important;
+			color: #2d5016 !important;
+			font-weight: bold !important;
+		}
+
+		.requisitos-grid {
+			display: grid !important;
+			grid-template-columns: 1fr 1fr 1fr !important;
+			gap: 10px !important;
+			margin-bottom: 12px !important;
+		}
+
+		.requisito-columna h4 {
+			font-size: 10px !important;
+			margin-bottom: 5px !important;
+			color: #c41e3a !important;
+			font-family: initial !important;
+			line-height: 1.2 !important;
+		}
+
+		.requisito-columna ol {
+			margin: 0 !important;
+			padding-left: 15px !important;
+		}
+
+		.requisito-columna li {
+			font-size: 9px !important;
+			margin-bottom: 2px !important;
+			line-height: 1.2 !important;
+		}
+		/* Estilos de impresión para la nota */
+		.requisito-columna p {
+			font-size: 9px !important;
+			margin-bottom: 2px !important;
+			line-height: 1.2 !important;
+		}
+
+		.requisito-columna p strong {
+			font-size: 9px !important;
+			font-weight: bold !important;
+		}
+		/* Compactar instrucciones */
+		.instrucciones-importantes {
+			margin: 10px 0 !important;
+		}
+
+		.instrucciones-importantes ul {
+			margin: 5px 0 !important;
+			padding-left: 15px !important;
+		}
+
+		.instrucciones-importantes li {
+			font-size: 10px !important;
+			margin-bottom: 3px !important;
+			line-height: 1.3 !important;
+		}
+		/* Compactar formas de pago */
+		.formas-pago {
+			margin: 10px 0 !important;
+		}
+
+		.formas-pago ul {
+			margin: 5px 0 !important;
+			padding-left: 15px !important;
+		}
+
+		.formas-pago li {
+			font-size: 10px !important;
+			margin-bottom: 2px !important;
+		}
+		/* Compactar firma */
+		.firma-section {
+			margin: 15px 0 !important;
+		}
+
+		.firma-box {
+			padding: 30px 15px !important; /* Aumentado el padding */
+			height: 120px !important; /* Aumentado considerablemente de 70px a 120px */
+			margin: 15px auto !important; /* Aumentado margen */
+			border: 2px solid #c41e3a !important; /* Borde más grueso */
+			border-radius: 12px !important;
+			position: relative;
+			max-width: 400px !important; /* Aumentado el ancho máximo */
+		}
+
+		.firma-box::before {
+			content: "";
+			position: absolute;
+			bottom: 30px !important; /* Más espacio desde abajo */
+			left: 15px;
+			right: 15px;
+			height: 1px;
+			background-color: #c41e3a;
+		}
+
+		.firma-text {
+			font-size: 9px !important;
+			background: white;
+			padding: 0 8px !important;
+			position: absolute !important;
+			bottom: 1px !important; /* Posicionar cerca de la línea */
+			left: 50% !important;
+			transform: translateX(-50%) !important;
+			z-index: 1;
+		}
+		/* Compactar nota legal */
+		.nota-legal {
+			font-size: 8px !important;
+			margin-top: 10px !important;
+			padding-top: 8px !important;
+			border-top: 1px solid #ddd;
+		}
+
+		.highlight-text {
+			font-weight: bold !important;
+			text-decoration: underline !important;
+		}
+		/* Evitar saltos de página */
+		.seccion-requisitos,
+		.instrucciones-importantes,
+		.formas-pago,
+		.firma-section {
+			page-break-inside: avoid !important;
+		}
+		/* Ajustes adicionales para compactación extrema */
+		.info-cliente {
+			margin-bottom: 8px !important;
+		}
+
+		.header-wrapper {
+			margin-bottom: 8px !important;
+		}
+	}
+
+	@@media (max-width: 768px) {
+		.requisitos-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.datos-principales {
+			flex-direction: column;
+		}
+
+		.formulario-container {
+			padding: 10px;
+		}
+	}
+</style>
+
+<div class="formulario-container">
+	@if (isLoading)
+	{
+		<div class="loading">
+			<p>Cargando información de la cita...</p>
+		</div>
+	}
+	else if (formulario == null || !formulario.EsValido)
+	{
+		<div class="error-message">
+			<h3 class="titulo-elegante">Formulario no encontrado o expirado</h3>
+			<p>El enlace proporcionado no es válido o ha expirado.</p>
+		</div>
+	}
+	else
+	{
+		<div class="header-wrapper">
+			<div class="header-red-bar">
+				<div class="logo-interfer">
+					<img src="/images/Logo-Interfer-1.png" alt="Interfer" />
+				</div>
+			</div>
+			<div class="numero-formulario">
+				@formulario.Cita.Id.ToString("D6")
+			</div>
+		</div>
+
+		<h1 class="titulo-principal">Formulario de solicitud de cita</h1>
+
+		<div class="info-cliente">
+			<div class="estimado-line">
+				Estimado (a): @formulario.Cita.Cliente.Nombre
+			</div>
+
+			<div class="descripcion-text">
+				En atención a su solicitud realizada a través de nuestra página web para agendar una cita relacionada con el proceso de compra
+				de stands en INTERFER, le informamos que su solicitud ha sido registrada con los siguientes datos, conforme a la opción
+				seleccionada:
+			</div>
+
+			<div class="datos-principales datos-primera-fila">
+				<div class="dato-item">
+					<span class="dato-label">CUI:</span>
+					<div class="dato-valor">@(formulario.Cita.Cliente.Cui ?? "No proporcionado")</div>
+				</div>
+
+				<div class="dato-item">
+					<span class="dato-label">Fecha de cita:</span>
+					<div class="dato-valor">@formulario.Cita.HorarioVentanilla.Horario.Fecha.ToString("dddd dd/M/yyyy", new System.Globalization.CultureInfo("es-ES"))</div>
+				</div>
+
+				<div class="dato-item">
+					<span class="dato-label">Horario:</span>
+					<div class="dato-valor">@formulario.Cita.HorarioVentanilla.Horario.HoraInicio.ToString(@"h\:mm") horas (Formato de 24 horas.)</div>
+				</div>
+			</div>
+
+			<div class="datos-principales datos-segunda-fila">
+				<div class="dato-item">
+					<span class="dato-label">Ventanilla asignada:</span>
+					<div class="dato-valor">@formulario.Cita.HorarioVentanilla.Ventanilla.Numero</div>
+				</div>
+			</div>
+
+			<div class="datos-principales datos-tercera-fila">
+				<div class="dato-item">
+					<span class="dato-label">Dirección:</span>
+					<span>8a Calle 2-33 zona 9, Ciudad de Guatemala, ingreso por puerta No. 2.</span>
+				</div>
+
+				<div class="dato-item" style="margin-left: auto;">
+					<span class="dato-label">Fecha de solicitud:</span>
+					<span>@formulario.Cita.FechaCreacion.ToString("dd/M/yyyy HH:mm:ss")</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="seccion-requisitos">
+			<div class="titulo-seccion">Papelería requerida:</div>
+
+			<div class="requisitos-grid">
+				<div class="requisito-columna">
+					<h4 class="titulo-secundario">a. Arrendamiento a nombre de persona individual</h4>
+					<ol>
+						<li>Presentar este formulario de solicitud de arrendamiento impreso.</li>
+						<li>Copia de DPI.</li>
+						<li>Copia de RTU.</li>
+					</ol>
+				</div>
+
+				<div class="requisito-columna">
+					<h4 class="titulo-secundario">b. Arrendamiento a nombre de empresa</h4>
+					<ol>
+						<li>Presentar este formulario de solicitud de arrendamiento impreso.</li>
+						<li>Copia de DPI del propietario.</li>
+						<li>Copia de RTU de la empresa.</li>
+						<li>Copia de patente de empresa.</li>
+					</ol>
+					<p><strong>Nota:</strong> Con esta modalidad, el registro no se podrá realizar a nombre de la empresa en caso no coincida el nombre principal del RTU.</p>
+					<ol start="5" style="display: none;">
+					</ol>
+				</div>
+
+				<div class="requisito-columna">
+					<h4 class="titulo-secundario">c. Arrendamiento a nombre de sociedad</h4>
+					<ol>
+						<li>Presentar este formulario de solicitud de arrendamiento impreso.</li>
+						<li>Copia de DPI del representante legal.</li>
+						<li>Copia de RTU de la empresa.</li>
+						<li>Copia del acta de representación legal.</li>
+						<li>Copia de patente de sociedad y empresa.</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+
+		<div class="seccion-requisitos">
+			<div class="titulo-seccion">Formas de pago:</div>
+
+			<div class="requisitos-grid">
+				<div class="requisito-columna">
+					<h4 class="titulo-secundario">a. Efectivo</h4>
+				</div>
+
+				<div class="requisito-columna">
+					<h4 class="titulo-secundario">b. Tarjeta de crédito y/o débito</h4>
+					<ol>
+						<li>Se permite con una sola tarjeta el pago de arrendamiento.</li>
+						<li>Se permite con una sola tarjeta el pago de depósito liquidable.</li>
+					</ol>
+					<p><strong>Nota: </strong>Revisar previamente con su banco la autorización para realizar compras por montos mayores a lo autorizado.</p>
+					<ol start="5" style="display: none;">
+					</ol>
+				</div>
+
+				<div class="requisito-columna">
+					<h4 class="titulo-secundario">c. Cheque de Caja a nombre de: Comité Permanente de Exposiciones</h4>
+					<ol>
+						<p>1 Cheque de caja por arrendamiento.</p>
+						<p>1 Cheque de caja por depósito.</p>
+					</ol>
+					<p><strong>Nota: </strong>No se puede fraccionar.</p>
+					<ol start="5" style="display: none;">
+					</ol>
+							
+				</div>
+			</div>
+		</div>
+
+		<div class="instrucciones-importantes">
+			<ul>
+				<li>Deberá presentarse únicamente el día de su cita, <span class="highlight-text">15 minutos antes de la hora indicada.</span></li>
+				<li>En caso se presente 15 minutos después de la hora elegida, su cita será anulada y deberá agendar una nueva cita.</li>
+				<li>Este formulario es personal e intrasferible, toda gestión que no cumpla con todos los requisitos será rechazada sin excepción alguna.</li>
+			</ul>
+		</div>
+
+		<div class="firma-section">
+			<div class="firma-box">
+				<div class="firma-text">Firma o huella dactilar.</div>
+			</div>
+		</div>
+
+		<div class="nota-legal">
+			*Nota Legal: La alteración o falsificación de los datos del presente documento, constituye delito según Art, 321 y 325 del Código Penal de Guatemala Decreto No. 17-73*
+		</div>
+
+		<button class="btn-imprimir" @onclick="ImprimirFormulario">
+			🖨️ Imprimir Formulario
+		</button>
+	}
+</div>
+
+@code {
+	[Parameter] public string Token { get; set; } = string.Empty;
+
+	private FormularioGeneradoByTokenDto? formulario;
+	private bool isLoading = true;
+
+	protected override async Task OnInitializedAsync()
+	{
+		if (Guid.TryParse(Token, out Guid tokenGuid))
+		{
+			formulario = await FormularioService.ObtenerPorTokenAsync(tokenGuid);
+		}
+		isLoading = false;
+	}
+
+	private async Task ImprimirFormulario()
+	{
+		await JSRuntime.InvokeVoidAsync("window.print");
+	}
+}

@@ -1,0 +1,628 @@
+﻿@inject NavigationManager NavigationManager
+<div class="welcome-carousel-container">
+    <div class="carousel-wrapper">
+        <!-- Carrusel de imágenes -->
+        <div class="carousel">
+            @for (int i = 0; i < images.Length; i++)
+            {
+                int index = i;
+                <div class="carousel-slide @(currentSlide == index ? "active" : "")">
+                    <img src="@images[index]" alt="Imagen @(index + 1)" class="carousel-image" />
+                </div>
+            }
+        </div>
+
+        <!-- Logo de la empresa-->
+        <div class="company-logo-overlay">
+            <img src="/images/Logo 2025.png" alt="Logo Empresa" class="company-logo" />
+        </div>
+
+        <!-- Botón centrado entre logo y contenido -->
+        <div class="button-overlay">
+            <button class="btn btn-lg btn-dinamico-principal" @onclick="CrearCita">
+                <i class="fas fa-calendar-plus me-2"></i>
+                Crear Cita
+            </button>
+        </div>
+
+        <!-- Contenido superpuesto -->
+        <div class="carousel-overlay">
+            <div class="welcome-content">
+                <h1 class="welcome-title titulo-bienvenida">Donde la navidad inicia</h1>
+                <p class="welcome-subtitle">Para agendar una cita de adquisición de stand haga clic en el botón</p>
+            </div>
+        </div>
+
+        <!-- Indicadores del carrusel -->
+        <div class="carousel-indicators">
+            @for (int i = 0; i < images.Length; i++)
+            {
+                int index = i;
+                <button class="indicator @(currentSlide == index ? "active" : "")"
+                        @onclick="() => GoToSlide(index)">
+                </button>
+            }
+        </div>
+
+        <!-- Controles de navegación -->
+        <button class="carousel-control prev" @onclick="PrevSlide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-control next" @onclick="NextSlide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .welcome-carousel-container {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .carousel {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+    }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+    .carousel-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .company-logo-overlay {
+        position: absolute;
+        top: 25%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+    }
+
+    .company-logo {
+        height: 220px;
+        width: auto;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
+        display: block;
+        transition: all 0.3s ease;
+    }
+
+        .company-logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 6px 12px var(--color-morado-oscuro-institucional)) drop-shadow(0 3px 6px var(--color-morado-institucional));
+        }
+
+    .button-overlay {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .carousel-overlay {
+        position: absolute;
+        top: 62%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.65) 100%);
+        padding: 25px 30px;
+        z-index: 2;
+        min-height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 95%;
+        max-width: 600px;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .welcome-content {
+        text-align: center;
+        color: white;
+        max-width: 600px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .welcome-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        color: var(--color-amarillo-institucional);
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+
+        /*Eliminar recuadro blanco*/
+        border: none !important;
+        outline: none !important;
+        text-stroke: none !important;
+        -webkit-text-stroke: none !important;
+        text-outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 5px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        opacity: 0.98;
+        line-height: 1.4;
+        font-weight: 400;
+    }
+
+    .btn-dinamico-principal {
+        background: linear-gradient(45deg, var(--color-morado-institucional), var(--color-dorado-institucional));
+        border: none;
+        color: white;
+        padding: 14px 32px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+        .btn-dinamico-principal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(45deg, var(--color-dorado-institucional), var(--color-morado-institucional));
+        }
+
+    .carousel-indicators {
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 4;
+    }
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .indicator.active {
+            background: var(--color-dorado-institucional);
+            border-color: var(--color-dorado-institucional);
+            transform: scale(1.2);
+        }
+
+        .indicator:hover {
+            border-color: var(--color-amarillo-institucional);
+            background: rgba(233, 229, 79, 0.5);
+        }
+
+    .carousel-control {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(73, 42, 111, 0.8);
+        border: none;
+        color: white;
+        padding: 15px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 4;
+        font-size: 1.2rem;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .carousel-control:hover {
+            background: var(--color-morado-institucional);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(154, 43, 40, 0.4);
+        }
+
+        .carousel-control.prev {
+            left: 20px;
+        }
+
+        .carousel-control.next {
+            right: 20px;
+        }
+
+    /* RESPONSIVE DESIGN */
+
+    /* Tablets */
+    @@media (max-width: 1024px) {
+        .welcome-title {
+            font-size: 2.4rem;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+        }
+
+        .company-logo {
+            height: 200px;
+        }
+
+        .company-logo-overlay {
+            top: 28%;
+        }
+
+        .button-overlay {
+            top: 48%;
+        }
+
+        .carousel-overlay {
+            top: 65%;
+            padding: 20px 25px;
+        }
+    }
+
+    /* Tablets pequeñas y móviles grandes */
+    @@media (max-width: 768px) {
+        .company-logo-overlay {
+            top: 22%;
+            max-width: 90%;
+        }
+
+        .company-logo {
+            height: 180px;
+        }
+
+        .button-overlay {
+            top: 42%;
+        }
+
+        .carousel-overlay {
+            top: 58%;
+            padding: 20px 20px;
+            min-height: 120px;
+            width: 92%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-dinamico-principal {
+            padding: 12px 28px;
+            font-size: 1.05rem;
+            min-height: 50px;
+        }
+
+        .carousel-indicators {
+            bottom: 2px;
+            gap: 8px;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+        }
+
+        .carousel-control {
+            padding: 12px;
+            font-size: 1rem;
+            width: 44px;
+            height: 44px;
+        }
+
+            .carousel-control.prev {
+                left: 10px;
+            }
+
+            .carousel-control.next {
+                right: 10px;
+            }
+    }
+
+    /* Teléfonos medianos */
+    @@media (max-width: 480px) {
+        .company-logo-overlay {
+            top: 20%;
+            max-width: 85%;
+        }
+
+        .company-logo {
+            height: 160px;
+        }
+
+        .button-overlay {
+            top: 40%;
+        }
+
+        .carousel-overlay {
+            top: 55%;
+            padding: 18px 15px;
+            min-height: 110px;
+            width: 90%;
+        }
+
+        .welcome-title {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-subtitle {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .btn-dinamico-principal {
+            padding: 11px 24px;
+            font-size: 1rem;
+            min-height: 48px;
+        }
+
+        .carousel-control {
+            width: 40px;
+            height: 40px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+            .carousel-control.prev {
+                left: 8px;
+            }
+
+            .carousel-control.next {
+                right: 8px;
+            }
+    }
+
+    /* Móviles pequeños */
+    @@media (max-width: 360px) {
+        .company-logo-overlay {
+            top: 18%;
+            max-width: 80%;
+        }
+
+        .company-logo {
+            height: 140px;
+        }
+
+        .button-overlay {
+            top: 38%;
+        }
+
+        .carousel-overlay {
+            top: 52%;
+            padding: 16px 12px;
+            min-height: 100px;
+            width: 88%;
+        }
+
+        .welcome-title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .btn-dinamico-principal {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            min-height: 44px;
+        }
+
+        .carousel-control {
+            width: 36px;
+            height: 36px;
+            padding: 8px;
+            font-size: 0.8rem;
+        }
+
+            .carousel-control.prev {
+                left: 5px;
+            }
+
+            .carousel-control.next {
+                right: 5px;
+            }
+    }
+
+    /* Orientación horizontal en móviles */
+    @@media (max-height: 500px) and (orientation: landscape) {
+        .company-logo-overlay {
+            top: 15%;
+        }
+
+        .company-logo {
+            height: 120px;
+        }
+
+        .button-overlay {
+            top: 35%;
+        }
+
+        .carousel-overlay {
+            top: 50%;
+            padding: 12px 15px;
+            min-height: 80px;
+        }
+
+        .welcome-title {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .welcome-subtitle {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .btn-dinamico-principal {
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            min-height: 36px;
+        }
+
+        .carousel-indicators {
+            display: none;
+        }
+
+        .carousel-control {
+            width: 32px;
+            height: 32px;
+            padding: 6px;
+            font-size: 0.7rem;
+        }
+    }
+
+    /* Pantallas muy pequeñas */
+    @@media (max-width: 320px) {
+        .company-logo {
+            height: 120px;
+        }
+
+        .welcome-title {
+            font-size: 1.3rem;
+        }
+
+        .welcome-subtitle {
+            font-size: 0.85rem;
+        }
+
+        .btn-dinamico-principal {
+            padding: 9px 18px;
+            font-size: 0.85rem;
+            min-height: 42px;
+        }
+    }
+</style>
+
+@code {
+    private string[] images = {
+        "/images/Carousel/carousel-1.jpg",
+        "/images/Carousel/carousel-2.jpg",
+        "/images/Carousel/carousel-3.jpg",
+        "/images/Carousel/carousel-4.jpg"
+    };
+
+    private int currentSlide = 0;
+    private Timer? carouselTimer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Auto-avance del carrusel cada 5 segundos
+        carouselTimer = new Timer(async _ =>
+        {
+            await InvokeAsync(() =>
+            {
+                NextSlide();
+                StateHasChanged();
+            });
+        }, null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+    }
+
+    private void NextSlide()
+    {
+        currentSlide = (currentSlide + 1) % images.Length;
+    }
+
+    private void PrevSlide()
+    {
+        currentSlide = currentSlide == 0 ? images.Length - 1 : currentSlide - 1;
+    }
+
+    private void GoToSlide(int index)
+    {
+        currentSlide = index;
+        // Reiniciar el timer al hacer clic manual
+        ResetTimer();
+    }
+
+    private void CrearCita()
+    {
+        NavigationManager.NavigateTo("/crear-cita");
+    }
+
+    private void ResetTimer()
+    {
+        carouselTimer?.Dispose();
+        carouselTimer = new Timer(async _ =>
+        {
+            await InvokeAsync(() =>
+            {
+                NextSlide();
+                StateHasChanged();
+            });
+        }, null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+    }
+
+    public void Dispose()
+    {
+        carouselTimer?.Dispose();
+    }
+}

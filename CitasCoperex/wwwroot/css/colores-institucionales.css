@@ -1,0 +1,440 @@
+﻿/* ===== COLORES INSTITUCIONALES - SOBREESCRITURA BOOTSTRAP ===== */
+:root {
+    /* Definir colores institucionales */
+    --color-amarillo-institucional: #e9e54f;  /* Amarillo brillante */
+    --color-naranja-institucional: #f4b744;   /* Naranja dorado */
+    --color-morado-oscuro-institucional: #631915; /* Marrón muy oscuro */
+    --color-morado-institucional: #9a2b28;    /* Rojo oscuro/Granate */
+    --color-dorado-institucional: #f4b744;    /* Naranja dorado */
+    /* Variantes dinámicas basadas en la nueva paleta */
+    --color-morado-medio: #7a241f;
+    --color-amarillo-claro: #f0f26b;
+    /* DISTRIBUCIÓN ESTRATÉGICA DE COLORES */
+    --bs-primary: var(--color-morado-oscuro-institucional); /* Elementos principales */
+    --bs-primary-rgb: 99, 25, 21;
+    --bs-secondary: var(--color-dorado-institucional); /* Elementos secundarios */
+    --bs-secondary-rgb: 244, 183, 68;
+    --bs-success: var(--color-morado-institucional); /* Éxito/confirmación */
+    --bs-success-rgb: 154, 43, 40;
+    --bs-warning: var(--color-amarillo-institucional); /* Advertencias */
+    --bs-warning-rgb: 233, 229, 79;
+    --bs-info: var(--color-dorado-institucional); /* Información */
+    --bs-info-rgb: 244, 183, 68;
+    --bs-danger: var(--color-morado-institucional); /* Errores */
+    --bs-danger-rgb: 154, 43, 40;
+    /* Colores derivados de Bootstrap */
+    --bs-primary-text-emphasis: var(--color-morado-oscuro-institucional);
+    --bs-secondary-text-emphasis: var(--color-morado-institucional);
+    --bs-warning-text-emphasis: #9a9333;
+    --bs-info-text-emphasis: #c4961f;
+    --bs-danger-text-emphasis: var(--color-morado-institucional);
+    --bs-primary-bg-subtle: rgba(99, 25, 21, 0.1);
+    --bs-secondary-bg-subtle: rgba(154, 43, 40, 0.1);
+    --bs-warning-bg-subtle: rgba(233, 229, 79, 0.1);
+    --bs-info-bg-subtle: rgba(244, 183, 68, 0.1);
+    --bs-danger-bg-subtle: rgba(154, 43, 40, 0.1);
+    --bs-primary-border-subtle: rgba(99, 25, 21, 0.2);
+    --bs-secondary-border-subtle: rgba(154, 43, 40, 0.2);
+    --bs-warning-border-subtle: rgba(233, 229, 79, 0.2);
+    --bs-info-border-subtle: rgba(244, 183, 68, 0.2);
+    --bs-danger-border-subtle: rgba(154, 43, 40, 0.2);
+    /* Variables específicas para botones */
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--color-morado-institucional);
+    --bs-btn-hover-border-color: var(--color-morado-institucional);
+    --bs-btn-active-bg: var(--color-morado-institucional);
+    --bs-btn-active-border-color: var(--color-morado-institucional);
+}
+
+/* Variables específicas por tipo de botón */
+.btn-primary {
+    --bs-btn-bg: var(--color-morado-oscuro-institucional);
+    --bs-btn-border-color: var(--color-morado-oscuro-institucional);
+    --bs-btn-hover-bg: var(--color-morado-institucional);
+    --bs-btn-hover-border-color: var(--color-morado-institucional);
+    --bs-btn-active-bg: var(--color-morado-institucional);
+    --bs-btn-active-border-color: var(--color-morado-institucional);
+}
+
+.btn-warning {
+    --bs-btn-bg: var(--color-amarillo-institucional);
+    --bs-btn-border-color: var(--color-amarillo-institucional);
+    --bs-btn-hover-bg: var(--color-dorado-institucional);
+    --bs-btn-hover-border-color: var(--color-dorado-institucional);
+    --bs-btn-active-bg: var(--color-dorado-institucional);
+    --bs-btn-active-border-color: var(--color-dorado-institucional);
+}
+
+.btn-info {
+    --bs-btn-bg: var(--color-dorado-institucional);
+    --bs-btn-border-color: var(--color-dorado-institucional);
+    --bs-btn-hover-bg: var(--color-amarillo-institucional);
+    --bs-btn-hover-border-color: var(--color-amarillo-institucional);
+    --bs-btn-active-bg: var(--color-amarillo-institucional);
+    --bs-btn-active-border-color: var(--color-amarillo-institucional);
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--color-morado-institucional);
+    --bs-btn-border-color: var(--color-morado-institucional);
+    --bs-btn-hover-bg: #7a241f;
+    --bs-btn-hover-border-color: #7a241f;
+    --bs-btn-active-bg: #7a241f;
+    --bs-btn-active-border-color: #7a241f;
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--color-morado-institucional);
+    --bs-btn-border-color: var(--color-morado-institucional);
+    --bs-btn-hover-bg: var(--color-morado-oscuro-institucional);
+    --bs-btn-hover-border-color: var(--color-morado-oscuro-institucional);
+    --bs-btn-active-bg: var(--color-morado-oscuro-institucional);
+    --bs-btn-active-border-color: var(--color-morado-oscuro-institucional);
+}
+
+/* Hover states para botones */
+.btn-primary:hover {
+    background-color: var(--color-morado-institucional) !important;
+    border-color: var(--color-morado-institucional) !important;
+}
+
+.btn-warning:hover {
+    background-color: var(--color-dorado-institucional) !important;
+    border-color: var(--color-dorado-institucional) !important;
+    color: #212529 !important;
+}
+
+.btn-info:hover {
+    background-color: var(--color-amarillo-institucional) !important;
+    border-color: var(--color-amarillo-institucional) !important;
+    color: #212529 !important;
+}
+
+.btn-danger:hover {
+    background-color: #7a241f !important;
+    border-color: #7a241f !important;
+}
+
+/* Clases adicionales para uso directo */
+.text-institucional-amarillo {
+    color: var(--color-amarillo-institucional) !important;
+}
+
+.text-institucional-naranja {
+    color: var(--color-naranja-institucional) !important;
+}
+
+.text-institucional-morado {
+    color: var(--color-morado-institucional) !important;
+}
+
+.text-institucional-morado-oscuro {
+    color: var(--color-morado-oscuro-institucional) !important;
+}
+
+.text-institucional-dorado {
+    color: var(--color-dorado-institucional) !important;
+}
+
+.bg-institucional-amarillo {
+    background-color: var(--color-amarillo-institucional) !important;
+}
+
+.bg-institucional-naranja {
+    background-color: var(--color-naranja-institucional) !important;
+}
+
+.bg-institucional-morado {
+    background-color: var(--color-morado-institucional) !important;
+}
+
+.bg-institucional-morado-oscuro {
+    background-color: var(--color-morado-oscuro-institucional) !important;
+}
+
+.bg-institucional-dorado {
+    background-color: var(--color-dorado-institucional) !important;
+}
+
+/* GRADIENTES DINÁMICOS */
+.bg-gradient-institucional-primary {
+    background: linear-gradient(135deg, var(--color-morado-oscuro-institucional) 0%, var(--color-morado-institucional) 100%) !important;
+}
+
+.bg-gradient-institucional-warm {
+    background: linear-gradient(135deg, var(--color-naranja-institucional) 0%, var(--color-dorado-institucional) 100%) !important;
+}
+
+.bg-gradient-institucional-gold {
+    background: linear-gradient(135deg, var(--color-amarillo-institucional) 0%, var(--color-dorado-institucional) 100%) !important;
+}
+
+/* EFECTOS DINÁMICOS PARA CARDS Y ELEMENTOS */
+.card-header-dinamico {
+    background: var(--color-morado-oscuro-institucional) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+    .card-header-dinamico::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(233, 229, 79, 0.2), transparent);
+        animation: shimmer 3s infinite;
+    }
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* BOTONES DINÁMICOS */
+.btn-dinamico-principal {
+    background: linear-gradient(135deg, var(--color-morado-institucional), var(--color-dorado-institucional)) !important;
+    border: none !important;
+    color: white !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .btn-dinamico-principal:hover {
+        background: linear-gradient(135deg, var(--color-dorado-institucional), var(--color-amarillo-institucional)) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(244, 183, 68, 0.3) !important;
+        color: #212529 !important;
+    }
+
+.btn-dinamico-success {
+    background: var(--color-dorado-institucional) !important;
+    border-color: var(--color-dorado-institucional) !important;
+    color: #212529 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-dinamico-success::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-dinamico-success:hover::before {
+        left: 100%;
+    }
+
+    .btn-dinamico-success:hover {
+        background: var(--color-amarillo-institucional) !important;
+        border-color: var(--color-amarillo-institucional) !important;
+        transform: scale(1.05);
+    }
+
+/* PROGRESS BAR DINÁMICO */
+.progress-institucional .progress-bar {
+    background: linear-gradient(90deg, var(--color-amarillo-institucional), var(--color-dorado-institucional)) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+    .progress-institucional .progress-bar::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+        animation: progress-shine 2s infinite;
+    }
+
+@keyframes progress-shine {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ESTADOS DE BREADCRUMB */
+.breadcrumb-step-completed {
+    color: var(--color-dorado-institucional) !important;
+    text-decoration: none !important;
+}
+
+.breadcrumb-step-current {
+    color: var(--color-amarillo-institucional) !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+}
+
+.breadcrumb-step-future {
+    color: rgba(255, 255, 255, 0.5) !important;
+    cursor: not-allowed !important;
+    text-decoration: none !important;
+}
+
+/* Botones de fecha personalizados */
+.btn-outline-primary {
+    --bs-btn-color: var(--color-morado-oscuro-institucional);
+    --bs-btn-border-color: var(--color-morado-oscuro-institucional);
+    --bs-btn-hover-bg: var(--color-morado-oscuro-institucional);
+    --bs-btn-hover-border-color: var(--color-morado-oscuro-institucional);
+    --bs-btn-active-bg: var(--color-morado-oscuro-institucional);
+    --bs-btn-active-border-color: var(--color-morado-oscuro-institucional);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--color-morado-oscuro-institucional);
+    --bs-btn-border-color: var(--color-morado-oscuro-institucional);
+    --bs-btn-hover-bg: var(--color-morado-institucional);
+    --bs-btn-hover-border-color: var(--color-morado-institucional);
+    --bs-btn-active-bg: var(--color-morado-institucional);
+    --bs-btn-active-border-color: var(--color-morado-institucional);
+}
+
+.fecha-card:hover .text-institucional-morado {
+    color: var(--color-morado-institucional) !important;
+}
+
+.fecha-card:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(233, 229, 79, 0.15) !important;
+}
+
+/* ===== TIPOGRAFÍAS ESPECIALES ===== */
+/* Fuente Berkshire Swash para títulos decorativos */
+.font-berkshire {
+    font-family: 'Berkshire Swash', cursive !important;
+}
+
+.titulo-elegante {
+    font-family: 'Berkshire Swash', cursive !important;
+    color: var(--color-morado-institucional) !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.titulo-principal {
+    font-family: 'Berkshire Swash', cursive !important;
+    font-size: 2.5rem !important;
+    color: var(--color-morado-institucional) !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+}
+
+.titulo-secundario {
+    font-family: 'Berkshire Swash', cursive !important;
+    font-size: 1.8rem !important;
+    color: var(--color-dorado-institucional) !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.titulo-bienvenida {
+    font-family: 'Berkshire Swash', cursive !important;
+    font-size: 3rem;/* !important;*/
+    color: var(--color-amarillo-institucional) !important;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.texto-decorativo {
+    font-family: 'Berkshire Swash', cursive !important;
+    color: var(--color-naranja-institucional) !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Aplicar fuente Berkshire a elementos específicos de navegación */
+.navbar-brand .titulo-elegante {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Asegurar que los títulos tengan buena visibilidad en fondos oscuros */
+.titulo-elegante-blanco {
+    font-family: 'Berkshire Swash', cursive !important;
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Para títulos en modal headers */
+.modal-header .titulo-secundario {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Clases adicionales para mejorar la tipografía */
+.label-elegante {
+    font-family: 'Berkshire Swash', cursive !important;
+    font-size: 1.1rem !important;
+    color: var(--color-morado-institucional) !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.texto-enfasis {
+    font-family: 'Berkshire Swash', cursive !important;
+    font-weight: normal !important;
+}
+
+/* Para elementos importantes del breadcrumb */
+.breadcrumb .titulo-mini {
+    font-family: 'Berkshire Swash', cursive !important;
+    font-size: 0.9rem !important;
+}
+
+
+
+/* ===== TÍTULOS BLANCOS EN HEADERS ===== */
+
+/* Títulos blancos en headers principales con fondo oscuro */
+.card-header .titulo-elegante {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.card-header .titulo-secundario {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Para modal headers también */
+.modal-header .titulo-elegante,
+.modal-header .titulo-secundario {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ===== MODAL DE CONFIRMACIÓN - HEADERS CON GRADIENTE ===== */
+
+/* Cambiar fondo de card headers en modales a gradiente institucional */
+.modal-body .card-header.bg-light {
+    background: linear-gradient(135deg, var(--color-morado-oscuro-institucional) 0%, var(--color-morado-institucional) 100%) !important;
+    color: white !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+    /* Títulos blancos en card headers del modal */
+    .modal-body .card-header.bg-light .titulo-secundario {
+        color: #ffffff !important;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2) !important;
+        font-weight: bold !important;
+    }
+
+    /* Iconos también en blanco en card headers del modal */
+    .modal-body .card-header.bg-light i {
+        color: #ffffff !important;
+    }

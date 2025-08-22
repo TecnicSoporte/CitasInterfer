@@ -1,0 +1,1049 @@
+﻿@page "/crear-cita"
+@inject IDisponibilidadHorarioService DisponibilidadService
+@inject ICitaCompletaService CitaCompletaService
+@inject ICuiValidator CuiValidator
+@inject IJSRuntime JSRuntime
+@implements IAsyncDisposable
+
+<PageTitle>Nueva Cita</PageTitle>
+
+<div class="container-fluid py-5 bg-light min-vh-100">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-xl-8 col-lg-10">
+				<div class="card shadow-lg border-0 rounded-3">
+					<div class="card-header bg-gradient-institucional-primary text-white py-4">
+						<div class="d-flex align-items-center">
+							<i class="fas fa-calendar-alt fa-2x me-3"></i>
+							<div class="flex-grow-1">
+								<h3 class="mb-1 fw-bold text-white">
+									@if (currentStep == Step.Inicial)
+									{
+										<span class="d-flex justify-content-between align-items-center w-100">
+											<span class="titulo-elegante">Generar Nueva Cita</span>
+											<img src="/images/Logo 2025.png" alt="Logo 2025" style="height: 60px;" />
+										</span>
+									}
+									else if (currentStep == Step.SeleccionarFecha)
+									{
+										<span class="d-flex justify-content-between align-items-center w-100">
+											<span class="titulo-elegante">Seleccionar Fecha</span>
+											<img src="/images/Logo 2025.png" alt="Logo 2025" style="height: 60px;" />
+										</span>
+									}
+									else if (currentStep == Step.SeleccionarHorario)
+									{
+										<span class="d-flex justify-content-between align-items-center w-100">
+											<span class="titulo-elegante">Seleccionar Horario</span>
+											<img src="/images/Logo 2025.png" alt="Logo 2025" style="height: 60px;" />
+										</span>
+
+									}
+									else if (currentStep == Step.DatosCliente)
+									{
+										<span class="d-flex justify-content-between align-items-center w-100">
+											<span class="titulo-elegante">Datos del Cliente</span>
+											<img src="/images/Logo 2025.png" alt="Logo 2025" style="height: 60px;" />
+										</span>
+									}
+									else if (currentStep == Step.Confirmacion)
+									{
+										<span class="d-flex justify-content-between align-items-center w-100">
+											<span class="titulo-elegante">Cita Creada</span>
+											<img src="/images/Logo 2025.png" alt="Logo 2025" style="height: 60px;" />
+										</span>
+									}
+								</h3>
+								<p class="mb-0 text-white-50">
+									@if (currentStep == Step.SeleccionarFecha)
+									{
+										<span>Paso 1 de 3</span>
+									}
+									else if (currentStep == Step.SeleccionarHorario)
+									{
+										<span>Paso 2 de 3</span>
+									}
+									else if (currentStep == Step.DatosCliente)
+									{
+										<span>Paso 3 de 3</span>
+									}
+								</p>
+							</div>
+						</div>
+
+						<!-- Barra de progreso -->
+						@if (currentStep != Step.Inicial && currentStep != Step.Confirmacion)
+						{
+							<div class="progress progress-institucional mt-3" style="height: 6px;">
+								<div class="progress-bar bg-warning" role="progressbar"
+									 style="width: @GetProgressPercentage()%"
+									 aria-valuenow="@GetProgressValue()"
+									 aria-valuemin="0"
+									 aria-valuemax="100"></div>
+							</div>
+						}
+
+						<!-- Breadcrumb -->
+						@if (currentStep != Step.Inicial && currentStep != Step.Confirmacion)
+						{
+							<nav aria-label="breadcrumb" class="mt-3">
+								<ol class="breadcrumb mb-0 bg-transparent p-0">
+									<li class="breadcrumb-item">
+										<button type="button" class="btn btn-link breadcrumb-step-completed p-0" @onclick="() => VolverA(Step.SeleccionarFecha)">
+											<i class="fas fa-calendar me-1"></i>Fecha
+										</button>
+									</li>
+									@if (currentStep >= Step.SeleccionarHorario)
+									{
+										<li class="breadcrumb-item">
+											<button type="button" class="btn btn-link @(currentStep == Step.SeleccionarHorario ? "breadcrumb-step-current" : "breadcrumb-step-completed") p-0" @onclick="() => VolverA(Step.SeleccionarHorario)">
+												<i class="fas fa-clock me-1"></i>Horario
+											</button>
+										</li>
+									}
+									@if (currentStep >= Step.DatosCliente)
+									{
+										<li class="breadcrumb-item @(currentStep == Step.DatosCliente ? "active" : "")">
+											<span class="@(currentStep == Step.DatosCliente ? "breadcrumb-step-current" : "breadcrumb-step-completed")">
+												<i class="fas fa-user me-1"></i>Confirmación
+											</span>
+										</li>
+									}
+								</ol>
+							</nav>
+						}
+					</div>
+
+					<div class="card-body p-4">
+						@if (loading)
+						{
+							<div class="text-center py-5">
+								<div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+									<span class="visually-hidden">Cargando...</span>
+								</div>
+								<p class="mt-3 text-muted">Generando cita, no actualice la página...</p>
+							</div>
+						}
+						else if (!string.IsNullOrEmpty(errorMessage))
+						{
+							<div class="alert alert-danger border-0 shadow-sm">
+								<i class="fas fa-exclamation-triangle me-2"></i>
+								@errorMessage
+							</div>
+						}
+						else
+						{
+							@if (currentStep == Step.Inicial)
+							{
+								<div class="text-center py-5">
+									<div class="mb-4">
+										<i class="fas fa-calendar-plus fa-4x text-primary mb-3"></i>
+										<h4 class="text-dark titulo-elegante">¿Desea generar una nueva cita?</h4>
+										<p class="text-muted">Programe su cita para obtener un espacio en <strong class="texto-enfasis">Interfer</strong></p>
+									</div>
+									<button class="btn btn-dinamico-principal btn-lg px-5 py-3 rounded-pill shadow" @onclick="IniciarProceso">
+										<i class="fas fa-calendar-plus me-2"></i> Generar Nueva Cita
+									</button>
+								</div>
+							}
+							else if (currentStep == Step.SeleccionarFecha)
+							{
+								<div class="mb-4">
+									<h5 class="titulo-fecha-corinto mb-2">
+										<i class="fas fa-calendar-day me-2"></i>
+										Seleccione una fecha disponible
+									</h5>
+									<p class="text-muted">Escoja el día que mejor se adapte a su horario</p>
+								</div>
+
+								@if (fechasDisponibles?.Any() == true)
+								{
+									<div class="row g-3">
+										@foreach (DateOnly fecha in fechasDisponibles)
+										{
+											var fechaDeshabilitada = fechasNoDisponibles.Contains(fecha.ToString("yyyy-MM-dd"));
+											<div class="col-lg-4 col-md-6">
+												<button class="btn @(fechaDeshabilitada ? "btn-outline-secondary" : "btn-outline-warning") w-100 p-4 rounded-3 shadow-sm position-relative fecha-card"
+														@onclick="() => SeleccionarFecha(fecha)"
+														disabled="@fechaDeshabilitada">
+													<div class="d-flex flex-column align-items-center">
+														<div class="fw-bold fs-6 text-capitalize mb-1 @(fechaDeshabilitada ? "text-muted" : "text-institucional-morado")">@fecha.ToString("dddd")</div>
+														<div class="fs-5 fw-bold @(fechaDeshabilitada ? "text-muted" : "text-institucional-morado")">@fecha.ToString("dd")</div>
+														<div class="fw-bold fs-6 text-capitalize mb-1 @(fechaDeshabilitada ? "text-muted" : "text-institucional-morado")">@fecha.ToString("MMM yyyy")</div>
+														@if (fechaDeshabilitada)
+														{
+															<small class="text-danger">No disponible</small>
+														}
+													</div>
+												</button>
+											</div>
+										}
+									</div>
+								}
+								else
+								{
+									<div class="alert alert-info border-0 shadow-sm">
+										<i class="fas fa-info-circle me-2"></i>
+										No hay fechas disponibles en este momento.
+									</div>
+								}
+							}
+							else if (currentStep == Step.SeleccionarHorario)
+							{
+								<div class="mb-4">
+									<h5 class="titulo-fecha-corinto mb-2">
+										<i class="fas fa-clock me-2"></i>
+										Horarios disponibles
+									</h5>
+									<div class="alert alert-light border border-primary text-center">
+										<i class="fas fa-calendar-day me-2 text-primary"></i>
+										<strong>Fecha seleccionada:</strong> @fechaSeleccionada?.ToString("dddd, dd/MM/yyyy")
+									</div>
+								</div>
+
+								@if (horariosDisponibles?.Any() == true)
+								{
+									<div class="row g-3">
+										@foreach (HorarioDisponibleDto horario in horariosDisponibles)
+										{
+											var horarioDeshabilitado = horariosNoDisponibles.Contains(horario.IdHorario);
+											var ventanillasActualizadas = ventanillasActualizadasPorHorario.ContainsKey(horario.IdHorario)
+											? ventanillasActualizadasPorHorario[horario.IdHorario]
+											: horario.VentanillasDisponibles;
+
+											<div class="col-lg-6">
+												<button class="btn @(horarioDeshabilitado ? "btn-outline-secondary" : "btn-outline-warning") w-100 p-4 rounded-3 shadow-sm horario-card"
+														@onclick="() => SeleccionarHorario(horario)"
+														disabled="@horarioDeshabilitado">
+													<div class="d-flex justify-content-between align-items-center">
+														<div>
+															<div class="fw-bold fs-5 @(horarioDeshabilitado ? "text-muted" : "text-success")">
+																<i class="fas fa-clock me-2"></i>
+																@horario.HoraInicio.ToString("HH:mm") - @horario.HoraFin.ToString("HH:mm")
+															</div>
+															<small class="@(horarioDeshabilitado ? "text-muted" : "text-muted")">
+																<i class="fas fa-door-open me-1"></i>
+																@if (horarioDeshabilitado)
+																{
+																	<span class="text-danger">No disponible</span>
+																}
+																else
+																{
+																	<span>@ventanillasActualizadas ventanilla(s) disponible(s)</span>
+																}
+															</small>
+														</div>
+														<i class="fas fa-arrow-right @(horarioDeshabilitado ? "text-muted" : "text-success")"></i>
+													</div>
+												</button>
+											</div>
+										}
+									</div>
+								}
+								else
+								{
+									<div class="alert alert-warning border-0 shadow-sm">
+										<i class="fas fa-exclamation-triangle me-2"></i>
+										No hay horarios disponibles para esta fecha.
+									</div>
+								}
+							}
+							else if (currentStep == Step.DatosCliente)
+							{
+								<div class="mb-4">
+									<div class="alert alert-primary border-0 shadow-sm">
+										<h6 class="titulo-fecha-corinto mb-3">
+											<i class="fas fa-check-circle me-2"></i>
+											Resumen de su cita
+										</h6>
+										<div class="row">
+											<div class="col-md-6">
+												<strong><i class="fas fa-calendar me-2"></i>Fecha:</strong>
+												@fechaSeleccionada?.ToString("dddd, dd/MM/yyyy")
+											</div>
+											<div class="col-md-6">
+												<strong><i class="fas fa-clock me-2"></i>Horario:</strong>
+												@horarioSeleccionado?.HoraInicio.ToString("HH:mm") - @horarioSeleccionado?.HoraFin.ToString("HH:mm")
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<EditForm Model="citaModel" OnValidSubmit="CrearCita">
+									<DataAnnotationsValidator />
+									<ValidationSummary class="alert alert-danger border-0 shadow-sm" />
+
+									<div class="row g-3">
+										<div class="col-12">
+											<label class="form-label fw-bold">
+												<i class="fas fa-user me-2 text-primary"></i>
+												Nombre completo
+											</label>
+											<InputText @bind-Value="citaModel.NombreCliente"
+													   class="form-control form-control-lg rounded-3"
+													   placeholder="Ingrese su nombre completo" />
+											<ValidationMessage For="() => citaModel.NombreCliente" class="text-danger small mt-1" />
+										</div>
+
+										<div class="col-md-6">
+											<label class="form-label fw-bold">
+												<i class="fas fa-phone me-2 text-success"></i>
+												Teléfono (sin espacios ni guiones)
+											</label>
+											<InputText @bind-Value="citaModel.TelefonoCliente"
+													   class="form-control form-control-lg rounded-3"
+													   placeholder="Ingrese su teléfono (8 dígitos)"
+													   maxlength="8"
+													   @oninput="LimpiarTelefono" />
+											<ValidationMessage For="() => citaModel.TelefonoCliente" class="text-danger small mt-1" />
+										</div>
+
+										<div class="col-md-6">
+											<label class="form-label fw-bold">
+												<i class="fas fa-id-card me-2 text-info"></i>
+												CUI (sin espacios ni guiones)
+											</label>
+											<div class="position-relative">
+												<InputText @bind-Value="citaModel.Cui"
+														   class="@($"form-control form-control-lg rounded-3 {GetCuiValidationClass()}")"
+														   placeholder="1821567890101"
+														   maxlength="13"
+														   @oninput="LimpiarCui" />
+												@if (!string.IsNullOrEmpty(citaModel.Cui) && citaModel.Cui.Length == 13)
+												{
+													<div class="position-absolute top-50 end-0 translate-middle-y me-3">
+														@if (EsCuiValido())
+														{
+															<i class="fas fa-check-circle text-success" title="CUI válido"></i>
+														}
+														else
+														{
+															<i class="fas fa-times-circle text-danger" title="CUI inválido"></i>
+														}
+													</div>
+												}
+											</div>
+											<ValidationMessage For="() => citaModel.Cui" class="text-danger small mt-1" />
+											@if (!string.IsNullOrEmpty(citaModel.Cui) && citaModel.Cui.Length == 13)
+											{
+												var cuiInfo = ObtenerInformacionCui();
+												@if (cuiInfo != null && cuiInfo.EsValido)
+												{
+													<small class="text-success mt-1 d-block">
+														<i class="fas fa-map-marker-alt me-1"></i>
+														Departamento: @cuiInfo.NombreDepartamento
+													</small>
+												}
+												else if (cuiInfo != null && !string.IsNullOrEmpty(cuiInfo.MensajeError))
+												{
+													<small class="text-danger mt-1 d-block">
+														<i class="fas fa-exclamation-triangle me-1"></i>
+														@cuiInfo.MensajeError
+													</small>
+												}
+											}
+										</div>
+
+										<!-- Email - Campo Principal -->
+										<div class="col-md-6">
+											<label class="form-label fw-bold">
+												<i class="fas fa-envelope me-2 text-info"></i>
+												Email
+											</label>
+											<InputText @bind-Value="citaModel.EmailCliente"
+													   type="email"
+													   class="form-control form-control-lg rounded-3"
+													   placeholder="ejemplo@correo.com"
+													   @oninput="OnEmailChange" />
+											<ValidationMessage For="() => citaModel.EmailCliente" class="text-danger small mt-1" />
+										</div>
+
+										<!-- Email - Campo de Confirmación -->
+										<div class="col-md-6">
+											<label class="form-label fw-bold">
+												<i class="fas fa-envelope-open me-2 text-info"></i>
+												Confirmar Email
+											</label>
+											<InputText @bind-Value="citaModel.ConfirmarEmailCliente"
+													   type="email"
+													   class="form-control form-control-lg rounded-3"
+													   placeholder="Confirme su email"
+													   @oninput="OnConfirmarEmailChange" />
+											<ValidationMessage For="() => citaModel.ConfirmarEmailCliente" class="text-danger small mt-1" />
+
+											<!-- Solo mostrar mensaje cuando no coinciden y ambos campos tienen contenido -->
+											@if (MostrarErrorEmails())
+											{
+												<small class="text-danger mt-1 d-block">
+													<i class="fas fa-exclamation-triangle me-1"></i>
+													Los correos electrónicos no coinciden
+												</small>
+											}
+										</div>
+										<div class="note-danger">
+											<strong>Nota importante</strong>
+											<p>La persona que realizó el registro será la autorizada para realizar la gestión de la compra de stand, deberá contar con la papelería requerida y forma de pago autorizada (la papelería requerida y la forma de pago se detallan en el formulario que llegará a su correo).</p>
+										</div>
+									</div>
+
+									<div class="d-grid mt-4">
+										<button type="button" class="btn btn-dinamico-success btn-lg py-3 rounded-pill shadow"
+												disabled="@(loading || !FormularioValido())"
+												@onclick="MostrarModalConfirmacion">
+											@if (loading)
+											{
+												<span class="spinner-border spinner-border-sm me-2"></span>
+											}
+											<i class="fas fa-check-circle me-2"></i> Confirmar Cita
+										</button>
+									</div>
+								</EditForm>
+							}
+							else if (currentStep == Step.Confirmacion)
+							{
+								<div class="text-center py-4">
+									<div class="mb-4">
+										<i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+										<div class="alert alert-success border-0 shadow-lg">
+											<h4 class="mb-0 titulo-elegante">¡Cita creada exitosamente!</h4>
+											<p class="mb-0 mt-2">Su cita ha sido agendada correctamente.</p>
+											<p class="mb-0 mt-2">Revise su correo electrónico para imprimir el formulario que debe presentar el día de su cita.</p>
+											<p class="mb-0 mt-2">Si es necesario, también revise la bandeja de spam.</p>
+										</div>
+									</div>
+
+									@if (citaCreada != null)
+									{
+										<div class="card border-success shadow-sm mb-4">
+											<div class="card-header bg-success text-white">
+												<h6 class="mb-0 titulo-secundario d-flex align-items-center">
+													<img src="/images/Logo 2025.png" alt="Logo 2025" class="me-2" style="height: 24px;" />
+													Detalles de su cita
+												</h6>
+											</div>
+											<div class="card-body">
+												<div class="row text-start">
+													<div class="col-md-6 mb-2">
+														<strong><i class="fas fa-user me-2 text-primary"></i>Cliente:</strong><br>
+														<span class="text-muted">@citaCreada.Cliente?.Nombre</span>
+													</div>
+													<div class="col-md-6 mb-2">
+														<strong><i class="fas fa-calendar me-2 text-primary"></i>Fecha:</strong><br>
+														<span class="text-muted">@citaCreada.HorarioVentanilla?.Horario?.Fecha.ToString("dddd, dd/MM/yyyy")</span>
+													</div>
+													<div class="col-md-6 mb-2">
+														<strong><i class="fas fa-clock me-2 text-primary"></i>Horario:</strong><br>
+														<span class="text-muted">@citaCreada.HorarioVentanilla?.Horario?.HoraInicio.ToString("HH:mm") - @citaCreada.HorarioVentanilla?.Horario?.HoraFin.ToString("HH:mm")</span>
+													</div>
+													<div class="col-md-6 mb-2">
+														<strong><i class="fas fa-door-open me-2 text-primary"></i>Ventanilla:</strong><br>
+														<span class="text-muted">Número @citaCreada.HorarioVentanilla?.Ventanilla?.Numero</span>
+													</div>
+													@if (!string.IsNullOrEmpty(citaCreada.Observaciones))
+													{
+														<div class="col-12 mt-2">
+															<strong><i class="fas fa-clipboard me-2 text-primary"></i>Observaciones:</strong><br>
+															<span class="text-muted">@citaCreada.Observaciones</span>
+														</div>
+													}
+													@if (!string.IsNullOrEmpty(citaCreada.Cliente?.Telefono))
+													{
+														<div class="col-md-6 mt-2">
+															<strong><i class="fas fa-phone me-2 text-primary"></i>Teléfono:</strong><br>
+															<span class="text-muted">@citaCreada.Cliente.Telefono</span>
+														</div>
+													}
+													@if (!string.IsNullOrEmpty(citaCreada.Cliente?.Email))
+													{
+														<div class="col-md-6 mt-2">
+															<strong><i class="fas fa-envelope me-2 text-primary"></i>Email:</strong><br>
+															<span class="text-muted">@citaCreada.Cliente.Email</span>
+														</div>
+													}
+												</div>
+											</div>
+										</div>
+									}
+
+									<div class="text-center mt-4">
+										<img src="/images/Logo 2025.png" alt="Logo 2025" class="img-fluid" style="max-height: 120px;" />
+									</div>
+								</div>
+							}
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal de Confirmación -->
+<div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header bg-primary text-white">
+				<h5 class="modal-title titulo-secundario" id="modalConfirmacionLabel">
+					<i class="fas fa-check-circle me-2"></i>
+					Confirmar Información de la Cita
+				</h5>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				@if (loading)
+				{
+					<div class="text-center py-5">
+						<div class="spinner-border text-primary mb-3" style="width: 4rem; height: 4rem;" role="status">
+							<span class="visually-hidden">Creando cita...</span>
+						</div>
+						<h5 class="text-primary mb-2 titulo-elegante">
+							<i class="fas fa-cog fa-spin me-2"></i>
+							Generando su cita
+						</h5>
+						<p class="text-muted mb-0">Por favor espere mientras procesamos su solicitud...</p>
+						<p class="text-muted"><strong>No cierre esta ventana ni actualice la página</strong></p>
+					</div>
+				}
+				else
+				{
+					@if (!string.IsNullOrEmpty(errorMessage))
+					{
+						<div class="alert alert-danger border-0 shadow-sm mb-4">
+							<i class="fas fa-exclamation-triangle me-2"></i>
+							@errorMessage
+						</div>
+					}
+					<div class="alert alert-info border-0 shadow-sm mb-4">
+						<i class="fas fa-info-circle me-2"></i>
+						<strong>Por favor revise que toda la información sea correcta antes de confirmar.</strong>
+					</div>
+
+					<div class="row g-4">
+						<!-- Información de la Cita -->
+						<div class="col-12">
+							<div class="card border-primary">
+								<div class="card-header bg-light">
+									<h6 class="mb-0 text-primary titulo-secundario">
+										<i class="fas fa-calendar-alt me-2"></i>
+										Información de la Cita
+									</h6>
+								</div>
+								<div class="card-body">
+									<div class="row">
+										<div class="col-md-6">
+											<strong><i class="fas fa-calendar me-2 text-primary"></i>Fecha:</strong><br>
+											<span class="text-muted">@fechaSeleccionada?.ToString("dddd, dd/MM/yyyy")</span>
+										</div>
+										<div class="col-md-6">
+											<strong><i class="fas fa-clock me-2 text-primary"></i>Horario:</strong><br>
+											<span class="text-muted">@horarioSeleccionado?.HoraInicio.ToString("HH:mm") - @horarioSeleccionado?.HoraFin.ToString("HH:mm")</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Información del Cliente -->
+						<div class="col-12">
+							<div class="card border-success">
+								<div class="card-header bg-light">
+									<h6 class="mb-0 text-success titulo-secundario">
+										<i class="fas fa-user me-2"></i>
+										Información Personal
+									</h6>
+								</div>
+								<div class="card-body">
+									<div class="row g-3">
+										<div class="col-md-6">
+											<strong><i class="fas fa-user me-2 text-success"></i>Nombre:</strong><br>
+											<span class="text-muted">@citaModel.NombreCliente</span>
+										</div>
+										<div class="col-md-6">
+											<strong><i class="fas fa-phone me-2 text-success"></i>Teléfono:</strong><br>
+											<span class="text-muted">@citaModel.TelefonoCliente</span>
+										</div>
+										<div class="col-md-6">
+											<strong><i class="fas fa-id-card me-2 text-success"></i>CUI:</strong><br>
+											<span class="text-muted">@citaModel.Cui</span>
+										</div>
+										<div class="col-md-6">
+											<strong><i class="fas fa-envelope me-2 text-success"></i>Email:</strong><br>
+											<span class="text-muted">@citaModel.EmailCliente</span>
+										</div>
+										@if (!string.IsNullOrWhiteSpace(citaModel.Observaciones))
+										{
+											<div class="col-12">
+												<strong><i class="fas fa-clipboard me-2 text-success"></i>Observaciones:</strong><br>
+												<span class="text-muted">@citaModel.Observaciones</span>
+											</div>
+										}
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+			@if (!loading)
+			{
+				<div class="modal-footer">
+					<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+						<i class="fas fa-times me-2"></i>Cancelar
+					</button>
+					<button type="button" class="btn btn-success" @onclick="ConfirmarYCrearCita">
+						<i class="fas fa-check me-2"></i>Confirmar y Crear Cita
+					</button>
+				</div>
+			}
+		</div>
+	</div>
+</div>
+
+<style>
+
+	.note-danger {
+		background-color: #ffdddd; /* Light red background */
+		border-left: 6px solid #f44336; /* Red left border */
+		padding: 15px;
+		margin-bottom: 20px;
+		color: #721c24; /* Dark red text */
+		font-family: sans-serif;
+	}
+
+	.note-danger strong {
+		display: block; /* Ensures strong tag starts on a new line */
+		margin-bottom: 5px;
+		font-size: 1.1em;
+	}
+
+	.fecha-card:hover {
+		transform: translateY(-5px);
+		transition: all 0.3s ease;
+		box-shadow: 0 8px 25px rgba(255, 195, 6, 0.15) !important; /* Cambiado de azul a amarillo */
+	}
+
+	.horario-card:hover {
+		transform: translateY(-3px);
+		transition: all 0.3s ease;
+		box-shadow: 0 8px 25px rgba(25,135,84,0.15) !important;
+	}
+
+	.card {
+		border-radius: 15px !important;
+	}
+
+	.progress {
+		border-radius: 10px;
+	}
+
+	.form-control:focus {
+		border-color: var(--color-morado-oscuro-institucional);
+		box-shadow: 0 0 0 0.2rem rgba(99, 25, 21, 0.25);
+	}
+
+	::placeholder {
+		color: #cccccc !important;
+		opacity: 0.7 !important;
+		font-style: italic;
+	}
+
+	/*Título color corinto*/
+	.titulo-fecha-corinto {
+		color: var(--color-morado-institucional) !important; /* Color corinto #9a2b28 */
+		font-weight: 600;
+		font-size: 1.25rem;
+		margin-bottom: 1rem;
+	}
+
+	.titulo-fecha-corinto i {
+		color: var(--color-morado-institucional) !important; /* Color corinto para el ícono */
+		margin-right: 8px;
+	}
+</style>
+
+@code {
+	private enum Step
+	{
+		Inicial,
+		SeleccionarFecha,
+		SeleccionarHorario,
+		DatosCliente,
+		Confirmacion
+	}
+
+	private Step currentStep = Step.Inicial;
+	private bool loading = false;
+	private string? errorMessage;
+
+	private List<DateOnly>? fechasDisponibles;
+	private List<HorarioDisponibleDto>? horariosDisponibles;
+	private DateOnly? fechaSeleccionada;
+	private HorarioDisponibleDto? horarioSeleccionado;
+	private CitaCompletaCreateDto citaModel = new();
+	private CitaReadDto? citaCreada;
+
+	// Variables para manejar SignalR
+	private HashSet<string> fechasNoDisponibles = new();
+	private HashSet<int> horariosNoDisponibles = new();
+	private Dictionary<int, int> ventanillasActualizadasPorHorario = new();
+
+
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (firstRender)
+		{
+			await InicializarSignalR();
+		}
+	}
+
+	private void OnEmailChange(ChangeEventArgs e)
+	{
+		citaModel.EmailCliente = e.Value?.ToString() ?? string.Empty;
+		StateHasChanged();
+	}
+
+	private void OnConfirmarEmailChange(ChangeEventArgs e)
+	{
+		citaModel.ConfirmarEmailCliente = e.Value?.ToString() ?? string.Empty;
+		StateHasChanged();
+	}
+
+	// Nuevo método para determinar cuándo mostrar el error
+	private bool MostrarErrorEmails()
+	{
+		// Solo mostrar error si:
+		// 1. Ambos campos tienen contenido
+		// 2. No están vacíos
+		// 3. No coinciden
+		// 3. No coinciden
+		return !string.IsNullOrWhiteSpace(citaModel.EmailCliente) &&
+			   !string.IsNullOrWhiteSpace(citaModel.ConfirmarEmailCliente) &&
+			   citaModel.EmailCliente.Trim() != citaModel.ConfirmarEmailCliente.Trim();
+	}
+
+	// Método para validar si el formulario está completo y válido
+	private bool FormularioValido()
+	{
+		return !string.IsNullOrWhiteSpace(citaModel.NombreCliente) &&
+			   !string.IsNullOrWhiteSpace(citaModel.TelefonoCliente) &&
+			   citaModel.TelefonoCliente.Length == 8 &&
+			   !string.IsNullOrWhiteSpace(citaModel.EmailCliente) &&
+			   !string.IsNullOrWhiteSpace(citaModel.ConfirmarEmailCliente) &&
+			   citaModel.EmailCliente == citaModel.ConfirmarEmailCliente &&
+			   EsEmailValido(citaModel.EmailCliente) &&
+			   !string.IsNullOrWhiteSpace(citaModel.Cui) &&
+			   citaModel.Cui.Length == 13 &&
+			   EsCuiValido();
+	}
+
+	// Método para validar formato de email
+	private bool EsEmailValido(string email)
+	{
+		if (string.IsNullOrWhiteSpace(email))
+			return false;
+
+		try
+		{
+			var addr = new System.Net.Mail.MailAddress(email);
+			return addr.Address == email;
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	// Método para validar CUI usando el servicio
+	private bool EsCuiValido()
+	{
+		if (string.IsNullOrWhiteSpace(citaModel.Cui) || citaModel.Cui.Length != 13)
+			return false;
+
+		try
+		{
+			return CuiValidator.IsValid(citaModel.Cui);
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	// Método para obtener información detallada del CUI
+	private CuiInfo? ObtenerInformacionCui()
+	{
+		if (string.IsNullOrWhiteSpace(citaModel.Cui))
+			return null;
+
+		try
+		{
+			return CuiValidator.GetCuiInfo(citaModel.Cui);
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
+	// Método para obtener la clase CSS de validación del CUI
+	private string GetCuiValidationClass()
+	{
+		if (string.IsNullOrEmpty(citaModel.Cui))
+			return "";
+
+		if (citaModel.Cui.Length != 13)
+			return "";
+
+		return EsCuiValido() ? "is-valid" : "is-invalid";
+	}
+
+	private async Task InicializarSignalR()
+	{
+		try
+		{
+			// Establecer referencia .NET para callbacks
+			await JSRuntime.InvokeVoidAsync("disponibilidadSignalR.setDotNetReference",
+				DotNetObjectReference.Create(this));
+
+			// Inicializar conexión SignalR
+			await JSRuntime.InvokeVoidAsync("disponibilidadSignalR.iniciarConexion");
+		}
+		catch (Exception ex)
+		{
+			Console.Error.WriteLine($"Error inicializando SignalR: {ex.Message}");
+		}
+	}
+
+	private void LimpiarCui(ChangeEventArgs e)
+	{
+		if (e.Value != null)
+		{
+			var valor = e.Value.ToString();
+			citaModel.Cui = System.Text.RegularExpressions.Regex.Replace(valor, @"[^\d]", "");
+			StateHasChanged();
+		}
+	}
+
+	[JSInvokable]
+	public async Task OnFechaNoDisponible(string fecha)
+	{
+		fechasNoDisponibles.Add(fecha);
+		await InvokeAsync(StateHasChanged);
+	}
+
+	[JSInvokable]
+	public async Task OnHorarioNoDisponible(int idHorario)
+	{
+		horariosNoDisponibles.Add(idHorario);
+		await InvokeAsync(StateHasChanged);
+	}
+
+	[JSInvokable]
+	public async Task OnActualizarVentanillas(int idHorario, int ventanillasDisponibles)
+	{
+		ventanillasActualizadasPorHorario[idHorario] = ventanillasDisponibles;
+
+		if (ventanillasDisponibles == 0)
+		{
+			horariosNoDisponibles.Add(idHorario);
+		}
+
+		await InvokeAsync(StateHasChanged);
+	}
+
+	private string GetProgressPercentage()
+	{
+		return currentStep switch
+		{
+			Step.SeleccionarFecha => "33",
+			Step.SeleccionarHorario => "66",
+			Step.DatosCliente => "100",
+			_ => "0"
+		};
+	}
+
+	private int GetProgressValue()
+	{
+		return currentStep switch
+		{
+			Step.SeleccionarFecha => 33,
+			Step.SeleccionarHorario => 66,
+			Step.DatosCliente => 100,
+			_ => 0
+		};
+	}
+
+	private async Task IniciarProceso()
+	{
+		await CargarFechasDisponibles();
+	}
+
+	private async Task CargarFechasDisponibles()
+	{
+		loading = true;
+		errorMessage = null;
+		fechasNoDisponibles.Clear(); // Limpiar fechas no disponibles previas
+
+		try
+		{
+			fechasDisponibles = await DisponibilidadService.GetFechasDisponiblesAsync();
+			currentStep = Step.SeleccionarFecha;
+		}
+		catch (Exception ex)
+		{
+			Console.Error.WriteLine(ex);
+			errorMessage = "Error al cargar fechas disponibles";
+		}
+		finally
+		{
+			loading = false;
+			StateHasChanged();
+		}
+	}
+
+	private async Task SeleccionarFecha(DateOnly fecha)
+	{
+		// Verificar si la fecha fue invalidada por SignalR
+		if (fechasNoDisponibles.Contains(fecha.ToString("yyyy-MM-dd")))
+		{
+			errorMessage = "Esta fecha ya no está disponible. Por favor seleccione otra.";
+			StateHasChanged();
+			return;
+		}
+
+		fechaSeleccionada = fecha;
+		loading = true;
+		errorMessage = null;
+		horariosNoDisponibles.Clear(); // Limpiar horarios no disponibles previos
+		ventanillasActualizadasPorHorario.Clear(); // Limpiar ventanillas actualizadas
+
+		try
+		{
+			horariosDisponibles = await DisponibilidadService.GetHorariosDisponiblesPorFechaAsync(fecha);
+			currentStep = Step.SeleccionarHorario;
+		}
+		catch (Exception ex)
+		{
+			Console.Error.WriteLine(ex);
+			errorMessage = "Error al cargar horarios";
+		}
+		finally
+		{
+			loading = false;
+			StateHasChanged();
+		}
+	}
+
+	private void SeleccionarHorario(HorarioDisponibleDto horario)
+	{
+		// Verificar si el horario fue invalidado por SignalR
+		if (horariosNoDisponibles.Contains(horario.IdHorario))
+		{
+			errorMessage = "Este horario ya no está disponible. Por favor seleccione otro.";
+			StateHasChanged();
+			return;
+		}
+
+		horarioSeleccionado = horario;
+		citaModel.IdHorario = horario.IdHorario;
+		currentStep = Step.DatosCliente;
+	}
+
+	private async Task MostrarModalConfirmacion()
+	{
+		await JSRuntime.InvokeVoidAsync("eval", "new bootstrap.Modal(document.getElementById('modalConfirmacion')).show()");
+	}
+
+	private async Task ConfirmarYCrearCita()
+	{
+		// Crear la cita (el modal se mantiene abierto mostrando el loading)
+		await CrearCita();
+
+		// Después de crear la cita exitosamente, ocultar el modal
+		if (currentStep == Step.Confirmacion)
+		{
+			await JSRuntime.InvokeVoidAsync("eval", "bootstrap.Modal.getInstance(document.getElementById('modalConfirmacion')).hide()");
+		}
+	}
+
+	private async Task CrearCita()
+	{
+		loading = true;
+		errorMessage = null; // Limpiar errores previos
+		StateHasChanged(); // Actualizar UI para mostrar loading
+
+		try
+		{
+			citaCreada = await CitaCompletaService.CrearCitaCompletaAsync(citaModel);
+			currentStep = Step.Confirmacion;
+		}
+		catch (Exception ex)
+		{
+			errorMessage = ex.Message;
+		}
+		finally
+		{
+			loading = false;
+			StateHasChanged();
+		}
+	}
+	private async Task VolverA(Step step)
+	{
+		currentStep = step;
+		errorMessage = null;
+
+		if (step == Step.SeleccionarFecha && fechasDisponibles == null)
+		{
+			await CargarFechasDisponibles();
+		}
+		else if (step == Step.SeleccionarHorario && fechaSeleccionada.HasValue)
+		{
+			await SeleccionarFecha(fechaSeleccionada.Value);
+		}
+	}
+
+	private void LimpiarTelefono(ChangeEventArgs e)
+	{
+		if (e.Value != null)
+		{
+			var valor = e.Value.ToString();
+			var numeroLimpio = System.Text.RegularExpressions.Regex.Replace(valor, @"[^\d]", "");
+			if (numeroLimpio.Length > 8)
+			{
+				numeroLimpio = numeroLimpio.Substring(0, 8);
+			}
+			citaModel.TelefonoCliente = numeroLimpio;
+			StateHasChanged();
+		}
+	}
+
+	private void Reiniciar()
+	{
+		currentStep = Step.Inicial;
+		fechasDisponibles = null;
+		horariosDisponibles = null;
+		fechaSeleccionada = null;
+		horarioSeleccionado = null;
+		citaModel = new CitaCompletaCreateDto();
+		citaCreada = null;
+		errorMessage = null;
+
+		// Limpiar datos de SignalR
+		fechasNoDisponibles.Clear();
+		horariosNoDisponibles.Clear();
+		ventanillasActualizadasPorHorario.Clear();
+	}
+
+	public async ValueTask DisposeAsync()
+	{
+		try
+		{
+			await JSRuntime.InvokeVoidAsync("disponibilidadSignalR.limpiarCallbacks");
+			await JSRuntime.InvokeVoidAsync("disponibilidadSignalR.detenerConexion");
+		}
+		catch (Exception ex)
+		{
+			Console.Error.WriteLine($"Error cerrando SignalR: {ex.Message}");
+		}
+	}
+}
