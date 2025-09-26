@@ -1,4 +1,41 @@
-# Documentación Técnica Completa - Sistema CitasCoperex
+# Documentación Técnica - Sistema CitasCoperex
+
+## Cómo levantar el servicio de documentación
+
+### Prerequisitos
+1. Tener instalado **DocFX** globalmente:
+   ```bash
+   dotnet tool install -g docfx
+   ```
+
+### Pasos para iniciar la documentación
+
+1. **Navegar al directorio del proyecto:**
+   ```bash
+   cd D:\OneDrive\CitasCoperex\CitasCoperex\Docs
+   ```
+
+2. **Ejecutar DocFX con el archivo de configuración:**
+   ```bash
+   docfx docfx.json --serve
+   ```
+
+3. **Acceder a la documentación:**
+   - La documentación estará disponible en: `http://localhost:8080`
+   - El servicio se ejecutará en modo watch, actualizándose automáticamente con los cambios
+
+### Estructura de archivos
+- `docfx.json`: Archivo de configuración principal
+- `Docs/`: Carpeta que contiene toda la documentación en Markdown
+- `_site/`: Carpeta generada automáticamente con el sitio web estático
+
+### Características habilitadas
+- ✅ Búsqueda en el sitio
+- ✅ Generación de PDF
+- ✅ Template moderno
+- ✅ Documentación de API automática desde el código fuente
+
+---
 
 ## Resumen Ejecutivo
 CitasCoperex es un sistema desarrollado en **Blazor Server** para la gestión de citas de compra de stands. El sistema implementa una arquitectura limpia con separación por capas, utilizando **Entity Framework Core**, **AutoMapper**, **SignalR** para tiempo real, y un sistema de validación de CUI compartido por el MINFIN.
