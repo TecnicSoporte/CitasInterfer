@@ -1,0 +1,38 @@
+- name: Architecture
+  items:
+  - name: DTO Relationships
+    href: architecture/dto-relationships.md
+- name: Guides
+  items:
+  - name: Creating Appointments
+    href: guides/creating-appointments.md
+- name: DTOs
+  href: dtos/index.md
+  items:
+  - name: Horario DTOs
+    href: dtos/horario-dtos.md
+  - name: Horario Ventanilla DTOs
+    href: dtos/horario-ventanilla-dtos.md
+  - name: Vendedor Ventanilla DTOs
+    href: dtos/vendedor-ventanilla-dtos.md
+- name: Services
+  href: services/index.md
+  items:
+  - name: Cita Completa Service
+    href: services/cita-completa-service.md
+  - name: Email Service
+    href: services/email-service.md
+  - name: Formulario Generado Service
+    href: services/formulario-generado-service.md
+- name: Hubs
+  items:
+  - name: Disponibilidad Hub
+    href: hubs/disponibilidad-hub.md
+- name: Citas
+  items:
+  - name: Overview
+    href: citas/overview.md
+- name: Clientes
+  items:
+  - name: Overview
+    href: clientes/overview.md

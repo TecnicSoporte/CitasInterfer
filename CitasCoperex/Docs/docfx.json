@@ -37,8 +37,8 @@
       "modern"
     ],
     "globalMetadata": {
-      "_appName": "Documentacion",
-      "_appTitle": "Documentacion",
+      "_appName": "doc",
+      "_appTitle": "doc",
       "_enableSearch": true,
       "pdf": true
     }
