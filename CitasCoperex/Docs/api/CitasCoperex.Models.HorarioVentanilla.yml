@@ -1,0 +1,731 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Models.HorarioVentanilla
+  commentId: T:CitasCoperex.Models.HorarioVentanilla
+  id: HorarioVentanilla
+  parent: CitasCoperex.Models
+  children:
+  - CitasCoperex.Models.HorarioVentanilla.Cita
+  - CitasCoperex.Models.HorarioVentanilla.Estado
+  - CitasCoperex.Models.HorarioVentanilla.FechaAsignacion
+  - CitasCoperex.Models.HorarioVentanilla.Id
+  - CitasCoperex.Models.HorarioVentanilla.IdHorario
+  - CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation
+  - CitasCoperex.Models.HorarioVentanilla.IdVentanilla
+  - CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation
+  langs:
+  - csharp
+  - vb
+  name: HorarioVentanilla
+  nameWithType: HorarioVentanilla
+  fullName: CitasCoperex.Models.HorarioVentanilla
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: HorarioVentanilla
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 5
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public class HorarioVentanilla
+    content.vb: Public Class HorarioVentanilla
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.Models.HorarioVentanilla.Id
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.Id
+  id: Id
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: HorarioVentanilla.Id
+  fullName: CitasCoperex.Models.HorarioVentanilla.Id
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Id
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 7
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public int Id { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Id As Integer
+  overload: CitasCoperex.Models.HorarioVentanilla.Id*
+- uid: CitasCoperex.Models.HorarioVentanilla.IdHorario
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.IdHorario
+  id: IdHorario
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: IdHorario
+  nameWithType: HorarioVentanilla.IdHorario
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdHorario
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorario
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 9
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public int IdHorario { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property IdHorario As Integer
+  overload: CitasCoperex.Models.HorarioVentanilla.IdHorario*
+- uid: CitasCoperex.Models.HorarioVentanilla.IdVentanilla
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.IdVentanilla
+  id: IdVentanilla
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: IdVentanilla
+  nameWithType: HorarioVentanilla.IdVentanilla
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdVentanilla
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdVentanilla
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 11
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public int IdVentanilla { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property IdVentanilla As Integer
+  overload: CitasCoperex.Models.HorarioVentanilla.IdVentanilla*
+- uid: CitasCoperex.Models.HorarioVentanilla.Estado
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.Estado
+  id: Estado
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: Estado
+  nameWithType: HorarioVentanilla.Estado
+  fullName: CitasCoperex.Models.HorarioVentanilla.Estado
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Estado
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 13
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public bool Estado { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Estado As Boolean
+  overload: CitasCoperex.Models.HorarioVentanilla.Estado*
+- uid: CitasCoperex.Models.HorarioVentanilla.FechaAsignacion
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.FechaAsignacion
+  id: FechaAsignacion
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: FechaAsignacion
+  nameWithType: HorarioVentanilla.FechaAsignacion
+  fullName: CitasCoperex.Models.HorarioVentanilla.FechaAsignacion
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FechaAsignacion
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 15
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public DateTime FechaAsignacion { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property FechaAsignacion As Date
+  overload: CitasCoperex.Models.HorarioVentanilla.FechaAsignacion*
+- uid: CitasCoperex.Models.HorarioVentanilla.Cita
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.Cita
+  id: Cita
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: Cita
+  nameWithType: HorarioVentanilla.Cita
+  fullName: CitasCoperex.Models.HorarioVentanilla.Cita
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Cita
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 17
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public virtual ICollection<Cita> Cita { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.ICollection{CitasCoperex.Models.Cita}
+    content.vb: Public Overridable Property Cita As ICollection(Of Cita)
+  overload: CitasCoperex.Models.HorarioVentanilla.Cita*
+- uid: CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation
+  id: IdHorarioNavigation
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: IdHorarioNavigation
+  nameWithType: HorarioVentanilla.IdHorarioNavigation
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorarioNavigation
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 19
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public virtual Horario IdHorarioNavigation { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.Models.Horario
+    content.vb: Public Overridable Property IdHorarioNavigation As Horario
+  overload: CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation*
+- uid: CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation
+  commentId: P:CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation
+  id: IdVentanillaNavigation
+  parent: CitasCoperex.Models.HorarioVentanilla
+  langs:
+  - csharp
+  - vb
+  name: IdVentanillaNavigation
+  nameWithType: HorarioVentanilla.IdVentanillaNavigation
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/HorarioVentanilla.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdVentanillaNavigation
+    path: ../Models/HorarioVentanilla.cs
+    startLine: 21
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public virtual Ventanilla IdVentanillaNavigation { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.Models.Ventanilla
+    content.vb: Public Overridable Property IdVentanillaNavigation As Ventanilla
+  overload: CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation*
+references:
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  href: CitasCoperex.html
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.Models.HorarioVentanilla.Id*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.Id
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_Id
+  name: Id
+  nameWithType: HorarioVentanilla.Id
+  fullName: CitasCoperex.Models.HorarioVentanilla.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.Models.HorarioVentanilla.IdHorario*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.IdHorario
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_IdHorario
+  name: IdHorario
+  nameWithType: HorarioVentanilla.IdHorario
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdHorario
+- uid: CitasCoperex.Models.HorarioVentanilla.IdVentanilla*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.IdVentanilla
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_IdVentanilla
+  name: IdVentanilla
+  nameWithType: HorarioVentanilla.IdVentanilla
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdVentanilla
+- uid: CitasCoperex.Models.HorarioVentanilla.Estado*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.Estado
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_Estado
+  name: Estado
+  nameWithType: HorarioVentanilla.Estado
+  fullName: CitasCoperex.Models.HorarioVentanilla.Estado
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CitasCoperex.Models.HorarioVentanilla.FechaAsignacion*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.FechaAsignacion
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_FechaAsignacion
+  name: FechaAsignacion
+  nameWithType: HorarioVentanilla.FechaAsignacion
+  fullName: CitasCoperex.Models.HorarioVentanilla.FechaAsignacion
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: CitasCoperex.Models.HorarioVentanilla.Cita*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.Cita
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_Cita
+  name: Cita
+  nameWithType: HorarioVentanilla.Cita
+  fullName: CitasCoperex.Models.HorarioVentanilla.Cita
+- uid: System.Collections.Generic.ICollection{CitasCoperex.Models.Cita}
+  commentId: T:System.Collections.Generic.ICollection{CitasCoperex.Models.Cita}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.ICollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  name: ICollection<Cita>
+  nameWithType: ICollection<Cita>
+  fullName: System.Collections.Generic.ICollection<CitasCoperex.Models.Cita>
+  nameWithType.vb: ICollection(Of Cita)
+  fullName.vb: System.Collections.Generic.ICollection(Of CitasCoperex.Models.Cita)
+  name.vb: ICollection(Of Cita)
+  spec.csharp:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: <
+  - uid: CitasCoperex.Models.Cita
+    name: Cita
+    href: CitasCoperex.Models.Cita.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.Models.Cita
+    name: Cita
+    href: CitasCoperex.Models.Cita.html
+  - name: )
+- uid: System.Collections.Generic.ICollection`1
+  commentId: T:System.Collections.Generic.ICollection`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  name: ICollection<T>
+  nameWithType: ICollection<T>
+  fullName: System.Collections.Generic.ICollection<T>
+  nameWithType.vb: ICollection(Of T)
+  fullName.vb: System.Collections.Generic.ICollection(Of T)
+  name.vb: ICollection(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_IdHorarioNavigation
+  name: IdHorarioNavigation
+  nameWithType: HorarioVentanilla.IdHorarioNavigation
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdHorarioNavigation
+- uid: CitasCoperex.Models.Horario
+  commentId: T:CitasCoperex.Models.Horario
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Horario.html
+  name: Horario
+  nameWithType: Horario
+  fullName: CitasCoperex.Models.Horario
+- uid: CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation*
+  commentId: Overload:CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation
+  href: CitasCoperex.Models.HorarioVentanilla.html#CitasCoperex_Models_HorarioVentanilla_IdVentanillaNavigation
+  name: IdVentanillaNavigation
+  nameWithType: HorarioVentanilla.IdVentanillaNavigation
+  fullName: CitasCoperex.Models.HorarioVentanilla.IdVentanillaNavigation
+- uid: CitasCoperex.Models.Ventanilla
+  commentId: T:CitasCoperex.Models.Ventanilla
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Ventanilla.html
+  name: Ventanilla
+  nameWithType: Ventanilla
+  fullName: CitasCoperex.Models.Ventanilla

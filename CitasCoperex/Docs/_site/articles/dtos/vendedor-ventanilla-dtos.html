@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>DTOs de Vendedor y Ventanilla | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="DTOs de Vendedor y Ventanilla | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/dtos/vendedor-ventanilla-dtos.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dtos-de-vendedor-y-ventanilla">DTOs de Vendedor y Ventanilla</h1>
+
+<p>Los DTOs de Vendedor y Ventanilla gestionan la información del personal de atención y los recursos físicos del sistema.</p>
+<h2 id="vendedorreaddto">VendedorReadDto</h2>
+<p><strong>Ubicación</strong>: <code>CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto</code></p>
+<p>DTO para leer y mostrar información completa de vendedores del sistema. Se utiliza para consultas y navegaciones donde se necesita mostrar datos del vendedor asignado a ventanillas.</p>
+<h3 id="propiedades">Propiedades</h3>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Tipo</th>
+<th>Descripción</th>
+<th>Obligatorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Id</code></td>
+<td><code>int</code></td>
+<td>Identificador único del vendedor</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>PrimerNombre</code></td>
+<td><code>string</code></td>
+<td>Primer nombre del vendedor</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>SegundoNombre</code></td>
+<td><code>string?</code></td>
+<td>Segundo nombre (opcional)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>PrimerApellido</code></td>
+<td><code>string</code></td>
+<td>Primer apellido del vendedor</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>SegundoApellido</code></td>
+<td><code>string?</code></td>
+<td>Segundo apellido (opcional)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>TercerNombre</code></td>
+<td><code>string</code></td>
+<td>Tercer nombre (inicializado como vacío)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>Email</code></td>
+<td><code>string?</code></td>
+<td>Correo electrónico del vendedor</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>Telefono</code></td>
+<td><code>string?</code></td>
+<td>Número de teléfono del vendedor</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="propiedad-computada">Propiedad Computada</h3>
+<h4 id="nombrecompleto">NombreCompleto</h4>
+<pre><code class="lang-csharp">public string NombreCompleto =&gt;
+    $&quot;{PrimerNombre} {SegundoNombre} {TercerNombre} {PrimerApellido} {SegundoApellido}&quot;
+    .Trim().Replace(&quot;  &quot;, &quot; &quot;);
+</code></pre>
+<p><strong>Características del Nombre Completo:</strong></p>
+<ul>
+<li><strong>Concatenación inteligente</strong> de todos los nombres y apellidos</li>
+<li><strong>Eliminación automática</strong> de espacios extra</li>
+<li><strong>Manejo de campos null</strong> sin errores</li>
+<li><strong>Formato consistente</strong> independientemente de qué campos estén llenos</li>
+</ul>
+<p><strong>Ejemplos de resultado:</strong></p>
+<ul>
+<li><code>&quot;Juan Carlos Pérez García&quot;</code> (con segundo nombre y segundo apellido)</li>
+<li><code>&quot;María López&quot;</code> (solo nombre y apellido básicos)</li>
+<li><code>&quot;José Antonio Ruiz Mendoza&quot;</code> (nombres complejos)</li>
+</ul>
+<h3 id="sistema-de-nombres-guatemaltecos">Sistema de Nombres Guatemaltecos</h3>
+<p>El diseño del DTO soporta la complejidad de los nombres guatemaltecos:</p>
+<h4 id="estructura-típica">Estructura Típica</h4>
+<ul>
+<li><strong>PrimerNombre</strong>: Siempre presente (José, María, Juan, etc.)</li>
+<li><strong>SegundoNombre</strong>: Común en Guatemala (Antonio, Carlos, etc.)</li>
+<li><strong>TercerNombre</strong>: Para casos especiales de nombres múltiples</li>
+<li><strong>PrimerApellido</strong>: Siempre presente (García, López, etc.)</li>
+<li><strong>SegundoApellido</strong>: Muy común en Guatemala (apellido materno)</li>
+</ul>
+<h4 id="ventajas-del-diseño">Ventajas del Diseño</h4>
+<ul>
+<li><strong>Flexibilidad</strong> para nombres complejos</li>
+<li><strong>Compatibilidad</strong> con documentos oficiales guatemaltecos</li>
+<li><strong>Formateo automático</strong> sin configuración manual</li>
+<li><strong>Soporte</strong> para convenciones locales de nombres</li>
+</ul>
+<h3 id="información-de-contacto">Información de Contacto</h3>
+<h4 id="email">Email</h4>
+<ul>
+<li><strong>Propósito</strong>: Comunicaciones operativas con el personal</li>
+<li><strong>Validaciones</strong>: Formato válido cuando se proporciona</li>
+<li><strong>Uso</strong>: Notificaciones automáticas, coordinación interna</li>
+<li><strong>Privacidad</strong>: Solo visible para personal autorizado</li>
+</ul>
+<h4 id="teléfono">Teléfono</h4>
+<ul>
+<li><strong>Formato</strong>: Teléfonos guatemaltecos (8 dígitos)</li>
+<li><strong>Propósito</strong>: Coordinación directa y emergencias</li>
+<li><strong>Validaciones</strong>: Formato guatemalteco en DTOs de creación</li>
+<li><strong>Uso</strong>: Contacto inmediato para cambios operativos</li>
+</ul>
+<h3 id="uso-en-el-sistema">Uso en el Sistema</h3>
+<h4 id="navegaciones-desde-ventanillas">Navegaciones desde Ventanillas</h4>
+<pre><code class="lang-csharp">public class VentanillaReadDto
+{
+    public VendedorReadDto Vendedor { get; set; }
+}
+</code></pre>
+<h4 id="identificación-en-citas">Identificación en Citas</h4>
+<pre><code class="lang-csharp">// Mostrar responsable de atención
+var mensaje = $&quot;Su cita será atendida por: {vendedor.NombreCompleto}&quot;;
+var ventanillaInfo = $&quot;Ventanilla {numeroVentanilla} - {vendedor.NombreCompleto}&quot;;
+</code></pre>
+<h4 id="comunicaciones-automatizadas">Comunicaciones Automatizadas</h4>
+<pre><code class="lang-csharp">// Notificación al vendedor sobre nueva cita
+if (!string.IsNullOrEmpty(vendedor.Email))
+{
+    await _emailService.EnviarCorreoNotificacionVendedorAsync(
+        vendedor.Email,
+        vendedor.NombreCompleto, // Usa el nombre completo formateado
+        // ... otros parámetros
+    );
+}
+</code></pre>
+<h2 id="ventanillasimplereaddto">VentanillaSimpleReadDto</h2>
+<p><strong>Ubicación</strong>: <code>CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto</code></p>
+<p>DTO para leer información básica de ventanillas sin navegaciones complejas. Se utiliza como navegación en otros DTOs donde se necesita información esencial de la ventanilla sin sobrecarga de datos.</p>
+<h3 id="propiedades-1">Propiedades</h3>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Id</code></td>
+<td><code>int</code></td>
+<td>Identificador único de la ventanilla</td>
+</tr>
+<tr>
+<td><code>Numero</code></td>
+<td><code>int</code></td>
+<td>Número identificativo físico de la ventanilla</td>
+</tr>
+<tr>
+<td><code>Estado</code></td>
+<td><code>bool?</code></td>
+<td>Estado operativo actual de la ventanilla</td>
+</tr>
+<tr>
+<td><code>IdVendedor</code></td>
+<td><code>int?</code></td>
+<td>ID del vendedor asignado a esta ventanilla</td>
+</tr>
+</tbody>
+</table>
+<h3 id="control-de-estados">Control de Estados</h3>
+<h4 id="estados-operativos">Estados Operativos</h4>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Descripción</th>
+<th>Impacto en Disponibilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td><strong>Activa</strong> - Operativa para asignaciones</td>
+<td>Se incluye en cálculos de disponibilidad</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><strong>Inactiva</strong> - Temporalmente deshabilitada</td>
+<td>Se excluye pero preserva configuración</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td><strong>Indefinido</strong> - Estado en transición</td>
+<td>Poco común en operación normal</td>
+</tr>
+</tbody>
+</table>
+<h4 id="casos-de-uso-para-estados">Casos de Uso para Estados</h4>
+<ul>
+<li><strong>Mantenimiento</strong>: Deshabilitar ventanillas sin eliminar configuración</li>
+<li><strong>Gestión de recursos</strong>: Ajustar capacidad según personal disponible</li>
+<li><strong>Operaciones especiales</strong>: Reservar ventanillas para eventos específicos</li>
+<li><strong>Auditoría</strong>: Mantener historial sin afectar operación actual</li>
+</ul>
+<h3 id="identificación-física">Identificación Física</h3>
+<h4 id="número-de-ventanilla">Número de Ventanilla</h4>
+<ul>
+<li><strong>Propósito</strong>: Identificar físicamente la ubicación de atención</li>
+<li><strong>Características</strong>: Único en todo el sistema, corresponde a numeración física</li>
+<li><strong>Uso</strong>: Instrucciones al cliente (&quot;Su cita es en Ventanilla 3&quot;)</li>
+<li><strong>Inmutabilidad</strong>: No cambia para mantener consistencia operativa</li>
+</ul>
+<h3 id="optimización-vs-completitud">Optimización vs Completitud</h3>
+<h4 id="diferencias-con-ventanillareaddto">Diferencias con VentanillaReadDto</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>VentanillaSimpleReadDto</th>
+<th>VentanillaReadDto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navegación Vendedor</strong></td>
+<td>Solo <code>IdVendedor</code></td>
+<td><code>VendedorReadDto</code> completo</td>
+</tr>
+<tr>
+<td><strong>Transferencia de datos</strong></td>
+<td>Mínima</td>
+<td>Completa</td>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>Optimizado</td>
+<td>Más pesado</td>
+</tr>
+<tr>
+<td><strong>Uso típico</strong></td>
+<td>Navegaciones internas</td>
+<td>Administración completa</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ventajas-de-la-versión-simple">Ventajas de la Versión Simple</h4>
+<ul>
+<li><strong>Reduce joins complejos</strong> en consultas frecuentes</li>
+<li><strong>Mejora rendimiento</strong> en navegaciones anidadas</li>
+<li><strong>Facilita caching</strong> por estructura liviana</li>
+<li><strong>IdVendedor disponible</strong> para consultas posteriores si se requiere</li>
+</ul>
+<h3 id="uso-en-navegaciones">Uso en Navegaciones</h3>
+<h4 id="horarioventanillareaddto">HorarioVentanillaReadDto</h4>
+<pre><code class="lang-csharp">public class HorarioVentanillaReadDto
+{
+    // Navegación optimizada sin sobrecarga del vendedor
+    public VentanillaSimpleReadDto? Ventanilla { get; set; }
+}
+</code></pre>
+<h4 id="consultas-optimizadas">Consultas Optimizadas</h4>
+<pre><code class="lang-csharp">// Mostrar ventanilla sin cargar datos completos del vendedor
+var asignacion = await _context.HorarioVentanillas
+    .Include(hv =&gt; hv.IdVentanillaNavigation) // Solo datos básicos
+    .FirstAsync(hv =&gt; hv.Id == id);
+
+var ventanillaNumero = asignacion.IdVentanillaNavigation.Numero;
+var vendedorId = asignacion.IdVentanillaNavigation.IdVendedor;
+
+// Cargar vendedor solo si se necesita información completa
+if (necesitaInfoVendedor)
+{
+    var vendedor = await _context.Vendedores.FindAsync(vendedorId);
+}
+</code></pre>
+<h3 id="validaciones-y-relaciones">Validaciones y Relaciones</h3>
+<h4 id="idvendedor">IdVendedor</h4>
+<ul>
+<li><strong>Puede ser null</strong>: Ventanilla sin vendedor asignado temporalmente</li>
+<li><strong>Integridad referencial</strong>: Debe referenciar vendedor válido cuando tiene valor</li>
+<li><strong>Flexibilidad</strong>: Permite gestión independiente de asignaciones</li>
+<li><strong>Coordinación</strong>: Cambios requieren coordinación con gestión de personal</li>
+</ul>
+<h4 id="numero">Numero</h4>
+<ul>
+<li><strong>Unicidad</strong>: Debe ser único en todo el sistema</li>
+<li><strong>Correspondencia física</strong>: Debe coincidir con numeración del local</li>
+<li><strong>Inmutabilidad</strong>: No debe cambiar una vez asignado</li>
+<li><strong>Validación</strong>: Debe ser positivo y único</li>
+</ul>
+<h2 id="patrones-de-uso">Patrones de Uso</h2>
+<h3 id="para-mostrar-información-básica">Para Mostrar Información Básica</h3>
+<pre><code class="lang-csharp">// Listado simple de ventanillas
+var ventanillas = await _context.Ventanillas
+    .Where(v =&gt; v.Estado == true)
+    .Select(v =&gt; new VentanillaSimpleReadDto
+    {
+        Id = v.Id,
+        Numero = v.Numero,
+        Estado = v.Estado,
+        IdVendedor = v.IdVendedor
+    })
+    .ToListAsync();
+</code></pre>
+<h3 id="para-navegaciones-eficientes">Para Navegaciones Eficientes</h3>
+<pre><code class="lang-csharp">// En HorarioVentanillaReadDto
+public class HorarioVentanillaReadDto
+{
+    public VentanillaSimpleReadDto? Ventanilla { get; set; }
+
+    // Método para obtener vendedor cuando se necesite
+    public async Task&lt;VendedorReadDto?&gt; GetVendedorAsync(DbContext context)
+    {
+        if (Ventanilla?.IdVendedor == null) return null;
+
+        var vendedor = await context.Vendedores
+            .FindAsync(Ventanilla.IdVendedor);
+        return _mapper.Map&lt;VendedorReadDto&gt;(vendedor);
+    }
+}
+</code></pre>
+<h3 id="para-análisis-de-utilización">Para Análisis de Utilización</h3>
+<pre><code class="lang-csharp">// Análisis por ventanilla sin cargar datos innecesarios
+var utilizacionVentanillas = await _context.HorarioVentanillas
+    .Include(hv =&gt; hv.IdVentanillaNavigation)
+    .GroupBy(hv =&gt; hv.IdVentanillaNavigation.Numero)
+    .Select(g =&gt; new
+    {
+        NumeroVentanilla = g.Key,
+        CantidadAsignaciones = g.Count(),
+        AsignacionesActivas = g.Count(hv =&gt; hv.Estado == true)
+    })
+    .ToListAsync();
+</code></pre>
+<h2 id="integración-con-servicios">Integración con Servicios</h2>
+<h3 id="citacompletaservice">CitaCompletaService</h3>
+<ul>
+<li>Utiliza <code>VentanillaSimpleReadDto</code> en navegaciones de <code>HorarioVentanillaReadDto</code></li>
+<li>Accede a <code>IdVendedor</code> para notificaciones cuando se requiere</li>
+<li>Optimiza consultas evitando cargar datos completos del vendedor innecesariamente</li>
+</ul>
+<h3 id="disponibilidadhorarioservice">DisponibilidadHorarioService</h3>
+<ul>
+<li>Filtra ventanillas por <code>Estado = true</code> para cálculos de disponibilidad</li>
+<li>Utiliza <code>Numero</code> para generar listas de ventanillas libres</li>
+<li>Optimiza rendimiento usando solo datos básicos de ventanillas</li>
+</ul>
+<h3 id="emailservice">EmailService</h3>
+<ul>
+<li>Carga <code>VendedorReadDto</code> completo solo cuando se necesita enviar notificaciones</li>
+<li>Utiliza <code>NombreCompleto</code> calculado para personalización de correos</li>
+<li>Accede a información de contacto para envío de notificaciones operativas</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/dtos/vendedor-ventanilla-dtos.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

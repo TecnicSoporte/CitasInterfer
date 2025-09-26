@@ -25,7 +25,7 @@ builder.Services.AddScoped<ICuiValidator, CuiValidator>();
 builder.Services.AddDbContext<CitasCoperexContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("CitasCoperexCon")));
 
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<VendedorReadDto>());
 builder.Services.AddSignalR();
 
 var app = builder.Build();

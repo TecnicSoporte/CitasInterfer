@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>DisponibilidadHub - SignalR en Tiempo Real | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="DisponibilidadHub - SignalR en Tiempo Real | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/hubs/disponibilidad-hub.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="disponibilidadhub---signalr-en-tiempo-real">DisponibilidadHub - SignalR en Tiempo Real</h1>
+
+<p>El <code>DisponibilidadHub</code> es el centro de comunicación en tiempo real del sistema, notificando instantáneamente cambios de disponibilidad a todos los clientes conectados.</p>
+<h2 id="información-general">Información General</h2>
+<p><strong>Ubicación</strong>: <code>CitasCoperex.Hubs.DisponibilidadHub</code>
+<strong>Hereda de</strong>: <code>Hub&lt;IDisponibilidadClient&gt;</code>
+<strong>Propósito</strong>: Comunicación bidireccional en tiempo real sobre cambios de disponibilidad</p>
+<h3 id="características-principales">Características Principales</h3>
+<ul>
+<li><strong>Comunicación type-safe</strong> mediante <code>IDisponibilidadClient</code></li>
+<li><strong>Gestión de grupos</strong> para notificaciones dirigidas</li>
+<li><strong>Limpieza automática</strong> de conexiones al desconectar</li>
+<li><strong>Escalabilidad</strong> compatible con backplane de Redis</li>
+</ul>
+<h2 id="arquitectura-signalr">Arquitectura SignalR</h2>
+<h3 id="patrón-hub-client">Patrón Hub-Client</h3>
+<pre><code class="lang-mermaid">graph TB
+    A[Clientes Web] --&gt; B[DisponibilidadHub]
+    B --&gt; C[IDisponibilidadClient Interface]
+    C --&gt; D[Métodos del Cliente]
+
+    E[DisponibilidadNotificationService] --&gt; B
+    F[CitaCompletaService] --&gt; E
+
+    D --&gt; G[FechaNoDisponible]
+    D --&gt; H[HorarioNoDisponible]
+    D --&gt; I[ActualizarVentanillasDisponibles]
+</code></pre>
+<h3 id="interfaz-idisponibilidadclient">Interfaz IDisponibilidadClient</h3>
+<p>Define los métodos que pueden invocarse en los clientes:</p>
+<pre><code class="lang-csharp">public interface IDisponibilidadClient
+{
+    Task FechaNoDisponible(string fecha);
+    Task HorarioNoDisponible(int idHorario);
+    Task ActualizarVentanillasDisponibles(int idHorario, int ventanillas);
+}
+</code></pre>
+<h2 id="métodos-del-hub">Métodos del Hub</h2>
+<h3 id="joingroupstring-groupname">JoinGroup(string groupName)</h3>
+<p>Añade la conexión actual a un grupo específico para recibir notificaciones dirigidas.</p>
+<h4 id="parámetros">Parámetros</h4>
+<ul>
+<li><code>groupName</code>: Nombre del grupo al cual unirse</li>
+</ul>
+<h4 id="ejemplos-de-grupos">Ejemplos de Grupos</h4>
+<pre><code class="lang-javascript">// Usuarios viendo una fecha específica
+await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;);
+
+// Usuarios consultando un horario específico
+await connection.invoke(&quot;JoinGroup&quot;, &quot;horario-123&quot;);
+
+// Vista general de calendario
+await connection.invoke(&quot;JoinGroup&quot;, &quot;calendarioGeneral&quot;);
+
+// Personal administrativo
+await connection.invoke(&quot;JoinGroup&quot;, &quot;admin&quot;);
+</code></pre>
+<h4 id="ventajas-de-la-agrupación">Ventajas de la Agrupación</h4>
+<ul>
+<li><strong>Reduce tráfico</strong> enviando solo notificaciones relevantes</li>
+<li><strong>Mejora rendimiento</strong> del servidor</li>
+<li><strong>Experiencias personalizadas</strong> según contexto del usuario</li>
+<li><strong>Facilita debugging</strong> y monitoreo</li>
+</ul>
+<h3 id="leavegroupstring-groupname">LeaveGroup(string groupName)</h3>
+<p>Remueve la conexión actual de un grupo específico.</p>
+<h4 id="casos-de-uso">Casos de Uso</h4>
+<pre><code class="lang-javascript">// Usuario navega de una fecha a otra
+await connection.invoke(&quot;LeaveGroup&quot;, &quot;fecha-2024-03-15&quot;);
+await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-16&quot;);
+
+// Usuario cambia de vista
+await connection.invoke(&quot;LeaveGroup&quot;, &quot;horario-123&quot;);
+await connection.invoke(&quot;JoinGroup&quot;, &quot;calendarioGeneral&quot;);
+</code></pre>
+<h4 id="beneficios">Beneficios</h4>
+<ul>
+<li><strong>Optimización de recursos</strong> del servidor</li>
+<li><strong>Mejor experiencia</strong> sin notificaciones irrelevantes</li>
+<li><strong>Debugging más preciso</strong> con grupos específicos</li>
+</ul>
+<h3 id="ondisconnectedasyncexception-exception">OnDisconnectedAsync(Exception? exception)</h3>
+<p>Maneja la desconexión automática de clientes.</p>
+<h4 id="funcionalidades">Funcionalidades</h4>
+<ul>
+<li><strong>Limpieza automática</strong> de todos los grupos</li>
+<li><strong>Liberación de recursos</strong> asociados</li>
+<li><strong>Logging opcional</strong> para monitoreo</li>
+</ul>
+<h4 id="tipos-de-desconexión">Tipos de Desconexión</h4>
+<ul>
+<li><strong>Normal</strong>: Usuario cierra navegador o navega fuera</li>
+<li><strong>Por timeout</strong>: Problemas de red o inactividad</li>
+<li><strong>Por error</strong>: Problemas del servidor o excepciones</li>
+<li><strong>Programática</strong>: Aplicación llama explícitamente a disconnect()</li>
+</ul>
+<h2 id="integración-con-el-sistema">Integración con el Sistema</h2>
+<h3 id="disponibilidadnotificationservice">DisponibilidadNotificationService</h3>
+<p>Servicio que utiliza el Hub para enviar notificaciones:</p>
+<pre><code class="lang-csharp">public class DisponibilidadNotificationService
+{
+    private readonly IHubContext&lt;DisponibilidadHub, IDisponibilidadClient&gt; _hubContext;
+
+    public async Task NotificarFechaNoDisponible(DateOnly fecha)
+    {
+        await _hubContext.Clients.All
+            .FechaNoDisponible(fecha.ToString(&quot;yyyy-MM-dd&quot;));
+    }
+
+    public async Task NotificarHorarioNoDisponible(int idHorario)
+    {
+        await _hubContext.Clients.All
+            .HorarioNoDisponible(idHorario);
+    }
+
+    public async Task ActualizarVentanillasDisponibles(int idHorario, int ventanillas)
+    {
+        await _hubContext.Clients.Group($&quot;horario-{idHorario}&quot;)
+            .ActualizarVentanillasDisponibles(idHorario, ventanillas);
+    }
+}
+</code></pre>
+<h3 id="citacompletaservice">CitaCompletaService</h3>
+<p>Disparador principal de notificaciones:</p>
+<pre><code class="lang-csharp">public async Task&lt;CitaReadDto&gt; CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
+{
+    // ... creación de cita ...
+
+    // Notificar cambios después de confirmar transacción
+    await _notificationService.VerificarYNotificarCambiosDisponibilidad(citaDto.IdHorario);
+
+    // Verificar si la fecha completa perdió disponibilidad
+    var fechasDisponibles = await _disponibilidadHorarioService.GetFechasDisponiblesAsync();
+    if (!fechasDisponibles.Contains(horario.Fecha))
+    {
+        await _notificationService.NotificarFechaNoDisponible(horario.Fecha);
+    }
+
+    return citaCreada;
+}
+</code></pre>
+<h2 id="configuración-del-sistema">Configuración del Sistema</h2>
+<h3 id="programcs">Program.cs</h3>
+<pre><code class="lang-csharp">// Registrar SignalR
+builder.Services.AddSignalR();
+
+// Registrar servicios relacionados
+builder.Services.AddScoped&lt;IDisponibilidadNotificationService, DisponibilidadNotificationService&gt;();
+
+var app = builder.Build();
+
+// Configurar endpoint del hub
+app.MapHub&lt;DisponibilidadHub&gt;(&quot;/DisponibilidadHub&quot;);
+</code></pre>
+<h3 id="cliente-javascriptblazor">Cliente JavaScript/Blazor</h3>
+<pre><code class="lang-javascript">// Establecer conexión
+const connection = new signalR.HubConnectionBuilder()
+    .withUrl(&quot;/DisponibilidadHub&quot;)
+    .build();
+
+// Configurar manejadores de eventos
+connection.on(&quot;FechaNoDisponible&quot;, function (fecha) {
+    console.log(`Fecha ${fecha} ya no tiene disponibilidad`);
+    // Actualizar UI - remover fecha del calendario
+    removerFechaDelCalendario(fecha);
+});
+
+connection.on(&quot;HorarioNoDisponible&quot;, function (idHorario) {
+    console.log(`Horario ${idHorario} ya no está disponible`);
+    // Actualizar UI - deshabilitar horario
+    deshabilitarHorario(idHorario);
+});
+
+connection.on(&quot;ActualizarVentanillasDisponibles&quot;, function (idHorario, ventanillas) {
+    console.log(`Horario ${idHorario} ahora tiene ${ventanillas} ventanillas disponibles`);
+    // Actualizar contador en tiempo real
+    actualizarContadorVentanillas(idHorario, ventanillas);
+});
+
+// Iniciar conexión
+await connection.start();
+
+// Unirse a grupos relevantes
+await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;);
+</code></pre>
+<h2 id="casos-de-uso-en-tiempo-real">Casos de Uso en Tiempo Real</h2>
+<h3 id="1-sistema-de-citas-concurrentes">1. Sistema de Citas Concurrentes</h3>
+<p><strong>Problema</strong>: Múltiples usuarios consultando disponibilidad simultáneamente</p>
+<p><strong>Solución</strong>:</p>
+<pre><code class="lang-javascript">// Usuario A está viendo horarios del 15 de marzo
+await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;);
+
+// Usuario B crea una cita, agotando un horario
+// Sistema automáticamente notifica a Usuario A
+connection.on(&quot;HorarioNoDisponible&quot;, function(idHorario) {
+    // UI se actualiza inmediatamente
+    $(&quot;#horario-&quot; + idHorario).addClass(&quot;no-disponible&quot;);
+});
+</code></pre>
+<h3 id="2-actualizaciones-de-capacidad">2. Actualizaciones de Capacidad</h3>
+<p><strong>Problema</strong>: Mostrar información precisa de ventanillas disponibles</p>
+<p><strong>Solución</strong>:</p>
+<pre><code class="lang-javascript">// Usuario viendo horario específico
+await connection.invoke(&quot;JoinGroup&quot;, &quot;horario-123&quot;);
+
+// Recibir actualizaciones de capacidad en tiempo real
+connection.on(&quot;ActualizarVentanillasDisponibles&quot;, function(idHorario, ventanillas) {
+    $(&quot;#ventanillas-disponibles-&quot; + idHorario).text(ventanillas + &quot; disponibles&quot;);
+
+    if (ventanillas === 0) {
+        $(&quot;#btn-seleccionar-&quot; + idHorario).prop(&quot;disabled&quot;, true);
+    }
+});
+</code></pre>
+<h3 id="3-administración-en-tiempo-real">3. Administración en Tiempo Real</h3>
+<p><strong>Problema</strong>: Personal administrativo necesita visibilidad completa</p>
+<p><strong>Solución</strong>:</p>
+<pre><code class="lang-javascript">// Administradores reciben todas las notificaciones
+await connection.invoke(&quot;JoinGroup&quot;, &quot;admin&quot;);
+
+connection.on(&quot;FechaNoDisponible&quot;, function(fecha) {
+    // Dashboard administrativo se actualiza
+    actualizarDashboard(fecha, &quot;fecha_completa&quot;);
+});
+
+connection.on(&quot;HorarioNoDisponible&quot;, function(idHorario) {
+    // Métricas de utilización en tiempo real
+    actualizarMetricasUtilizacion(idHorario);
+});
+</code></pre>
+<h2 id="consideraciones-de-rendimiento">Consideraciones de Rendimiento</h2>
+<h3 id="gestión-de-conexiones">Gestión de Conexiones</h3>
+<ul>
+<li><strong>Limpieza automática</strong> al desconectar previene memory leaks</li>
+<li><strong>Grupos específicos</strong> reducen tráfico innecesario</li>
+<li><strong>Operaciones idempotentes</strong> evitan errores de estado</li>
+</ul>
+<h3 id="escalabilidad">Escalabilidad</h3>
+<pre><code class="lang-csharp">// Para escalamiento horizontal con Redis
+builder.Services.AddSignalR()
+    .AddStackExchangeRedis(connectionString);
+</code></pre>
+<h3 id="optimizaciones">Optimizaciones</h3>
+<ul>
+<li><strong>Notificaciones dirigidas</strong> usando grupos en lugar de broadcast masivo</li>
+<li><strong>Batching de notificaciones</strong> cuando sea apropiado</li>
+<li><strong>Validación de disponibilidad</strong> antes de enviar notificaciones</li>
+</ul>
+<h2 id="patrones-de-manejo-de-errores">Patrones de Manejo de Errores</h2>
+<h3 id="reconexión-automática">Reconexión Automática</h3>
+<pre><code class="lang-javascript">connection.onclose(async () =&gt; {
+    // Intentar reconectar automáticamente
+    await start();
+
+    // Re-unirse a grupos relevantes
+    await rejoinRelevantGroups();
+});
+
+async function start() {
+    try {
+        await connection.start();
+        console.log(&quot;SignalR Connected.&quot;);
+    } catch (err) {
+        console.log(err);
+        setTimeout(start, 5000); // Reintentar en 5 segundos
+    }
+}
+</code></pre>
+<h3 id="manejo-de-grupos-perdidos">Manejo de Grupos Perdidos</h3>
+<pre><code class="lang-javascript">// Verificar estado de grupos después de reconectar
+connection.onreconnected(async () =&gt; {
+    // Re-unirse a grupos según estado actual de la aplicación
+    const currentDate = getCurrentSelectedDate();
+    if (currentDate) {
+        await connection.invoke(&quot;JoinGroup&quot;, `fecha-${currentDate}`);
+    }
+
+    const currentHorario = getCurrentSelectedHorario();
+    if (currentHorario) {
+        await connection.invoke(&quot;JoinGroup&quot;, `horario-${currentHorario}`);
+    }
+});
+</code></pre>
+<h2 id="monitoreo-y-debugging">Monitoreo y Debugging</h2>
+<h3 id="logging-de-conexiones">Logging de Conexiones</h3>
+<pre><code class="lang-csharp">public override async Task OnConnectedAsync()
+{
+    var connectionId = Context.ConnectionId;
+    var user = Context.User?.Identity?.Name ?? &quot;Anonymous&quot;;
+
+    _logger.LogInformation($&quot;Usuario {user} conectado: {connectionId}&quot;);
+
+    await base.OnConnectedAsync();
+}
+</code></pre>
+<h3 id="métricas-de-grupos">Métricas de Grupos</h3>
+<pre><code class="lang-csharp">// Extensión para monitorear grupos activos
+public async Task&lt;int&gt; GetGroupMemberCount(string groupName)
+{
+    // Implementación específica según backplane utilizado
+    // Redis, SQL Server, etc.
+}
+</code></pre>
+<p>El <code>DisponibilidadHub</code> es fundamental para proporcionar una experiencia de usuario fluida y actualizada en tiempo real, eliminando la necesidad de polling y garantizando que todos los usuarios tengan información precisa sobre la disponibilidad del sistema.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/hubs/disponibilidad-hub.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

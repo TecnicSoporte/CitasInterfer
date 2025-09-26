@@ -1,0 +1,802 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  commentId: T:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  id: DisponibilidadHorarioService
+  parent: CitasCoperex.Services.HorarioServices
+  children:
+  - CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.#ctor(CitasCoperex.Models.CitasCoperexContext)
+  - CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync
+  - CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  - CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: DisponibilidadHorarioService
+  nameWithType: DisponibilidadHorarioService
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/Services/HorarioServices/DisponibilidadHorarioService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: DisponibilidadHorarioService
+    path: ../Services/HorarioServices/DisponibilidadHorarioService.cs
+    startLine: 6
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.HorarioServices
+  syntax:
+    content: 'public class DisponibilidadHorarioService : IDisponibilidadHorarioService'
+    content.vb: Public Class DisponibilidadHorarioService Implements IDisponibilidadHorarioService
+  inheritance:
+  - System.Object
+  implements:
+  - CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.#ctor(CitasCoperex.Models.CitasCoperexContext)
+  commentId: M:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.#ctor(CitasCoperex.Models.CitasCoperexContext)
+  id: '#ctor(CitasCoperex.Models.CitasCoperexContext)'
+  parent: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  langs:
+  - csharp
+  - vb
+  name: DisponibilidadHorarioService(CitasCoperexContext)
+  nameWithType: DisponibilidadHorarioService.DisponibilidadHorarioService(CitasCoperexContext)
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.DisponibilidadHorarioService(CitasCoperex.Models.CitasCoperexContext)
+  type: Constructor
+  source:
+    remote:
+      path: CitasCoperex/Services/HorarioServices/DisponibilidadHorarioService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: .ctor
+    path: ../Services/HorarioServices/DisponibilidadHorarioService.cs
+    startLine: 10
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.HorarioServices
+  syntax:
+    content: public DisponibilidadHorarioService(CitasCoperexContext context)
+    parameters:
+    - id: context
+      type: CitasCoperex.Models.CitasCoperexContext
+    content.vb: Public Sub New(context As CitasCoperexContext)
+  overload: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.#ctor*
+  nameWithType.vb: DisponibilidadHorarioService.New(CitasCoperexContext)
+  fullName.vb: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.New(CitasCoperex.Models.CitasCoperexContext)
+  name.vb: New(CitasCoperexContext)
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync
+  commentId: M:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync
+  id: GetFechasDisponiblesAsync
+  parent: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  langs:
+  - csharp
+  - vb
+  name: GetFechasDisponiblesAsync()
+  nameWithType: DisponibilidadHorarioService.GetFechasDisponiblesAsync()
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync()
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/HorarioServices/DisponibilidadHorarioService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: GetFechasDisponiblesAsync
+    path: ../Services/HorarioServices/DisponibilidadHorarioService.cs
+    startLine: 15
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.HorarioServices
+  example: []
+  syntax:
+    content: public Task<List<DateOnly>> GetFechasDisponiblesAsync()
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{System.DateOnly}}
+    content.vb: Public Function GetFechasDisponiblesAsync() As Task(Of List(Of DateOnly))
+  overload: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync*
+  implements:
+  - CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetFechasDisponiblesAsync
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  commentId: M:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  id: GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  parent: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  langs:
+  - csharp
+  - vb
+  name: GetHorariosDisponiblesPorFechaAsync(DateOnly)
+  nameWithType: DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(DateOnly)
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/HorarioServices/DisponibilidadHorarioService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: GetHorariosDisponiblesPorFechaAsync
+    path: ../Services/HorarioServices/DisponibilidadHorarioService.cs
+    startLine: 45
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.HorarioServices
+  example: []
+  syntax:
+    content: public Task<List<HorarioDisponibleDto>> GetHorariosDisponiblesPorFechaAsync(DateOnly fecha)
+    parameters:
+    - id: fecha
+      type: System.DateOnly
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto}}
+    content.vb: Public Function GetHorariosDisponiblesPorFechaAsync(fecha As DateOnly) As Task(Of List(Of HorarioDisponibleDto))
+  overload: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync*
+  implements:
+  - CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+  commentId: M:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+  id: TieneVentanillasDisponiblesAsync(System.Int32)
+  parent: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  langs:
+  - csharp
+  - vb
+  name: TieneVentanillasDisponiblesAsync(int)
+  nameWithType: DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(int)
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/HorarioServices/DisponibilidadHorarioService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: TieneVentanillasDisponiblesAsync
+    path: ../Services/HorarioServices/DisponibilidadHorarioService.cs
+    startLine: 88
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.HorarioServices
+  example: []
+  syntax:
+    content: public Task<bool> TieneVentanillasDisponiblesAsync(int idHorario)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+    content.vb: Public Function TieneVentanillasDisponiblesAsync(idHorario As Integer) As Task(Of Boolean)
+  overload: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync*
+  implements:
+  - CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+  nameWithType.vb: DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(Integer)
+  fullName.vb: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(Integer)
+  name.vb: TieneVentanillasDisponiblesAsync(Integer)
+references:
+- uid: CitasCoperex.Services.HorarioServices
+  commentId: N:CitasCoperex.Services.HorarioServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.HorarioServices
+  nameWithType: CitasCoperex.Services.HorarioServices
+  fullName: CitasCoperex.Services.HorarioServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.HorarioServices
+    name: HorarioServices
+    href: CitasCoperex.Services.HorarioServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.HorarioServices
+    name: HorarioServices
+    href: CitasCoperex.Services.HorarioServices.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  commentId: T:CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  parent: CitasCoperex.Services.HorarioServices
+  href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html
+  name: IDisponibilidadHorarioService
+  nameWithType: IDisponibilidadHorarioService
+  fullName: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.#ctor*
+  commentId: Overload:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.#ctor
+  href: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_DisponibilidadHorarioService__ctor_CitasCoperex_Models_CitasCoperexContext_
+  name: DisponibilidadHorarioService
+  nameWithType: DisponibilidadHorarioService.DisponibilidadHorarioService
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.DisponibilidadHorarioService
+  nameWithType.vb: DisponibilidadHorarioService.New
+  fullName.vb: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.New
+  name.vb: New
+- uid: CitasCoperex.Models.CitasCoperexContext
+  commentId: T:CitasCoperex.Models.CitasCoperexContext
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.CitasCoperexContext.html
+  name: CitasCoperexContext
+  nameWithType: CitasCoperexContext
+  fullName: CitasCoperex.Models.CitasCoperexContext
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  href: CitasCoperex.html
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync*
+  commentId: Overload:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync
+  href: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_DisponibilidadHorarioService_GetFechasDisponiblesAsync
+  name: GetFechasDisponiblesAsync
+  nameWithType: DisponibilidadHorarioService.GetFechasDisponiblesAsync
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetFechasDisponiblesAsync
+- uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetFechasDisponiblesAsync
+  commentId: M:CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetFechasDisponiblesAsync
+  parent: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_GetFechasDisponiblesAsync
+  name: GetFechasDisponiblesAsync()
+  nameWithType: IDisponibilidadHorarioService.GetFechasDisponiblesAsync()
+  fullName: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetFechasDisponiblesAsync()
+  spec.csharp:
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetFechasDisponiblesAsync
+    name: GetFechasDisponiblesAsync
+    href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_GetFechasDisponiblesAsync
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetFechasDisponiblesAsync
+    name: GetFechasDisponiblesAsync
+    href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_GetFechasDisponiblesAsync
+  - name: (
+  - name: )
+- uid: System.Threading.Tasks.Task{System.Collections.Generic.List{System.DateOnly}}
+  commentId: T:System.Threading.Tasks.Task{System.Collections.Generic.List{System.DateOnly}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<List<DateOnly>>
+  nameWithType: Task<List<DateOnly>>
+  fullName: System.Threading.Tasks.Task<System.Collections.Generic.List<System.DateOnly>>
+  nameWithType.vb: Task(Of List(Of DateOnly))
+  fullName.vb: System.Threading.Tasks.Task(Of System.Collections.Generic.List(Of System.DateOnly))
+  name.vb: Task(Of List(Of DateOnly))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.DateOnly
+    name: DateOnly
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.DateOnly
+    name: DateOnly
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  - name: )
+  - name: )
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync*
+  commentId: Overload:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync
+  href: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_DisponibilidadHorarioService_GetHorariosDisponiblesPorFechaAsync_System_DateOnly_
+  name: GetHorariosDisponiblesPorFechaAsync
+  nameWithType: DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync
+- uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  commentId: M:CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  parent: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  isExternal: true
+  href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_GetHorariosDisponiblesPorFechaAsync_System_DateOnly_
+  name: GetHorariosDisponiblesPorFechaAsync(DateOnly)
+  nameWithType: IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(DateOnly)
+  fullName: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+  spec.csharp:
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+    name: GetHorariosDisponiblesPorFechaAsync
+    href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_GetHorariosDisponiblesPorFechaAsync_System_DateOnly_
+  - name: (
+  - uid: System.DateOnly
+    name: DateOnly
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(System.DateOnly)
+    name: GetHorariosDisponiblesPorFechaAsync
+    href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_GetHorariosDisponiblesPorFechaAsync_System_DateOnly_
+  - name: (
+  - uid: System.DateOnly
+    name: DateOnly
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  - name: )
+- uid: System.DateOnly
+  commentId: T:System.DateOnly
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  name: DateOnly
+  nameWithType: DateOnly
+  fullName: System.DateOnly
+- uid: System.Threading.Tasks.Task{System.Collections.Generic.List{CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto}}
+  commentId: T:System.Threading.Tasks.Task{System.Collections.Generic.List{CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<List<HorarioDisponibleDto>>
+  nameWithType: Task<List<HorarioDisponibleDto>>
+  fullName: System.Threading.Tasks.Task<System.Collections.Generic.List<CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto>>
+  nameWithType.vb: Task(Of List(Of HorarioDisponibleDto))
+  fullName.vb: System.Threading.Tasks.Task(Of System.Collections.Generic.List(Of CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto))
+  name.vb: Task(Of List(Of HorarioDisponibleDto))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+    name: HorarioDisponibleDto
+    href: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+    name: HorarioDisponibleDto
+    href: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto.html
+  - name: )
+  - name: )
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync*
+  commentId: Overload:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync
+  href: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_DisponibilidadHorarioService_TieneVentanillasDisponiblesAsync_System_Int32_
+  name: TieneVentanillasDisponiblesAsync
+  nameWithType: DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.TieneVentanillasDisponiblesAsync
+- uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+  commentId: M:CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+  parent: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  isExternal: true
+  href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_TieneVentanillasDisponiblesAsync_System_Int32_
+  name: TieneVentanillasDisponiblesAsync(int)
+  nameWithType: IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(int)
+  fullName: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(int)
+  nameWithType.vb: IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(Integer)
+  fullName.vb: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(Integer)
+  name.vb: TieneVentanillasDisponiblesAsync(Integer)
+  spec.csharp:
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+    name: TieneVentanillasDisponiblesAsync
+    href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_TieneVentanillasDisponiblesAsync_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.TieneVentanillasDisponiblesAsync(System.Int32)
+    name: TieneVentanillasDisponiblesAsync
+    href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html#CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_TieneVentanillasDisponiblesAsync_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )

@@ -1,0 +1,77 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Utilidades.Validators
+  commentId: N:CitasCoperex.Utilidades.Validators
+  id: CitasCoperex.Utilidades.Validators
+  children:
+  - CitasCoperex.Utilidades.Validators.CuiInfo
+  - CitasCoperex.Utilidades.Validators.CuiValidator
+  - CitasCoperex.Utilidades.Validators.ICuiValidator
+  - CitasCoperex.Utilidades.Validators.IValidator
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Utilidades.Validators
+  nameWithType: CitasCoperex.Utilidades.Validators
+  fullName: CitasCoperex.Utilidades.Validators
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Utilidades.Validators.CuiInfo
+  commentId: T:CitasCoperex.Utilidades.Validators.CuiInfo
+  parent: CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.Utilidades.Validators.CuiInfo.html
+  name: CuiInfo
+  nameWithType: CuiInfo
+  fullName: CitasCoperex.Utilidades.Validators.CuiInfo
+- uid: CitasCoperex.Utilidades.Validators.CuiValidator
+  commentId: T:CitasCoperex.Utilidades.Validators.CuiValidator
+  href: CitasCoperex.Utilidades.Validators.CuiValidator.html
+  name: CuiValidator
+  nameWithType: CuiValidator
+  fullName: CitasCoperex.Utilidades.Validators.CuiValidator
+- uid: CitasCoperex.Utilidades.Validators.ICuiValidator
+  commentId: T:CitasCoperex.Utilidades.Validators.ICuiValidator
+  parent: CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.Utilidades.Validators.ICuiValidator.html
+  name: ICuiValidator
+  nameWithType: ICuiValidator
+  fullName: CitasCoperex.Utilidades.Validators.ICuiValidator
+- uid: CitasCoperex.Utilidades.Validators.IValidator
+  commentId: T:CitasCoperex.Utilidades.Validators.IValidator
+  parent: CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.Utilidades.Validators.IValidator.html
+  name: IValidator
+  nameWithType: IValidator
+  fullName: CitasCoperex.Utilidades.Validators.IValidator
+- uid: CitasCoperex.Utilidades.Validators
+  commentId: N:CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.html
+  name: CitasCoperex.Utilidades.Validators
+  nameWithType: CitasCoperex.Utilidades.Validators
+  fullName: CitasCoperex.Utilidades.Validators
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Utilidades
+    name: Utilidades
+    href: CitasCoperex.Utilidades.html
+  - name: .
+  - uid: CitasCoperex.Utilidades.Validators
+    name: Validators
+    href: CitasCoperex.Utilidades.Validators.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Utilidades
+    name: Utilidades
+    href: CitasCoperex.Utilidades.html
+  - name: .
+  - uid: CitasCoperex.Utilidades.Validators
+    name: Validators
+    href: CitasCoperex.Utilidades.Validators.html

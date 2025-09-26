@@ -1,0 +1,250 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Hubs.IDisponibilidadClient
+  commentId: T:CitasCoperex.Hubs.IDisponibilidadClient
+  id: IDisponibilidadClient
+  parent: CitasCoperex.Hubs
+  children:
+  - CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles(System.Int32,System.Int32)
+  - CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible(System.String)
+  - CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible(System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: IDisponibilidadClient
+  nameWithType: IDisponibilidadClient
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient
+  type: Interface
+  source:
+    remote:
+      path: CitasCoperex/Hubs/IDisponibilidadClient.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IDisponibilidadClient
+    path: ../Hubs/IDisponibilidadClient.cs
+    startLine: 3
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Hubs
+  syntax:
+    content: public interface IDisponibilidadClient
+    content.vb: Public Interface IDisponibilidadClient
+- uid: CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible(System.String)
+  commentId: M:CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible(System.String)
+  id: FechaNoDisponible(System.String)
+  parent: CitasCoperex.Hubs.IDisponibilidadClient
+  langs:
+  - csharp
+  - vb
+  name: FechaNoDisponible(string)
+  nameWithType: IDisponibilidadClient.FechaNoDisponible(string)
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible(string)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Hubs/IDisponibilidadClient.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FechaNoDisponible
+    path: ../Hubs/IDisponibilidadClient.cs
+    startLine: 5
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Hubs
+  syntax:
+    content: Task FechaNoDisponible(string fecha)
+    parameters:
+    - id: fecha
+      type: System.String
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function FechaNoDisponible(fecha As String) As Task
+  overload: CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible*
+  nameWithType.vb: IDisponibilidadClient.FechaNoDisponible(String)
+  fullName.vb: CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible(String)
+  name.vb: FechaNoDisponible(String)
+- uid: CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible(System.Int32)
+  commentId: M:CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible(System.Int32)
+  id: HorarioNoDisponible(System.Int32)
+  parent: CitasCoperex.Hubs.IDisponibilidadClient
+  langs:
+  - csharp
+  - vb
+  name: HorarioNoDisponible(int)
+  nameWithType: IDisponibilidadClient.HorarioNoDisponible(int)
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible(int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Hubs/IDisponibilidadClient.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: HorarioNoDisponible
+    path: ../Hubs/IDisponibilidadClient.cs
+    startLine: 6
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Hubs
+  syntax:
+    content: Task HorarioNoDisponible(int idHorario)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function HorarioNoDisponible(idHorario As Integer) As Task
+  overload: CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible*
+  nameWithType.vb: IDisponibilidadClient.HorarioNoDisponible(Integer)
+  fullName.vb: CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible(Integer)
+  name.vb: HorarioNoDisponible(Integer)
+- uid: CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles(System.Int32,System.Int32)
+  commentId: M:CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles(System.Int32,System.Int32)
+  id: ActualizarVentanillasDisponibles(System.Int32,System.Int32)
+  parent: CitasCoperex.Hubs.IDisponibilidadClient
+  langs:
+  - csharp
+  - vb
+  name: ActualizarVentanillasDisponibles(int, int)
+  nameWithType: IDisponibilidadClient.ActualizarVentanillasDisponibles(int, int)
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles(int, int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Hubs/IDisponibilidadClient.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: ActualizarVentanillasDisponibles
+    path: ../Hubs/IDisponibilidadClient.cs
+    startLine: 7
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Hubs
+  syntax:
+    content: Task ActualizarVentanillasDisponibles(int idHorario, int ventanillasDisponibles)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+    - id: ventanillasDisponibles
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function ActualizarVentanillasDisponibles(idHorario As Integer, ventanillasDisponibles As Integer) As Task
+  overload: CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles*
+  nameWithType.vb: IDisponibilidadClient.ActualizarVentanillasDisponibles(Integer, Integer)
+  fullName.vb: CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles(Integer, Integer)
+  name.vb: ActualizarVentanillasDisponibles(Integer, Integer)
+references:
+- uid: CitasCoperex.Hubs
+  commentId: N:CitasCoperex.Hubs
+  href: CitasCoperex.html
+  name: CitasCoperex.Hubs
+  nameWithType: CitasCoperex.Hubs
+  fullName: CitasCoperex.Hubs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Hubs
+    name: Hubs
+    href: CitasCoperex.Hubs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Hubs
+    name: Hubs
+    href: CitasCoperex.Hubs.html
+- uid: CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible*
+  commentId: Overload:CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible
+  href: CitasCoperex.Hubs.IDisponibilidadClient.html#CitasCoperex_Hubs_IDisponibilidadClient_FechaNoDisponible_System_String_
+  name: FechaNoDisponible
+  nameWithType: IDisponibilidadClient.FechaNoDisponible
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient.FechaNoDisponible
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible*
+  commentId: Overload:CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible
+  href: CitasCoperex.Hubs.IDisponibilidadClient.html#CitasCoperex_Hubs_IDisponibilidadClient_HorarioNoDisponible_System_Int32_
+  name: HorarioNoDisponible
+  nameWithType: IDisponibilidadClient.HorarioNoDisponible
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient.HorarioNoDisponible
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles*
+  commentId: Overload:CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles
+  href: CitasCoperex.Hubs.IDisponibilidadClient.html#CitasCoperex_Hubs_IDisponibilidadClient_ActualizarVentanillasDisponibles_System_Int32_System_Int32_
+  name: ActualizarVentanillasDisponibles
+  nameWithType: IDisponibilidadClient.ActualizarVentanillasDisponibles
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient.ActualizarVentanillasDisponibles

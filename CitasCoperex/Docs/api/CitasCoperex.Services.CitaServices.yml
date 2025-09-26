@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.CitaServices
+  commentId: N:CitasCoperex.Services.CitaServices
+  id: CitasCoperex.Services.CitaServices
+  children:
+  - CitasCoperex.Services.CitaServices.CitaCompletaService
+  - CitasCoperex.Services.CitaServices.ICitaCompletaService
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Services.CitaServices
+  nameWithType: CitasCoperex.Services.CitaServices
+  fullName: CitasCoperex.Services.CitaServices
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService
+  commentId: T:CitasCoperex.Services.CitaServices.CitaCompletaService
+  href: CitasCoperex.Services.CitaServices.CitaCompletaService.html
+  name: CitaCompletaService
+  nameWithType: CitaCompletaService
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService
+- uid: CitasCoperex.Services.CitaServices.ICitaCompletaService
+  commentId: T:CitasCoperex.Services.CitaServices.ICitaCompletaService
+  parent: CitasCoperex.Services.CitaServices
+  href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html
+  name: ICitaCompletaService
+  nameWithType: ICitaCompletaService
+  fullName: CitasCoperex.Services.CitaServices.ICitaCompletaService
+- uid: CitasCoperex.Services.CitaServices
+  commentId: N:CitasCoperex.Services.CitaServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.CitaServices
+  nameWithType: CitasCoperex.Services.CitaServices
+  fullName: CitasCoperex.Services.CitaServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.CitaServices
+    name: CitaServices
+    href: CitasCoperex.Services.CitaServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.CitaServices
+    name: CitaServices
+    href: CitasCoperex.Services.CitaServices.html

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>DTOs del Sistema CitasCoperex | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="DTOs del Sistema CitasCoperex | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/dtos/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dtos-del-sistema-citascoperex">DTOs del Sistema CitasCoperex</h1>
+
+<p>Los Data Transfer Objects (DTOs) son el mecanismo principal de comunicación entre las diferentes capas del sistema, proporcionando una abstracción limpia y validada de los datos.</p>
+<h2 id="-arquitectura-de-dtos">🏗️ Arquitectura de DTOs</h2>
+<h3 id="principios-de-diseño">Principios de Diseño</h3>
+<ul>
+<li><strong>Command-Query Separation</strong>: DTOs separados para lectura (<code>ReadDto</code>) y escritura (<code>CreateDto</code>)</li>
+<li><strong>Validación en la frontera</strong>: Validaciones aplicadas en los DTOs de entrada</li>
+<li><strong>Optimización de navegaciones</strong>: DTOs simples vs completos según el caso de uso</li>
+<li><strong>Mapeo automático</strong>: Integración con AutoMapper para conversiones eficientes</li>
+</ul>
+<h3 id="convenciones-de-nomenclatura">Convenciones de Nomenclatura</h3>
+<table>
+<thead>
+<tr>
+<th>Sufijo</th>
+<th>Propósito</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CreateDto</code></td>
+<td>Crear nuevas entidades</td>
+<td><code>ClienteCreateDto</code></td>
+</tr>
+<tr>
+<td><code>ReadDto</code></td>
+<td>Leer información completa</td>
+<td><code>CitaReadDto</code></td>
+</tr>
+<tr>
+<td><code>SimpleReadDto</code></td>
+<td>Leer información básica</td>
+<td><code>HorarioSimpleReadDto</code></td>
+</tr>
+<tr>
+<td><code>UpdateDto</code></td>
+<td>Actualizar entidades existentes</td>
+<td><code>ClienteUpdateDto</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="-categorías-de-dtos">📋 Categorías de DTOs</h2>
+<h3 id="dtos-de-horario"><a href="horario-dtos.html">DTOs de Horario</a></h3>
+<p>Gestión de información temporal y disponibilidad de ventanillas.</p>
+<ul>
+<li><strong>HorarioDisponibleDto</strong>: Consulta de disponibilidad con ventanillas libres</li>
+<li><strong>HorarioSimpleReadDto</strong>: Información básica para navegaciones optimizadas</li>
+</ul>
+<h3 id="dtos-de-horarioventanilla"><a href="horario-ventanilla-dtos.html">DTOs de HorarioVentanilla</a></h3>
+<p>Relación entre horarios y ventanillas para asignación de citas.</p>
+<ul>
+<li><strong>HorarioVentanillaCreateDto</strong>: Crear asignaciones horario-ventanilla</li>
+<li><strong>HorarioVentanillaReadDto</strong>: Información completa con navegaciones</li>
+</ul>
+<h3 id="dtos-de-vendedor-y-ventanilla"><a href="vendedor-ventanilla-dtos.html">DTOs de Vendedor y Ventanilla</a></h3>
+<p>Personal de atención y recursos físicos del sistema.</p>
+<ul>
+<li><strong>VendedorReadDto</strong>: Información completa del personal con nombre calculado</li>
+<li><strong>VentanillaSimpleReadDto</strong>: Datos básicos de ventanillas para navegaciones</li>
+</ul>
+<h3 id="dtos-de-cliente">DTOs de Cliente</h3>
+<p>Gestión de información de clientes con validación de CUI guatemalteco.</p>
+<ul>
+<li><strong>ClienteCreateDto</strong>: Registro de nuevos clientes</li>
+<li><strong>ClienteReadDto</strong>: Información completa para mostrar</li>
+</ul>
+<h3 id="dtos-de-cita">DTOs de Cita</h3>
+<p>Gestión del proceso completo de citas.</p>
+<ul>
+<li><strong>CitaCompletaCreateDto</strong>: Creación transaccional cliente + cita</li>
+<li><strong>CitaCreateDto</strong>: Crear cita con cliente existente</li>
+<li><strong>CitaReadDto</strong>: Información completa con navegaciones</li>
+</ul>
+<h3 id="dtos-de-formularios">DTOs de Formularios</h3>
+<p>Sistema de acceso mediante tokens únicos.</p>
+<ul>
+<li><strong>FormularioGeneradoCreateDto</strong>: Crear formularios con tokens</li>
+<li><strong>FormularioGeneradoReadDto</strong>: Información del formulario creado</li>
+<li><strong>FormularioGeneradoByTokenDto</strong>: Consulta completa por token con validación</li>
+</ul>
+<h2 id="-flujos-de-transformación">🔄 Flujos de Transformación</h2>
+<h3 id="creación-de-cita-completa">Creación de Cita Completa</h3>
+<pre><code class="lang-mermaid">graph TD
+    A[CitaCompletaCreateDto] --&gt; B[Validaciones]
+    B --&gt; C[ClienteCreateDto]
+    B --&gt; D[HorarioVentanillaCreateDto]
+    B --&gt; E[CitaCreateDto]
+    B --&gt; F[FormularioGeneradoCreateDto]
+
+    C --&gt; G[ClienteReadDto]
+    D --&gt; H[HorarioVentanillaReadDto]
+    E --&gt; I[CitaReadDto]
+    F --&gt; J[FormularioGeneradoReadDto]
+
+    G --&gt; K[Respuesta Completa]
+    H --&gt; K
+    I --&gt; K
+    J --&gt; K
+</code></pre>
+<h3 id="navegaciones-optimizadas">Navegaciones Optimizadas</h3>
+<pre><code class="lang-mermaid">graph LR
+    A[CitaReadDto] --&gt; B[ClienteReadDto]
+    A --&gt; C[HorarioVentanillaReadDto]
+
+    C --&gt; D[HorarioSimpleReadDto]
+    C --&gt; E[VentanillaSimpleReadDto]
+
+    E --&gt; F[IdVendedor]
+
+    style D fill:#e8f5e8
+    style E fill:#e8f5e8
+    style F fill:#fff3cd
+</code></pre>
+<h2 id="-patrones-de-optimización">🎯 Patrones de Optimización</h2>
+<h3 id="dtos-simples-vs-completos">DTOs Simples vs Completos</h3>
+<table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>DTO Recomendado</th>
+<th>Ventaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navegación anidada</strong></td>
+<td><code>SimpleReadDto</code></td>
+<td>Reduce joins y transferencia</td>
+</tr>
+<tr>
+<td><strong>Administración completa</strong></td>
+<td><code>ReadDto</code></td>
+<td>Información contextual completa</td>
+</tr>
+<tr>
+<td><strong>Listados básicos</strong></td>
+<td><code>SimpleReadDto</code></td>
+<td>Mejor rendimiento</td>
+</tr>
+<tr>
+<td><strong>Detalles específicos</strong></td>
+<td><code>ReadDto</code></td>
+<td>Experiencia de usuario rica</td>
+</tr>
+</tbody>
+</table>
+<h3 id="estrategias-de-carga">Estrategias de Carga</h3>
+<pre><code class="lang-csharp">// Lazy Loading - Solo cuando se necesite
+public VentanillaSimpleReadDto? Ventanilla { get; set; }
+
+// Eager Loading - Información completa
+var cita = await _context.Citas
+    .Include(c =&gt; c.IdHorarioVentanillaNavigation)
+        .ThenInclude(hv =&gt; hv.IdHorarioNavigation)
+    .Include(c =&gt; c.IdHorarioVentanillaNavigation)
+        .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
+    .Include(c =&gt; c.IdClienteNavigation)
+    .FirstAsync(c =&gt; c.Id == id);
+</code></pre>
+<h2 id="-diagramas-de-relaciones">📊 <a href="../architecture/dto-relationships.html">Diagramas de Relaciones</a></h2>
+<p>Visualización completa de las relaciones entre DTOs del sistema con:</p>
+<ul>
+<li><strong>Diagramas UML</strong> de clases y relaciones</li>
+<li><strong>Flujos de transformación</strong> paso a paso</li>
+<li><strong>Matriz de dependencias</strong> entre DTOs</li>
+<li><strong>Patrones de diseño</strong> identificados</li>
+</ul>
+<h2 id="-configuración-de-automapper">🔧 Configuración de AutoMapper</h2>
+<h3 id="configuraciones-especiales">Configuraciones Especiales</h3>
+<pre><code class="lang-csharp">// Generación automática de valores
+CreateMap&lt;FormularioGeneradoCreateDto, FormulariosGenerado&gt;()
+    .ForMember(dest =&gt; dest.Token, opt =&gt; opt.MapFrom(src =&gt; Guid.NewGuid()))
+    .ForMember(dest =&gt; dest.FechaCreacion, opt =&gt; opt.MapFrom(src =&gt; DateTime.Now));
+
+// Validación de vigencia
+CreateMap&lt;FormulariosGenerado, FormularioGeneradoByTokenDto&gt;()
+    .ForMember(dest =&gt; dest.EsValido, opt =&gt; opt.MapFrom(src =&gt;
+        src.FechaExpiracion == null || src.FechaExpiracion &gt; DateTime.Now));
+
+// Nombres completos calculados
+CreateMap&lt;Vendedor, VendedorReadDto&gt;()
+    .ForMember(dest =&gt; dest.NombreCompleto, opt =&gt; opt.MapFrom(src =&gt;
+        $&quot;{src.PrimerNombre} {src.SegundoNombre} {src.TercerNombre} {src.PrimerApellido} {src.SegundoApellido}&quot;
+        .Trim().Replace(&quot;  &quot;, &quot; &quot;)));
+</code></pre>
+<h3 id="proyecciones-optimizadas">Proyecciones Optimizadas</h3>
+<pre><code class="lang-csharp">// Para consultas que solo necesitan datos específicos
+var ventanillasBasicas = await _context.Ventanillas
+    .Select(v =&gt; new VentanillaSimpleReadDto
+    {
+        Id = v.Id,
+        Numero = v.Numero,
+        Estado = v.Estado,
+        IdVendedor = v.IdVendedor
+    })
+    .ToListAsync();
+</code></pre>
+<h2 id="-mejores-prácticas">🚀 Mejores Prácticas</h2>
+<h3 id="validaciones">Validaciones</h3>
+<pre><code class="lang-csharp">public class CitaCompletaCreateDto
+{
+    [Required(ErrorMessage = &quot;El nombre del cliente es requerido&quot;)]
+    public string NombreCliente { get; set; } = string.Empty;
+
+    [CuiSinGuiones(ErrorMessage = &quot;CUI debe tener formato válido&quot;)]
+    public string Cui { get; set; } = string.Empty;
+
+    [EmailAddress(ErrorMessage = &quot;Email debe tener formato válido&quot;)]
+    public string EmailCliente { get; set; } = string.Empty;
+
+    [Compare(nameof(EmailCliente), ErrorMessage = &quot;Los emails deben coincidir&quot;)]
+    public string ConfirmarEmailCliente { get; set; } = string.Empty;
+}
+</code></pre>
+<h3 id="inicialización-segura">Inicialización Segura</h3>
+<pre><code class="lang-csharp">public class HorarioVentanillaReadDto
+{
+    // Inicialización de colecciones para evitar null reference
+    public List&lt;CitaReadDto&gt; Citas { get; set; } = new List&lt;CitaReadDto&gt;();
+}
+
+public class HorarioDisponibleDto
+{
+    // Inicialización de listas específicas
+    public List&lt;int&gt; VentanillasLibres { get; set; } = new List&lt;int&gt;();
+}
+</code></pre>
+<h3 id="documentación-xml">Documentación XML</h3>
+<p>Todos los DTOs incluyen documentación XML completa que describe:</p>
+<ul>
+<li><strong>Propósito específico</strong> del DTO</li>
+<li><strong>Casos de uso principales</strong></li>
+<li><strong>Relaciones con otros DTOs</strong></li>
+<li><strong>Optimizaciones de rendimiento</strong></li>
+<li><strong>Consideraciones de seguridad</strong></li>
+</ul>
+<p>Los DTOs del sistema CitasCoperex proporcionan una base sólida para la comunicación entre capas, optimizando tanto el rendimiento como la mantenibilidad del código.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/dtos/index.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

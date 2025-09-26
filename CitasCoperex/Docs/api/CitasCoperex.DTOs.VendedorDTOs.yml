@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.VendedorDTOs
+  commentId: N:CitasCoperex.DTOs.VendedorDTOs
+  id: CitasCoperex.DTOs.VendedorDTOs
+  children:
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.DTOs.VendedorDTOs
+  nameWithType: CitasCoperex.DTOs.VendedorDTOs
+  fullName: CitasCoperex.DTOs.VendedorDTOs
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  commentId: T:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html
+  name: VendedorReadDto
+  nameWithType: VendedorReadDto
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto

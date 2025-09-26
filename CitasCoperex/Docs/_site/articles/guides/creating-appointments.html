@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gu&#237;a: Creaci&#243;n de Citas Paso a Paso | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gu&#237;a: Creaci&#243;n de Citas Paso a Paso | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/guides/creating-appointments.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="guía-creación-de-citas-paso-a-paso">Guía: Creación de Citas Paso a Paso</h1>
+
+<p>Esta guía te mostrará cómo utilizar el sistema para crear citas completas de manera efectiva.</p>
+<h2 id="proceso-completo-de-creación">Proceso Completo de Creación</h2>
+<h3 id="1-preparación-de-datos">1. Preparación de Datos</h3>
+<p>Antes de crear una cita, asegúrate de tener:</p>
+<ul>
+<li><strong>Horario disponible</strong> seleccionado</li>
+<li><strong>Datos completos del cliente</strong></li>
+<li><strong>CUI válido</strong> del cliente</li>
+<li><strong>Email confirmado</strong> del cliente</li>
+</ul>
+<h3 id="2-creación-del-dto">2. Creación del DTO</h3>
+<pre><code class="lang-csharp">var citaCompleta = new CitaCompletaCreateDto
+{
+    // Horario seleccionado
+    IdHorario = 123,
+
+    // Datos del cliente
+    NombreCliente = &quot;Juan Carlos Pérez López&quot;,
+    TelefonoCliente = &quot;12345678&quot;,
+    EmailCliente = &quot;juan.perez@email.com&quot;,
+    ConfirmarEmailCliente = &quot;juan.perez@email.com&quot;, // Debe coincidir exactamente
+    Cui = &quot;1234567890123&quot;, // CUI guatemalteco válido
+
+    // Información adicional
+    Observaciones = &quot;Primera consulta - solicita información sobre productos&quot;
+};
+</code></pre>
+<h3 id="3-validaciones-automáticas">3. Validaciones Automáticas</h3>
+<p>El sistema validará automáticamente:</p>
+<h4 id="restricción-temporal">Restricción Temporal</h4>
+<pre><code class="lang-csharp">// Se verifica automáticamente que el cliente pueda crear una nueva cita
+bool puedeCrear = await PuedeCrearNuevaCitaAsync(citaDto.Cui);
+if (!puedeCrear)
+{
+    throw new InvalidOperationException(
+        &quot;Estimado usuario, debe esperar al menos 24 horas desde la generación de su última cita para generar una nueva cita.&quot;
+    );
+}
+</code></pre>
+<h4 id="disponibilidad-de-horarios">Disponibilidad de Horarios</h4>
+<pre><code class="lang-csharp">// Verificación automática de ventanillas disponibles
+bool hayDisponibilidad = await TieneVentanillasDisponiblesAsync(citaDto.IdHorario);
+if (!hayDisponibilidad)
+{
+    throw new InvalidOperationException(&quot;No hay ventanillas disponibles para este horario&quot;);
+}
+</code></pre>
+<h3 id="4-llamada-al-servicio">4. Llamada al Servicio</h3>
+<pre><code class="lang-csharp">try
+{
+    var citaCreada = await _citaCompletaService.CrearCitaCompletaAsync(citaCompleta);
+
+    // La cita fue creada exitosamente
+    Console.WriteLine($&quot;Cita creada con ID: {citaCreada.Id}&quot;);
+    Console.WriteLine($&quot;Cliente: {citaCreada.Cliente?.Nombre}&quot;);
+    Console.WriteLine($&quot;Ventanilla asignada: {citaCreada.HorarioVentanilla?.Ventanilla?.Numero}&quot;);
+}
+catch (InvalidOperationException ex)
+{
+    // Manejar errores de negocio (24 horas, disponibilidad, etc.)
+    Console.WriteLine($&quot;Error: {ex.Message}&quot;);
+}
+catch (Exception ex)
+{
+    // Manejar otros errores
+    Console.WriteLine($&quot;Error inesperado: {ex.Message}&quot;);
+}
+</code></pre>
+<h2 id="flujo-interno-del-sistema">Flujo Interno del Sistema</h2>
+<h3 id="paso-1-validaciones-iniciales">Paso 1: Validaciones Iniciales</h3>
+<ol>
+<li>Verifica restricción de 24 horas del cliente</li>
+<li>Confirma disponibilidad de ventanillas para el horario</li>
+<li>Valida formato y datos del DTO</li>
+</ol>
+<h3 id="paso-2-asignación-de-ventanilla">Paso 2: Asignación de Ventanilla</h3>
+<pre><code class="lang-csharp">// El sistema asigna automáticamente una ventanilla aleatoria
+int numeroVentanilla = await AsignarVentanillaAleatoria(citaDto.IdHorario);
+</code></pre>
+<h3 id="paso-3-creación-transaccional">Paso 3: Creación Transaccional</h3>
+<pre><code class="lang-csharp">using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
+
+try
+{
+    // 1. Crear cliente
+    var cliente = await CrearCliente(clienteDto);
+
+    // 2. Crear/encontrar HorarioVentanilla
+    var horarioVentanilla = await ObtenerHorarioVentanilla(idHorario, idVentanilla);
+
+    // 3. Crear cita
+    var cita = await CrearCita(citaDto, cliente.Id, horarioVentanilla.Id);
+
+    // 4. Generar formulario con token
+    var formulario = await GenerarFormulario(cita.Id);
+
+    await transaction.CommitAsync();
+}
+catch
+{
+    await transaction.RollbackAsync();
+    throw;
+}
+</code></pre>
+<h3 id="paso-4-notificaciones">Paso 4: Notificaciones</h3>
+<ol>
+<li><strong>Correo al cliente</strong> con confirmación y token del formulario</li>
+<li><strong>Correo al vendedor</strong> con datos completos de la cita</li>
+<li><strong>Actualización de disponibilidad</strong> en tiempo real</li>
+</ol>
+<h2 id="validaciones-específicas-de-campos">Validaciones Específicas de Campos</h2>
+<h3 id="cui-código-único-de-identificación">CUI (Código Único de Identificación)</h3>
+<pre><code class="lang-csharp">[CuiSinGuiones]
+[Required(ErrorMessage = &quot;El CUI es requerido&quot;)]
+public string? Cui { get; set; }
+</code></pre>
+<p><strong>Validaciones aplicadas:</strong></p>
+<ul>
+<li>Formato de 13 dígitos exactos</li>
+<li>Dígito verificador matemáticamente correcto</li>
+<li>Código de departamento válido (01-22)</li>
+<li>Código de municipio válido para el departamento</li>
+<li>Limpieza automática de guiones y espacios</li>
+</ul>
+<h3 id="email-y-confirmación">Email y Confirmación</h3>
+<pre><code class="lang-csharp">[EmailAddress(ErrorMessage = &quot;Formato de email inválido&quot;)]
+public string? EmailCliente { get; set; }
+
+[Required(ErrorMessage = &quot;La confirmación del email es obligatoria&quot;)]
+[Compare(nameof(EmailCliente), ErrorMessage = &quot;Los correos electrónicos no coinciden&quot;)]
+public string ConfirmarEmailCliente { get; set; } = string.Empty;
+</code></pre>
+<h3 id="teléfono">Teléfono</h3>
+<pre><code class="lang-csharp">[RegularExpression(@&quot;^\d{8}$&quot;, ErrorMessage = &quot;El teléfono debe contener 8 dígitos&quot;)]
+[Required(ErrorMessage = &quot;El número de teléfono es requerido&quot;)]
+public string? TelefonoCliente { get; set; }
+</code></pre>
+<h2 id="casos-de-error-comunes">Casos de Error Comunes</h2>
+<h3 id="error-de-24-horas">Error de 24 Horas</h3>
+<pre><code>&quot;Estimado usuario, debe esperar al menos 24 horas desde la generación de su última cita para generar una nueva cita.&quot;
+</code></pre>
+<p><strong>Solución</strong>: Esperar el tiempo requerido o verificar si el CUI es correcto.</p>
+<h3 id="sin-disponibilidad">Sin Disponibilidad</h3>
+<pre><code>&quot;No hay ventanillas disponibles para este horario&quot;
+</code></pre>
+<p><strong>Solución</strong>: Seleccionar un horario diferente con disponibilidad.</p>
+<h3 id="cui-inválido">CUI Inválido</h3>
+<pre><code>&quot;CUI inválido: Dígito verificador incorrecto&quot;
+</code></pre>
+<p><strong>Solución</strong>: Verificar que el CUI esté completo y sea válido.</p>
+<h3 id="emails-no-coinciden">Emails no Coinciden</h3>
+<pre><code>&quot;Los correos electrónicos no coinciden&quot;
+</code></pre>
+<p><strong>Solución</strong>: Asegurar que EmailCliente y ConfirmarEmailCliente sean idénticos.</p>
+<h2 id="mejores-prácticas">Mejores Prácticas</h2>
+<h3 id="1-validación-previa">1. Validación Previa</h3>
+<pre><code class="lang-csharp">// Verificar disponibilidad antes de mostrar formulario al usuario
+var fechasDisponibles = await _disponibilidadService.GetFechasDisponiblesAsync();
+var horariosDisponibles = await _disponibilidadService.GetHorariosDisponiblesPorFechaAsync(fecha);
+</code></pre>
+<h3 id="2-manejo-de-errores">2. Manejo de Errores</h3>
+<pre><code class="lang-csharp">try
+{
+    var cita = await _service.CrearCitaCompletaAsync(dto);
+    // Éxito
+}
+catch (InvalidOperationException ex) when (ex.Message.Contains(&quot;24 horas&quot;))
+{
+    // Manejo específico para restricción temporal
+}
+catch (InvalidOperationException ex) when (ex.Message.Contains(&quot;ventanillas&quot;))
+{
+    // Manejo específico para falta de disponibilidad
+}
+</code></pre>
+<h3 id="3-feedback-al-usuario">3. Feedback al Usuario</h3>
+<ul>
+<li>Mostrar mensajes claros sobre restricciones</li>
+<li>Indicar horarios disponibles</li>
+<li>Confirmar creación exitosa con detalles de la cita</li>
+<li>Proporcionar número de referencia o token</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/guides/creating-appointments.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,748 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+  commentId: T:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+  id: HorarioVentanillaCreateDto
+  parent: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  children:
+  - CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado
+  - CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario
+  - CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla
+  langs:
+  - csharp
+  - vb
+  name: HorarioVentanillaCreateDto
+  nameWithType: HorarioVentanillaCreateDto
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: HorarioVentanillaCreateDto
+    path: ../DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+    startLine: 45
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  summary: >-
+    DTO para crear asignaciones de ventanillas a horarios específicos.
+
+    Se utiliza para establecer la relación entre horarios y ventanillas, permitiendo que las citas se asignen a combinaciones específicas.
+  remarks: >-
+    Este DTO se utiliza para:
+
+    - Asignar ventanillas específicas a horarios determinados en el sistema
+
+    - Crear la relación HorarioVentanilla necesaria para el funcionamiento de citas
+
+    - Establecer disponibilidad de ventanillas para horarios específicos
+
+    - Controlar qué ventanillas están activas en cada bloque horario
+
+
+    Contexto en el flujo de citas:
+
+    - CitaCompletaService usa este DTO para asignar ventanillas automáticamente
+
+    - Se crea cuando una ventanilla seleccionada aleatoriamente no tiene asignación previa al horario
+
+    - Establece la base para que las citas puedan referenciar combinaciones horario-ventanilla
+
+    - Permite control granular de disponibilidad por horario y ventanilla
+
+
+    Configuración automática en AutoMapper:
+
+    - Id: Se ignora (auto-generado por la base de datos)
+
+    - FechaAsignacion: Se establece automáticamente como DateTime.Now
+
+    - Estado: Se toma del DTO o se establece como true por defecto
+
+    - IdHorario e IdVentanilla: Se mapean directamente desde el DTO
+
+
+    Validaciones importantes:
+
+    - IdHorario debe referenciar un horario existente y válido
+
+    - IdVentanilla debe referenciar una ventanilla existente y activa
+
+    - La combinación horario-ventanilla no debe existir previamente si Estado es true
+
+    - Ambos IDs son obligatorios para garantizar integridad referencial
+
+
+    Uso en CitaCompletaService:
+
+    1. Se selecciona una ventanilla aleatoria de las disponibles
+
+    2. Se verifica si ya existe asignación para esa ventanilla en el horario
+
+    3. Si no existe, se crea este DTO con los IDs correspondientes
+
+    4. Se persiste la asignación en la base de datos
+
+    5. Se usa la nueva asignación para crear la cita
+
+
+    Estados de asignación:
+
+    - true (Activo): La ventanilla está disponible para citas en este horario
+
+    - false (Inactivo): La ventanilla está temporalmente deshabilitada para este horario
+
+    - null: Se convierte automáticamente a true en el mapeo
+  example: []
+  syntax:
+    content: public class HorarioVentanillaCreateDto
+    content.vb: Public Class HorarioVentanillaCreateDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario
+  commentId: P:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario
+  id: IdHorario
+  parent: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: IdHorario
+  nameWithType: HorarioVentanillaCreateDto.IdHorario
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorario
+    path: ../DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+    startLine: 77
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  summary: Identificador del horario al cual se asignará la ventanilla.
+  remarks: >-
+    Este campo establece la relación con un horario específico del sistema.
+
+
+    Propósitos principales:
+
+    - Vincular la asignación a un bloque temporal específico
+
+    - Permitir que las citas referencien la combinación horario-ventanilla
+
+    - Establecer el contexto temporal para la disponibilidad de la ventanilla
+
+    - Facilitar consultas de disponibilidad por horario
+
+
+    Validaciones críticas:
+
+    - Campo obligatorio (Required) - no puede ser 0 o nulo
+
+    - Debe existir un horario con este ID en la tabla Horarios
+
+    - El horario debe tener fecha futura o actual para nuevas asignaciones
+
+    - Se valida integridad referencial en la base de datos
+
+
+    Uso en CitaCompletaService:
+
+    - Se obtiene del citaDto.IdHorario al crear citas completas
+
+    - Se usa para verificar disponibilidad antes de asignar ventanillas
+
+    - Permite localizar ventanillas ya asignadas al horario específico
+
+    - Base para la creación de la entidad HorarioVentanilla
+
+
+    Relación con disponibilidad:
+
+    - DisponibilidadHorarioService usa esta relación para calcular ventanillas libres
+
+    - Solo horarios con al menos una ventanilla asignada pueden tener citas
+
+    - La asignación determina la capacidad máxima de citas por horario
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "El ID del horario es requerido")]
+
+      public int IdHorario { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID del horario que debe existir en el sistema
+    content.vb: >-
+      <Required(ErrorMessage:="El ID del horario es requerido")>
+
+      Public Property IdHorario As Integer
+  overload: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El ID del horario es requerido
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla
+  commentId: P:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla
+  id: IdVentanilla
+  parent: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: IdVentanilla
+  nameWithType: HorarioVentanillaCreateDto.IdVentanilla
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdVentanilla
+    path: ../DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+    startLine: 116
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  summary: Identificador de la ventanilla que se asignará al horario.
+  remarks: >-
+    Este campo establece qué ventanilla específica estará disponible en el horario.
+
+
+    Propósitos de la asignación:
+
+    - Determinar qué ventanilla física atenderá citas en el horario específico
+
+    - Permitir distribución de carga entre múltiples ventanillas
+
+    - Facilitar asignación determinística de recursos de atención
+
+    - Establecer la relación necesaria para el proceso de citas
+
+
+    Validaciones esenciales:
+
+    - Campo obligatorio (Required) - no puede ser 0 o nulo
+
+    - Debe existir una ventanilla con este ID en la tabla Ventanillas
+
+    - La ventanilla debe estar activa (Estado = true) para nuevas asignaciones
+
+    - Se verifica que no exista asignación previa activa al mismo horario
+
+
+    Selección en CitaCompletaService:
+
+    - Se obtiene aleatoriamente de la lista VentanillasLibres de HorarioDisponibleDto
+
+    - Garantiza que solo se asignen ventanillas realmente disponibles
+
+    - Evita conflictos al usar ventanillas ya ocupadas en el horario
+
+    - Proporciona distribución equitativa de carga entre ventanillas
+
+
+    Características de la ventanilla:
+
+    - Cada ventanilla tiene un vendedor asignado para atención
+
+    - El número de ventanilla es único y se usa para identificación
+
+    - Solo ventanillas activas pueden recibir nuevas asignaciones
+
+    - La asignación permite rastreo de utilización por ventanilla
+
+
+    Impacto en la capacidad:
+
+    - Cada asignación activa reduce la disponibilidad del horario en una unidad
+
+    - La combinación horario-ventanilla determina dónde se atenderá la cita
+
+    - Permite cálculos precisos de capacidad restante por horario
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "El ID de la ventanilla es requerido")]
+
+      public int IdVentanilla { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID de la ventanilla que debe existir y estar activa en el sistema
+    content.vb: >-
+      <Required(ErrorMessage:="El ID de la ventanilla es requerido")>
+
+      Public Property IdVentanilla As Integer
+  overload: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El ID de la ventanilla es requerido
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado
+  commentId: P:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado
+  id: Estado
+  parent: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: Estado
+  nameWithType: HorarioVentanillaCreateDto.Estado
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Estado
+    path: ../DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs
+    startLine: 161
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  summary: Estado de la asignación horario-ventanilla.
+  remarks: >-
+    Este campo controla la disponibilidad de la asignación para nuevas citas.
+
+
+    Estados posibles:
+
+    - true (Activo): La ventanilla está disponible para citas en este horario
+
+    - false (Inactivo): La asignación existe pero está temporalmente deshabilitada
+
+    - null: Se convierte automáticamente a true en el mapeo de AutoMapper
+
+
+    Configuración automática:
+
+    - Valor por defecto: true (asignación activa)
+
+    - AutoMapper aplica: opt.MapFrom(src =&gt; src.Estado ?? true)
+
+    - Garantiza que las nuevas asignaciones estén activas por defecto
+
+    - Permite control explícito del estado si es necesario
+
+
+    Propósitos del control de estado:
+
+    - Deshabilitar temporalmente ventanillas sin eliminar la asignación
+
+    - Mantenimiento de ventanillas sin afectar historiales
+
+    - Control de capacidad dinámico según necesidades operativas
+
+    - Auditoría de cambios en disponibilidad de recursos
+
+
+    Uso en consultas de disponibilidad:
+
+    - DisponibilidadHorarioService filtra por Estado = true
+
+    - Solo asignaciones activas se consideran para cálculos de disponibilidad
+
+    - CitaCompletaService valida estado antes de usar asignaciones existentes
+
+    - Permite manejo granular de excepciones operativas
+
+
+    Casos de uso para estado inactivo:
+
+    - Mantenimiento programado de ventanillas específicas
+
+    - Problemas temporales de equipamiento o personal
+
+    - Ajustes de capacidad según demanda o recursos disponibles
+
+    - Suspensión temporal sin pérdida de configuración histórica
+
+
+    Implicaciones operativas:
+
+    - Estado false: La ventanilla no acepta nuevas citas en ese horario
+
+    - Estado true: La ventanilla está disponible para asignación de citas
+
+    - Cambios de estado afectan inmediatamente la disponibilidad calculada
+
+    - Facilita gestión dinámica de recursos sin restructuración de datos
+  example: []
+  syntax:
+    content: public bool? Estado { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+      description: true si la asignación está activa, false si está inactiva, null se convierte automáticamente a true
+    content.vb: Public Property Estado As Boolean?
+  overload: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado*
+references:
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  commentId: N:CitasCoperex.DTOs.HorarioVentanillaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  nameWithType: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+    name: HorarioVentanillaDTOs
+    href: CitasCoperex.DTOs.HorarioVentanillaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+    name: HorarioVentanillaDTOs
+    href: CitasCoperex.DTOs.HorarioVentanillaDTOs.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario*
+  commentId: Overload:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario
+  href: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.html#CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_IdHorario
+  name: IdHorario
+  nameWithType: HorarioVentanillaCreateDto.IdHorario
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdHorario
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla*
+  commentId: Overload:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla
+  href: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.html#CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_IdVentanilla
+  name: IdVentanilla
+  nameWithType: HorarioVentanillaCreateDto.IdVentanilla
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.IdVentanilla
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado*
+  commentId: Overload:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado
+  href: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.html#CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_Estado
+  name: Estado
+  nameWithType: HorarioVentanillaCreateDto.Estado
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.Estado
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool?
+  nameWithType: bool?
+  fullName: bool?
+  nameWithType.vb: Boolean?
+  fullName.vb: Boolean?
+  name.vb: Boolean?
+  spec.csharp:
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  spec.vb:
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )

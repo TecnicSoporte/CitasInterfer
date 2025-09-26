@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.NotificationServices
+  commentId: N:CitasCoperex.Services.NotificationServices
+  id: CitasCoperex.Services.NotificationServices
+  children:
+  - CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService
+  - CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Services.NotificationServices
+  nameWithType: CitasCoperex.Services.NotificationServices
+  fullName: CitasCoperex.Services.NotificationServices
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService
+  commentId: T:CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService
+  href: CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService.html
+  name: DisponibilidadNotificationService
+  nameWithType: DisponibilidadNotificationService
+  fullName: CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  commentId: T:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  parent: CitasCoperex.Services.NotificationServices
+  href: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html
+  name: IDisponibilidadNotificationService
+  nameWithType: IDisponibilidadNotificationService
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+- uid: CitasCoperex.Services.NotificationServices
+  commentId: N:CitasCoperex.Services.NotificationServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.NotificationServices
+  nameWithType: CitasCoperex.Services.NotificationServices
+  fullName: CitasCoperex.Services.NotificationServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.NotificationServices
+    name: NotificationServices
+    href: CitasCoperex.Services.NotificationServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.NotificationServices
+    name: NotificationServices
+    href: CitasCoperex.Services.NotificationServices.html

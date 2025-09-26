@@ -1,0 +1,331 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.EmailService.IEmailService
+  commentId: T:CitasCoperex.Services.EmailService.IEmailService
+  id: IEmailService
+  parent: CitasCoperex.Services.EmailService
+  children:
+  - CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  - CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: IEmailService
+  nameWithType: IEmailService
+  fullName: CitasCoperex.Services.EmailService.IEmailService
+  type: Interface
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/IEmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IEmailService
+    path: ../Services/EmailService/IEmailService.cs
+    startLine: 2
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  syntax:
+    content: public interface IEmailService
+    content.vb: Public Interface IEmailService
+- uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  commentId: M:CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  id: EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  parent: CitasCoperex.Services.EmailService.IEmailService
+  langs:
+  - csharp
+  - vb
+  name: EnviarCorreoCitaGeneradaAsync(string, string, Guid, DateTime, TimeSpan, TimeSpan, int)
+  nameWithType: IEmailService.EnviarCorreoCitaGeneradaAsync(string, string, Guid, DateTime, TimeSpan, TimeSpan, int)
+  fullName: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(string, string, System.Guid, System.DateTime, System.TimeSpan, System.TimeSpan, int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/IEmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EnviarCorreoCitaGeneradaAsync
+    path: ../Services/EmailService/IEmailService.cs
+    startLine: 4
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  syntax:
+    content: Task<bool> EnviarCorreoCitaGeneradaAsync(string emailCliente, string nombreCliente, Guid tokenFormulario, DateTime fechaCita, TimeSpan horaInicio, TimeSpan horaFin, int numeroVentanilla)
+    parameters:
+    - id: emailCliente
+      type: System.String
+    - id: nombreCliente
+      type: System.String
+    - id: tokenFormulario
+      type: System.Guid
+    - id: fechaCita
+      type: System.DateTime
+    - id: horaInicio
+      type: System.TimeSpan
+    - id: horaFin
+      type: System.TimeSpan
+    - id: numeroVentanilla
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+    content.vb: Function EnviarCorreoCitaGeneradaAsync(emailCliente As String, nombreCliente As String, tokenFormulario As Guid, fechaCita As Date, horaInicio As TimeSpan, horaFin As TimeSpan, numeroVentanilla As Integer) As Task(Of Boolean)
+  overload: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync*
+  nameWithType.vb: IEmailService.EnviarCorreoCitaGeneradaAsync(String, String, Guid, Date, TimeSpan, TimeSpan, Integer)
+  fullName.vb: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(String, String, System.Guid, Date, System.TimeSpan, System.TimeSpan, Integer)
+  name.vb: EnviarCorreoCitaGeneradaAsync(String, String, Guid, Date, TimeSpan, TimeSpan, Integer)
+- uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  commentId: M:CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  id: EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  parent: CitasCoperex.Services.EmailService.IEmailService
+  langs:
+  - csharp
+  - vb
+  name: EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, DateTime, TimeSpan, TimeSpan, int, string, int)
+  nameWithType: IEmailService.EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, DateTime, TimeSpan, TimeSpan, int, string, int)
+  fullName: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, System.DateTime, System.TimeSpan, System.TimeSpan, int, string, int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/IEmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EnviarCorreoNotificacionVendedorAsync
+    path: ../Services/EmailService/IEmailService.cs
+    startLine: 5
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  syntax:
+    content: Task<bool> EnviarCorreoNotificacionVendedorAsync(string emailVendedor, string nombreVendedor, string nombreCliente, string telefonoCliente, string emailCliente, string cui, DateTime fechaCita, TimeSpan horaInicio, TimeSpan horaFin, int numeroVentanilla, string observaciones, int numeroCita)
+    parameters:
+    - id: emailVendedor
+      type: System.String
+    - id: nombreVendedor
+      type: System.String
+    - id: nombreCliente
+      type: System.String
+    - id: telefonoCliente
+      type: System.String
+    - id: emailCliente
+      type: System.String
+    - id: cui
+      type: System.String
+    - id: fechaCita
+      type: System.DateTime
+    - id: horaInicio
+      type: System.TimeSpan
+    - id: horaFin
+      type: System.TimeSpan
+    - id: numeroVentanilla
+      type: System.Int32
+    - id: observaciones
+      type: System.String
+    - id: numeroCita
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+    content.vb: Function EnviarCorreoNotificacionVendedorAsync(emailVendedor As String, nombreVendedor As String, nombreCliente As String, telefonoCliente As String, emailCliente As String, cui As String, fechaCita As Date, horaInicio As TimeSpan, horaFin As TimeSpan, numeroVentanilla As Integer, observaciones As String, numeroCita As Integer) As Task(Of Boolean)
+  overload: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync*
+  nameWithType.vb: IEmailService.EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, TimeSpan, TimeSpan, Integer, String, Integer)
+  fullName.vb: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, System.TimeSpan, System.TimeSpan, Integer, String, Integer)
+  name.vb: EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, TimeSpan, TimeSpan, Integer, String, Integer)
+references:
+- uid: CitasCoperex.Services.EmailService
+  commentId: N:CitasCoperex.Services.EmailService
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.EmailService
+  nameWithType: CitasCoperex.Services.EmailService
+  fullName: CitasCoperex.Services.EmailService
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+- uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync*
+  commentId: Overload:CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync
+  href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoCitaGeneradaAsync_System_String_System_String_System_Guid_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_
+  name: EnviarCorreoCitaGeneradaAsync
+  nameWithType: IEmailService.EnviarCorreoCitaGeneradaAsync
+  fullName: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Guid
+  commentId: T:System.Guid
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.guid
+  name: Guid
+  nameWithType: Guid
+  fullName: System.Guid
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync*
+  commentId: Overload:CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync
+  href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoNotificacionVendedorAsync_System_String_System_String_System_String_System_String_System_String_System_String_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_System_String_System_Int32_
+  name: EnviarCorreoNotificacionVendedorAsync
+  nameWithType: IEmailService.EnviarCorreoNotificacionVendedorAsync
+  fullName: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync

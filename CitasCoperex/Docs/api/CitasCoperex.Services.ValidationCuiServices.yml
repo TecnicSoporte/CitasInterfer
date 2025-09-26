@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.ValidationCuiServices
+  commentId: N:CitasCoperex.Services.ValidationCuiServices
+  id: CitasCoperex.Services.ValidationCuiServices
+  children:
+  - CitasCoperex.Services.ValidationCuiServices.CuiValidationService
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Services.ValidationCuiServices
+  nameWithType: CitasCoperex.Services.ValidationCuiServices
+  fullName: CitasCoperex.Services.ValidationCuiServices
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Services.ValidationCuiServices.CuiValidationService
+  commentId: T:CitasCoperex.Services.ValidationCuiServices.CuiValidationService
+  href: CitasCoperex.Services.ValidationCuiServices.CuiValidationService.html
+  name: CuiValidationService
+  nameWithType: CuiValidationService
+  fullName: CitasCoperex.Services.ValidationCuiServices.CuiValidationService

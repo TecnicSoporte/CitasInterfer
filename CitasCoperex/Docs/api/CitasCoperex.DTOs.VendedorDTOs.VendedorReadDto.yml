@@ -1,0 +1,1096 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  commentId: T:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  id: VendedorReadDto
+  parent: CitasCoperex.DTOs.VendedorDTOs
+  children:
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono
+  - CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre
+  langs:
+  - csharp
+  - vb
+  name: VendedorReadDto
+  nameWithType: VendedorReadDto
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: VendedorReadDto
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 50
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: >-
+    DTO para leer y mostrar información completa de vendedores del sistema.
+
+    Se utiliza para consultas y navegaciones donde se necesita mostrar datos del vendedor asignado a ventanillas.
+  remarks: >-
+    Este DTO se utiliza para:
+
+    - Mostrar información de vendedores en listados administrativos
+
+    - Navegación desde VentanillaReadDto para mostrar datos del vendedor asignado
+
+    - Consultas donde se requiere información completa del personal de atención
+
+    - Interfaces que necesitan mostrar nombre completo y datos de contacto del vendedor
+
+
+    Características del sistema de nombres:
+
+    - Soporte para nombres complejos guatemaltecos con múltiples nombres y apellidos
+
+    - Manejo de nombres opcionales (SegundoNombre, SegundoApellido)
+
+    - Generación automática de nombre completo con formateo inteligente
+
+    - Eliminación de espacios extras y normalización de formato
+
+
+    Uso en navegaciones:
+
+    - VentanillaReadDto incluye este DTO para mostrar información del vendedor responsable
+
+    - Facilita identificación del personal asignado a cada ventanilla
+
+    - Proporciona datos de contacto para coordinación operativa
+
+    - Permite mostrar responsabilidad clara en el sistema de citas
+
+
+    Configuración en AutoMapper:
+
+    - Se mapea directamente desde la entidad Vendedor
+
+    - CreateMap&lt;Vendedor, VendedorReadDto&gt;() sin configuraciones especiales
+
+    - Mapeo automático de propiedades por convención de nombres
+
+    - NombreCompleto se calcula automáticamente como propiedad computed
+
+
+    Diferencias con otros DTOs de vendedor:
+
+    - VendedorCreateDto: Para crear nuevos vendedores con validaciones
+
+    - VendedorUpdateDto: Para actualizar información de vendedores existentes
+
+    - VendedorReadDto: Solo lectura con información completa para mostrar
+
+
+    Casos de uso principales:
+
+    - Listados de personal para administración
+
+    - Identificación de responsables en ventanillas
+
+    - Información de contacto para coordinación operativa
+
+    - Contexto de quién atenderá las citas en cada ventanilla
+
+
+    Formato de nombre completo:
+
+    - Combina todos los nombres y apellidos disponibles
+
+    - Elimina espacios duplicados y normaliza formato
+
+    - Maneja automáticamente campos opcionales nulos
+
+    - Resultado: "PrimerNombre SegundoNombre TercerNombre PrimerApellido SegundoApellido"
+  example: []
+  syntax:
+    content: public class VendedorReadDto
+    content.vb: Public Class VendedorReadDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id
+  id: Id
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: VendedorReadDto.Id
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Id
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 75
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Identificador único del vendedor en el sistema.
+  remarks: >-
+    Este ID se utiliza para:
+
+    - Identificar de manera única cada vendedor en el sistema
+
+    - Establecer relaciones con ventanillas como foreign key
+
+    - Referencias en operaciones CRUD de administración de personal
+
+    - Clave para auditoría y trazabilidad de asignaciones
+
+
+    Características:
+
+    - Auto-generado por la base de datos (Identity)
+
+    - Único e inmutable después de la creación
+
+    - Usado como IdVendedor en ventanillas para asignación de responsables
+
+    - Facilita operaciones de gestión de personal
+
+
+    Relación con ventanillas:
+
+    - Cada ventanilla referencia un vendedor específico mediante este ID
+
+    - Permite identificar quién será responsable de atender las citas
+
+    - Base para reportes de productividad y asignación de recursos
+
+    - Clave para coordinación operativa del personal
+  example: []
+  syntax:
+    content: public int Id { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID auto-generado por la base de datos al crear el vendedor
+    content.vb: Public Property Id As Integer
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre
+  id: PrimerNombre
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: PrimerNombre
+  nameWithType: VendedorReadDto.PrimerNombre
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: PrimerNombre
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 101
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Primer nombre del vendedor.
+  remarks: >-
+    Campo fundamental de identificación personal.
+
+
+    Características:
+
+    - Campo obligatorio (no puede ser vacío)
+
+    - Parte esencial del nombre completo
+
+    - Usado en todas las presentaciones del nombre del vendedor
+
+    - Base para identificación personal en el sistema
+
+
+    Uso en identificación:
+
+    - Componente principal del NombreCompleto calculado
+
+    - Mostrado en interfaces de usuario para identificación
+
+    - Usado en comunicaciones internas y coordinación
+
+    - Referencia personal para clientes y administración
+
+
+    Validaciones aplicadas:
+
+    - Required en VendedorCreateDto y VendedorUpdateDto
+
+    - No puede ser nulo o vacío en nuevos registros
+
+    - Se inicializa como string.Empty para evitar valores null
+  example: []
+  syntax:
+    content: public string PrimerNombre { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Primer nombre obligatorio del vendedor
+    content.vb: Public Property PrimerNombre As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre
+  id: SegundoNombre
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: SegundoNombre
+  nameWithType: VendedorReadDto.SegundoNombre
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: SegundoNombre
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 127
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Segundo nombre del vendedor (opcional).
+  remarks: >-
+    Campo opcional que complementa la identificación del vendedor.
+
+
+    Características guatemaltecas:
+
+    - Común en nombres guatemaltecos tener múltiples nombres
+
+    - Campo opcional que puede ser null
+
+    - Se incluye en NombreCompleto cuando está presente
+
+    - Facilita identificación precisa según documentos oficiales
+
+
+    Uso en el sistema:
+
+    - Incluido automáticamente en NombreCompleto si tiene valor
+
+    - Permite identificación completa según cédula o documentos
+
+    - Opcional en formularios de registro y actualización
+
+    - Respeta convenciones de nombres locales
+
+
+    Consideraciones:
+
+    - Puede ser null sin afectar funcionalidad
+
+    - Se maneja automáticamente en generación de NombreCompleto
+
+    - No requiere validaciones especiales por ser opcional
+  example: []
+  syntax:
+    content: public string? SegundoNombre { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Segundo nombre del vendedor o null si no lo tiene
+    content.vb: Public Property SegundoNombre As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido
+  id: PrimerApellido
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: PrimerApellido
+  nameWithType: VendedorReadDto.PrimerApellido
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: PrimerApellido
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 153
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Primer apellido del vendedor.
+  remarks: >-
+    Campo fundamental para identificación completa del vendedor.
+
+
+    Importancia del apellido:
+
+    - Campo obligatorio para identificación formal
+
+    - Parte esencial del nombre completo oficial
+
+    - Usado en documentación y comunicaciones formales
+
+    - Base para ordenamiento alfabético de personal
+
+
+    Uso operativo:
+
+    - Componente principal del NombreCompleto
+
+    - Referencia en comunicaciones internas
+
+    - Identificación en reportes administrativos
+
+    - Base para búsquedas de personal por apellido
+
+
+    Validaciones:
+
+    - Required en DTOs de creación y actualización
+
+    - No puede ser nulo o vacío
+
+    - Se inicializa como string.Empty para consistencia
+  example: []
+  syntax:
+    content: public string PrimerApellido { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Primer apellido obligatorio del vendedor
+    content.vb: Public Property PrimerApellido As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido
+  id: SegundoApellido
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: SegundoApellido
+  nameWithType: VendedorReadDto.SegundoApellido
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: SegundoApellido
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 179
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Segundo apellido del vendedor (opcional).
+  remarks: >-
+    Campo opcional que completa la identificación formal del vendedor.
+
+
+    Convenciones locales:
+
+    - Común en Guatemala usar dos apellidos
+
+    - Campo opcional que puede ser null
+
+    - Incluido en identificación formal cuando está presente
+
+    - Respeta estructura de nombres oficiales
+
+
+    Integración en el sistema:
+
+    - Se incluye en NombreCompleto cuando tiene valor
+
+    - Facilita identificación precisa según documentos
+
+    - Opcional en procesos de registro
+
+    - Manejo automático en formateo de nombres
+
+
+    Consideraciones:
+
+    - Null es valor válido y manejado automáticamente
+
+    - No afecta funcionalidad core del sistema
+
+    - Mejora precisión de identificación cuando está disponible
+  example: []
+  syntax:
+    content: public string? SegundoApellido { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Segundo apellido del vendedor o null si no lo tiene
+    content.vb: Public Property SegundoApellido As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre
+  id: TercerNombre
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: TercerNombre
+  nameWithType: VendedorReadDto.TercerNombre
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: TercerNombre
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 204
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Tercer nombre del vendedor.
+  remarks: >-
+    Campo adicional para casos de nombres complejos guatemaltecos.
+
+
+    Uso especializado:
+
+    - Para nombres muy complejos con múltiples componentes
+
+    - Campo que puede estar vacío sin problemas
+
+    - Incluido en NombreCompleto para completitud
+
+    - Respeta tradiciones de nombres locales
+
+
+    Características técnicas:
+
+    - Se inicializa como string.Empty por defecto
+
+    - No es nullable a diferencia de SegundoNombre y SegundoApellido
+
+    - Se incluye en cálculo de NombreCompleto
+
+    - Manejo automático de espacios en formateo
+
+
+    Nota: Este campo parece tener un comportamiento inconsistente con los otros
+
+    campos opcionales (no es nullable). Considerar revisar la consistencia
+
+    del modelo si es necesario.
+  example: []
+  syntax:
+    content: public string TercerNombre { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Tercer nombre del vendedor, puede estar vacío
+    content.vb: Public Property TercerNombre As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email
+  id: Email
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: Email
+  nameWithType: VendedorReadDto.Email
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Email
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 236
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Dirección de correo electrónico del vendedor.
+  remarks: >-
+    Campo opcional para comunicaciones electrónicas con el vendedor.
+
+
+    Propósitos de comunicación:
+
+    - Notificaciones operativas al personal
+
+    - Coordinación interna del equipo
+
+    - Comunicaciones administrativas
+
+    - Contacto para asuntos de horarios y ventanillas
+
+
+    Validaciones aplicadas:
+
+    - EmailAddress en DTOs de creación y actualización
+
+    - Formato válido de correo electrónico cuando se proporciona
+
+    - Opcional - puede ser null sin afectar funcionalidad
+
+    - No se requiere para operaciones básicas del vendedor
+
+
+    Uso en el sistema:
+
+    - Facilitación de comunicaciones internas
+
+    - Notificaciones automáticas si se implementan
+
+    - Contacto directo para coordinación operativa
+
+    - Base para futuras integraciones de notificaciones
+
+
+    Consideraciones de privacidad:
+
+    - Información sensible que requiere protección adecuada
+
+    - Solo debe ser visible para personal autorizado
+
+    - Usado únicamente para propósitos operativos legítimos
+  example: []
+  syntax:
+    content: public string? Email { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Email válido del vendedor o null si no se proporcionó
+    content.vb: Public Property Email As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono
+  id: Telefono
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: Telefono
+  nameWithType: VendedorReadDto.Telefono
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Telefono
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 268
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Número de teléfono del vendedor.
+  remarks: >-
+    Campo opcional para comunicaciones directas con el vendedor.
+
+
+    Propósitos operativos:
+
+    - Coordinación directa en tiempo real
+
+    - Contacto de emergencia durante operaciones
+
+    - Comunicación rápida para cambios de horario
+
+    - Soporte operativo inmediato
+
+
+    Validaciones de formato:
+
+    - Formato guatemalteco (8 dígitos) en DTOs de creación
+
+    - Phone en validaciones cuando se proporciona
+
+    - Opcional - no requerido para funcionalidad básica
+
+    - Validación de formato solo cuando tiene valor
+
+
+    Uso en coordinación:
+
+    - Contacto directo para asuntos urgentes
+
+    - Comunicación de cambios operativos
+
+    - Coordinación de horarios y cobertura
+
+    - Soporte para gestión de personal
+
+
+    Consideraciones:
+
+    - Información personal que requiere manejo apropiado
+
+    - Solo para uso operativo autorizado
+
+    - Facilita operaciones pero no es crítico para el sistema
+  example: []
+  syntax:
+    content: public string? Telefono { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Teléfono de contacto del vendedor o null si no se proporcionó
+    content.vb: Public Property Telefono As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono*
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto
+  commentId: P:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto
+  id: NombreCompleto
+  parent: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+  langs:
+  - csharp
+  - vb
+  name: NombreCompleto
+  nameWithType: VendedorReadDto.NombreCompleto
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/VendedorDTOs/VendedorDTO.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: NombreCompleto
+    path: ../DTOs/VendedorDTOs/VendedorDTO.cs
+    startLine: 306
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.VendedorDTOs
+  summary: Nombre completo calculado automáticamente del vendedor.
+  remarks: >-
+    Propiedad computed que genera el nombre completo del vendedor automáticamente.
+
+
+    Lógica de formateo:
+
+    - Combina: PrimerNombre + SegundoNombre + TercerNombre + PrimerApellido + SegundoApellido
+
+    - Aplica Trim() para eliminar espacios al inicio y final
+
+    - Replace("  ", " ") elimina espacios dobles internos
+
+    - Maneja automáticamente campos null produciendo resultado limpio
+
+
+    Ventajas del cálculo automático:
+
+    - Consistencia garantizada en formato de nombres
+
+    - No requiere almacenamiento adicional en base de datos
+
+    - Actualización automática cuando cambian los campos componentes
+
+    - Eliminación automática de espacios extra y formateo incorrecto
+
+
+    Uso en interfaces:
+
+    - Mostrar nombre completo en listados de personal
+
+    - Identificación clara en ventanillas ("Atendido por: [NombreCompleto]")
+
+    - Reportes administrativos y de productividad
+
+    - Comunicaciones donde se requiere identificación formal
+
+
+    Ejemplos de resultado:
+
+    - "Juan Carlos Pérez García" (con SegundoNombre y SegundoApellido)
+
+    - "María López" (solo nombre y apellido básicos)
+
+    - "José Antonio Ruiz Mendoza" (nombres complejos)
+
+
+    Consideraciones técnicas:
+
+    - Se calcula en tiempo real cada vez que se accede
+
+    - No se almacena en base de datos (computed property)
+
+    - Rendimiento adecuado para uso normal pero considerar caching si se usa intensivamente
+
+    - Resultado siempre normalizado y formateado consistentemente
+  example: []
+  syntax:
+    content: public string NombreCompleto { get; }
+    parameters: []
+    return:
+      type: System.String
+      description: Concatenación formateada de todos los nombres y apellidos disponibles
+    content.vb: Public ReadOnly Property NombreCompleto As String
+  overload: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto*
+references:
+- uid: CitasCoperex.DTOs.VendedorDTOs
+  commentId: N:CitasCoperex.DTOs.VendedorDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.VendedorDTOs
+  nameWithType: CitasCoperex.DTOs.VendedorDTOs
+  fullName: CitasCoperex.DTOs.VendedorDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.VendedorDTOs
+    name: VendedorDTOs
+    href: CitasCoperex.DTOs.VendedorDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.VendedorDTOs
+    name: VendedorDTOs
+    href: CitasCoperex.DTOs.VendedorDTOs.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_Id
+  name: Id
+  nameWithType: VendedorReadDto.Id
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_PrimerNombre
+  name: PrimerNombre
+  nameWithType: VendedorReadDto.PrimerNombre
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerNombre
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_SegundoNombre
+  name: SegundoNombre
+  nameWithType: VendedorReadDto.SegundoNombre
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoNombre
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_PrimerApellido
+  name: PrimerApellido
+  nameWithType: VendedorReadDto.PrimerApellido
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.PrimerApellido
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_SegundoApellido
+  name: SegundoApellido
+  nameWithType: VendedorReadDto.SegundoApellido
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.SegundoApellido
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_TercerNombre
+  name: TercerNombre
+  nameWithType: VendedorReadDto.TercerNombre
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.TercerNombre
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_Email
+  name: Email
+  nameWithType: VendedorReadDto.Email
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Email
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_Telefono
+  name: Telefono
+  nameWithType: VendedorReadDto.Telefono
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.Telefono
+- uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto*
+  commentId: Overload:CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto
+  href: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html#CitasCoperex_DTOs_VendedorDTOs_VendedorReadDto_NombreCompleto
+  name: NombreCompleto
+  nameWithType: VendedorReadDto.NombreCompleto
+  fullName: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.NombreCompleto

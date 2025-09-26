@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gesti&#243;n de Clientes | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gesti&#243;n de Clientes | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/clientes/overview.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="gestión-de-clientes">Gestión de Clientes</h1>
+
+<p>El módulo de clientes maneja el registro y administración de usuarios que pueden solicitar citas en el sistema.</p>
+<h2 id="clientecreatedto">ClienteCreateDto</h2>
+<p>DTO para crear nuevos clientes con validaciones específicas para Guatemala.</p>
+<h3 id="propiedades">Propiedades</h3>
+<h4 id="información-personal">Información Personal</h4>
+<ul>
+<li><strong>Nombre</strong>: Campo obligatorio para el nombre completo</li>
+<li><strong>Teléfono</strong>: Formato guatemalteco de 8 dígitos (opcional)</li>
+<li><strong>Email</strong>: Dirección de correo válida (opcional)</li>
+</ul>
+<h4 id="identificación">Identificación</h4>
+<ul>
+<li><strong>CUI</strong>: Código Único de Identificación guatemalteco (obligatorio)
+<ul>
+<li>Validación completa con dígito verificador</li>
+<li>Verificación de códigos de departamento y municipio</li>
+<li>Limpieza automática de guiones y espacios</li>
+</ul>
+</li>
+</ul>
+<h4 id="control-del-sistema">Control del Sistema</h4>
+<ul>
+<li><strong>FechaRegistro</strong>: Establecida automáticamente al crear</li>
+<li><strong>Estado</strong>: Activo por defecto (true)</li>
+</ul>
+<h2 id="validaciones-implementadas">Validaciones Implementadas</h2>
+<h3 id="validación-de-cui">Validación de CUI</h3>
+<p>Utiliza <code>CuiSinGuionesAttribute</code> que proporciona:</p>
+<pre><code class="lang-csharp">[CuiSinGuiones]
+[Required(ErrorMessage = &quot;El CUI es obligatorio&quot;)]
+public string? Cui { get; set; }
+</code></pre>
+<p><strong>Características de la validación:</strong></p>
+<ul>
+<li>Formato de 13 dígitos exactos</li>
+<li>Cálculo matemático del dígito verificador</li>
+<li>Validación de códigos geográficos guatemaltecos</li>
+<li>Mensajes de error específicos y detallados</li>
+</ul>
+<h3 id="validación-de-teléfono">Validación de Teléfono</h3>
+<pre><code class="lang-csharp">[Phone(ErrorMessage = &quot;Formato de teléfono inválido&quot;)]
+[MaxLength(8, ErrorMessage = &quot;El número de teléfono no puede exceder los 8 caracteres&quot;)]
+public string? Telefono { get; set; }
+</code></pre>
+<h3 id="validación-de-email">Validación de Email</h3>
+<pre><code class="lang-csharp">[EmailAddress(ErrorMessage = &quot;Formato de email inválido&quot;)]
+public string? Email { get; set; }
+</code></pre>
+<h2 id="flujo-de-creación">Flujo de Creación</h2>
+<ol>
+<li><strong>Validación de datos</strong> usando Data Annotations</li>
+<li><strong>Verificación de CUI único</strong> en el sistema</li>
+<li><strong>Establecimiento automático</strong> de fecha de registro</li>
+<li><strong>Estado activo</strong> por defecto</li>
+<li><strong>Persistencia</strong> en base de datos</li>
+</ol>
+<h2 id="reglas-de-negocio">Reglas de Negocio</h2>
+<h3 id="unicidad-de-cui">Unicidad de CUI</h3>
+<ul>
+<li>Cada CUI debe ser único en el sistema</li>
+<li>Previene duplicación de clientes</li>
+<li>Base para control de restricciones temporales</li>
+</ul>
+<h3 id="estados-de-cliente">Estados de Cliente</h3>
+<ul>
+<li><strong>Activo (true)</strong>: Puede crear citas</li>
+<li><strong>Inactivo (false)</strong>: Bloqueado administrativamente</li>
+</ul>
+<h3 id="control-temporal">Control Temporal</h3>
+<ul>
+<li>Los clientes se identifican por CUI para restricciones de 24 horas</li>
+<li>Histórico de citas asociado al CUI</li>
+</ul>
+<h2 id="integración-con-sistema-de-citas">Integración con Sistema de Citas</h2>
+<h3 id="creación-automática">Creación Automática</h3>
+<p>Durante el proceso de <code>CitaCompletaCreateDto</code>:</p>
+<pre><code class="lang-csharp">ClienteCreateDto clienteCreateDto = new()
+{
+    Nombre = citaDto.NombreCliente,
+    Telefono = citaDto.TelefonoCliente,
+    Email = citaDto.EmailCliente,
+    FechaRegistro = DateTime.Now,
+    Cui = citaDto.Cui,
+    Estado = true
+};
+</code></pre>
+<h3 id="navegación-en-citareaddto">Navegación en CitaReadDto</h3>
+<pre><code class="lang-csharp">public ClienteReadDto? Cliente { get; set; }
+</code></pre>
+<h2 id="casos-de-uso">Casos de Uso</h2>
+<h3 id="registro-manual-de-cliente">Registro Manual de Cliente</h3>
+<pre><code class="lang-csharp">var nuevoCliente = new ClienteCreateDto
+{
+    Nombre = &quot;María González&quot;,
+    Telefono = &quot;87654321&quot;,
+    Email = &quot;maria@email.com&quot;,
+    Cui = &quot;9876543210987&quot;
+    // FechaRegistro y Estado se establecen automáticamente
+};
+</code></pre>
+<h3 id="validación-de-cui-específica">Validación de CUI Específica</h3>
+<p>El sistema valida automáticamente:</p>
+<ul>
+<li><strong>Formato</strong>: Exactamente 13 dígitos</li>
+<li><strong>Dígito verificador</strong>: Cálculo matemático correcto</li>
+<li><strong>Geografía</strong>: Códigos de departamento y municipio válidos</li>
+<li><strong>Limpieza</strong>: Elimina automáticamente guiones y espacios</li>
+</ul>
+<h2 id="mensajes-de-error-específicos">Mensajes de Error Específicos</h2>
+<p>La validación CUI proporciona mensajes detallados:</p>
+<ul>
+<li>&quot;El CUI debe tener exactamente 13 dígitos (tiene X)&quot;</li>
+<li>&quot;CUI inválido: Dígito verificador incorrecto&quot;</li>
+<li>&quot;CUI inválido: Código de departamento no válido&quot;</li>
+<li>&quot;CUI inválido: Código de municipio no válido&quot;</li>
+</ul>
+<h2 id="auditoría-y-seguimiento">Auditoría y Seguimiento</h2>
+<h3 id="información-de-registro">Información de Registro</h3>
+<ul>
+<li><strong>FechaRegistro</strong>: Timestamp de creación automático</li>
+<li><strong>Trazabilidad</strong>: Histórico de citas por CUI</li>
+<li><strong>Control de acceso</strong>: Estado activo/inactivo</li>
+</ul>
+<h3 id="relación-con-citas">Relación con Citas</h3>
+<ul>
+<li>Un cliente puede tener múltiples citas</li>
+<li>Restricción de 24 horas entre citas</li>
+<li>Identificación única por CUI para controles</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/clientes/overview.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

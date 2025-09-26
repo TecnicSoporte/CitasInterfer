@@ -1,0 +1,764 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  id: CitaCompletaCreateDto
+  parent: CitasCoperex.DTOs.CitaDTOs
+  children:
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente
+  langs:
+  - csharp
+  - vb
+  name: CitaCompletaCreateDto
+  nameWithType: CitaCompletaCreateDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: CitaCompletaCreateDto
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 22
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: >-
+    DTO para crear citas completas en el sistema. Encapsula toda la información necesaria
+
+    para generar una nueva cita incluyendo datos del cliente y detalles de la cita en una sola operación.
+  remarks: >-
+    Este DTO permite la creación de citas de manera completa, donde se registra simultáneamente:
+
+    - Un nuevo cliente en el sistema
+
+    - Una cita asociada a ese cliente
+
+    - La asignación automática de una ventanilla disponible
+
+    - El envío de correos electrónicos de confirmación
+
+
+    Reglas de negocio aplicadas:
+
+    - Restricción temporal: Un cliente (identificado por CUI) solo puede generar una cita cada 24 horas
+
+    - Disponibilidad: Solo se pueden crear citas en horarios con ventanillas disponibles
+
+    - Asignación automática: El sistema asigna aleatoriamente una ventanilla de las disponibles
+
+    - Notificaciones: Se envían correos automáticos de confirmación y notificación
+  example: []
+  syntax:
+    content: public class CitaCompletaCreateDto
+    content.vb: Public Class CitaCompletaCreateDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario
+  id: IdHorario
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: IdHorario
+  nameWithType: CitaCompletaCreateDto.IdHorario
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorario
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 28
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Identificador del horario seleccionado para la cita.
+  example: []
+  syntax:
+    content: public int IdHorario { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID del horario que contiene fecha, hora inicio y hora fin
+    content.vb: Public Property IdHorario As Integer
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente
+  id: NombreCliente
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: NombreCliente
+  nameWithType: CitaCompletaCreateDto.NombreCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: NombreCliente
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 36
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Nombre completo del cliente.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "El nombre es obligatorio")]
+
+      public string NombreCliente { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Nombre y apellidos del cliente que solicita la cita
+    content.vb: >-
+      <Required(ErrorMessage:="El nombre es obligatorio")>
+
+      Public Property NombreCliente As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El nombre es obligatorio
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente
+  id: TelefonoCliente
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: TelefonoCliente
+  nameWithType: CitaCompletaCreateDto.TelefonoCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: TelefonoCliente
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 43
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Número de teléfono del cliente.
+  example: []
+  syntax:
+    content: >-
+      [RegularExpression("^\\d{8}$", ErrorMessage = "El teléfono debe contener 8 dígitos")]
+
+      [Required(ErrorMessage = "El número de teléfono es requerido")]
+
+      public string? TelefonoCliente { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Teléfono de contacto de exactamente 8 dígitos
+    content.vb: >-
+      <RegularExpression("^\d{8}$", ErrorMessage:="El teléfono debe contener 8 dígitos")>
+
+      <Required(ErrorMessage:="El número de teléfono es requerido")>
+
+      Public Property TelefonoCliente As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RegularExpressionAttribute
+    ctor: System.ComponentModel.DataAnnotations.RegularExpressionAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: ^\d{8}$
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El teléfono debe contener 8 dígitos
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El número de teléfono es requerido
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente
+  id: EmailCliente
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: EmailCliente
+  nameWithType: CitaCompletaCreateDto.EmailCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EmailCliente
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 51
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Dirección de correo electrónico del cliente.
+  example: []
+  syntax:
+    content: >-
+      [EmailAddress(ErrorMessage = "Formato de email inválido")]
+
+      public string? EmailCliente { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Email válido para envío de confirmaciones
+    content.vb: >-
+      <EmailAddress(ErrorMessage:="Formato de email inválido")>
+
+      Public Property EmailCliente As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.EmailAddressAttribute
+    ctor: System.ComponentModel.DataAnnotations.EmailAddressAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Formato de email inválido
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente
+  id: ConfirmarEmailCliente
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: ConfirmarEmailCliente
+  nameWithType: CitaCompletaCreateDto.ConfirmarEmailCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: ConfirmarEmailCliente
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 58
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Confirmación del email del cliente.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "La confirmación del email es obligatoria")]
+
+      [EmailAddress(ErrorMessage = "El formato del email no es válido")]
+
+      [Compare("EmailCliente", ErrorMessage = "Los correos electrónicos no coinciden")]
+
+      [Display(Name = "Confirmar Email")]
+
+      public string ConfirmarEmailCliente { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Debe coincidir exactamente con EmailCliente para validar la entrada correcta
+    content.vb: >-
+      <Required(ErrorMessage:="La confirmación del email es obligatoria")>
+
+      <EmailAddress(ErrorMessage:="El formato del email no es válido")>
+
+      <Compare("EmailCliente", ErrorMessage:="Los correos electrónicos no coinciden")>
+
+      <Display(Name:="Confirmar Email")>
+
+      Public Property ConfirmarEmailCliente As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: La confirmación del email es obligatoria
+  - type: System.ComponentModel.DataAnnotations.EmailAddressAttribute
+    ctor: System.ComponentModel.DataAnnotations.EmailAddressAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El formato del email no es válido
+  - type: System.ComponentModel.DataAnnotations.CompareAttribute
+    ctor: System.ComponentModel.DataAnnotations.CompareAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: EmailCliente
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Los correos electrónicos no coinciden
+  - type: System.ComponentModel.DataAnnotations.DisplayAttribute
+    ctor: System.ComponentModel.DataAnnotations.DisplayAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: Name
+      type: System.String
+      value: Confirmar Email
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui
+  id: Cui
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: Cui
+  nameWithType: CitaCompletaCreateDto.Cui
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Cui
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 75
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Código Único de Identificación guatemalteco.
+  remarks: >-
+    Se valida usando CuiSinGuionesAttribute que:
+
+    - Verifica formato de 13 dígitos
+
+    - Valida dígito verificador
+
+    - Limpia automáticamente guiones y espacios
+
+    - Verifica códigos de departamento y municipio válidos
+  example: []
+  syntax:
+    content: >-
+      [CuiSinGuiones(true)]
+
+      [Required(ErrorMessage = "El CUI es requerido")]
+
+      public string? Cui { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: CUI válido de 13 dígitos que identifica únicamente al cliente
+    content.vb: >-
+      <CuiSinGuiones(True)>
+
+      <Required(ErrorMessage:="El CUI es requerido")>
+
+      Public Property Cui As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui*
+  attributes:
+  - type: CitasCoperex.Utilidades.CuiSinGuionesAttribute
+    ctor: CitasCoperex.Utilidades.CuiSinGuionesAttribute.#ctor(System.Boolean)
+    arguments:
+    - type: System.Boolean
+      value: true
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: El CUI es requerido
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones
+  id: Observaciones
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  langs:
+  - csharp
+  - vb
+  name: Observaciones
+  nameWithType: CitaCompletaCreateDto.Observaciones
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Observaciones
+    path: ../DTOs/CitaDTOs/CitaCompletaCreateDto.cs
+    startLine: 85
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Observaciones adicionales para la cita.
+  example: []
+  syntax:
+    content: public string? Observaciones { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Comentarios opcionales sobre la cita o necesidades específicas del cliente
+    content.vb: Public Property Observaciones As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones*
+references:
+- uid: CitasCoperex.DTOs.CitaDTOs
+  commentId: N:CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.CitaDTOs
+  nameWithType: CitasCoperex.DTOs.CitaDTOs
+  fullName: CitasCoperex.DTOs.CitaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_IdHorario
+  name: IdHorario
+  nameWithType: CitaCompletaCreateDto.IdHorario
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.IdHorario
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_NombreCliente
+  name: NombreCliente
+  nameWithType: CitaCompletaCreateDto.NombreCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.NombreCliente
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_TelefonoCliente
+  name: TelefonoCliente
+  nameWithType: CitaCompletaCreateDto.TelefonoCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.TelefonoCliente
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_EmailCliente
+  name: EmailCliente
+  nameWithType: CitaCompletaCreateDto.EmailCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.EmailCliente
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_ConfirmarEmailCliente
+  name: ConfirmarEmailCliente
+  nameWithType: CitaCompletaCreateDto.ConfirmarEmailCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.ConfirmarEmailCliente
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_Cui
+  name: Cui
+  nameWithType: CitaCompletaCreateDto.Cui
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Cui
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html#CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_Observaciones
+  name: Observaciones
+  nameWithType: CitaCompletaCreateDto.Observaciones
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.Observaciones

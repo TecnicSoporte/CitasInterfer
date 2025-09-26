@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>CitaCompletaService - Servicio de Creaci&#243;n de Citas | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="CitaCompletaService - Servicio de Creaci&#243;n de Citas | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/services/cita-completa-service.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="citacompletaservice---servicio-de-creación-de-citas">CitaCompletaService - Servicio de Creación de Citas</h1>
+
+<p>El <code>CitaCompletaService</code> es el servicio central que gestiona todo el flujo de creación de citas completas en el sistema, desde la validación inicial hasta las notificaciones finales.</p>
+<h2 id="información-general">Información General</h2>
+<p><strong>Ubicación</strong>: <code>CitasCoperex.Services.CitaServices.CitaCompletaService</code>
+<strong>Interfaz</strong>: <code>ICitaCompletaService</code>
+<strong>Propósito</strong>: Creación transaccional de citas completas con validaciones de negocio</p>
+<h3 id="responsabilidades-principales">Responsabilidades Principales</h3>
+<ul>
+<li><strong>Validación temporal</strong>: Restricción de 24 horas entre citas por cliente</li>
+<li><strong>Gestión de disponibilidad</strong>: Verificación y asignación de ventanillas</li>
+<li><strong>Creación transaccional</strong>: Cliente, Cita, HorarioVentanilla y Formulario</li>
+<li><strong>Notificaciones</strong>: Correos automáticos y actualizaciones en tiempo real</li>
+<li><strong>Integridad de datos</strong>: Rollback automático en caso de errores</li>
+</ul>
+<h2 id="dependencias-inyectadas">Dependencias Inyectadas</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CitasCoperexContext</code></td>
+<td>Acceso a base de datos</td>
+</tr>
+<tr>
+<td><code>IMapper</code></td>
+<td>Conversión entre DTOs y entidades</td>
+</tr>
+<tr>
+<td><code>IDisponibilidadHorarioService</code></td>
+<td>Verificación de disponibilidad</td>
+</tr>
+<tr>
+<td><code>IDisponibilidadNotificationService</code></td>
+<td>Notificaciones en tiempo real</td>
+</tr>
+<tr>
+<td><code>IFormularioGeneradoService</code></td>
+<td>Generación de formularios con tokens</td>
+</tr>
+<tr>
+<td><code>IEmailService</code></td>
+<td>Envío de correos electrónicos</td>
+</tr>
+<tr>
+<td><code>IWebHostEnvironment</code></td>
+<td>Información del entorno de hosting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flujo-principal-crearcitacompletaasync">Flujo Principal: CrearCitaCompletaAsync</h2>
+<h3 id="diagrama-de-flujo">Diagrama de Flujo</h3>
+<pre><code class="lang-mermaid">graph TD
+    A[CitaCompletaCreateDto] --&gt; B[Iniciar Transacción]
+    B --&gt; C{Validar 24h}
+    C --&gt;|❌ No válido| Z1[Error: Debe esperar 24h]
+    C --&gt;|✅ Válido| D{Verificar Disponibilidad}
+    D --&gt;|❌ Sin ventanillas| Z2[Error: No hay disponibilidad]
+    D --&gt;|✅ Disponible| E[Asignar Ventanilla Aleatoria]
+
+    E --&gt; F[Buscar/Crear HorarioVentanilla]
+    F --&gt; G[Crear Cliente]
+    G --&gt; H[Crear Cita]
+    H --&gt; I[Crear Formulario]
+    I --&gt; J[Commit Transacción]
+
+    J --&gt; K[Enviar Correo Cliente]
+    J --&gt; L[Enviar Correo Vendedor]
+    J --&gt; M[Notificar Cambios Disponibilidad]
+
+    K --&gt; N[Retornar CitaReadDto]
+    L --&gt; N
+    M --&gt; N
+
+    style A fill:#e1f5fe
+    style N fill:#c8e6c9
+    style Z1 fill:#ffcdd2
+    style Z2 fill:#ffcdd2
+    style J fill:#fff3e0
+</code></pre>
+<h3 id="implementación-paso-a-paso">Implementación Paso a Paso</h3>
+<h4 id="1-validación-temporal-24-horas">1. Validación Temporal (24 horas)</h4>
+<pre><code class="lang-csharp">public async Task&lt;bool&gt; PuedeCrearNuevaCitaAsync(string cui)
+{
+    var ultimaCita = await _context.Citas
+        .Include(c =&gt; c.IdClienteNavigation)
+        .Where(c =&gt; c.IdClienteNavigation.Cui == cui)
+        .OrderByDescending(c =&gt; c.FechaCreacion)
+        .FirstOrDefaultAsync();
+
+    if (ultimaCita == null) return true;
+
+    var diferenciaTiempo = DateTime.Now - ultimaCita.FechaCreacion;
+    return diferenciaTiempo.TotalHours &gt;= 24;
+}
+</code></pre>
+<p><strong>Propósito</strong>: Prevenir abuso del sistema y garantizar disponibilidad equitativa</p>
+<h4 id="2-verificación-de-disponibilidad">2. Verificación de Disponibilidad</h4>
+<pre><code class="lang-csharp">if (!await _disponibilidadHorarioService.TieneVentanillasDisponiblesAsync(citaDto.IdHorario))
+{
+    throw new InvalidOperationException(&quot;No hay ventanillas disponibles para este horario&quot;);
+}
+</code></pre>
+<p><strong>Validación</strong>: Confirma que el horario seleccionado tiene ventanillas libres</p>
+<h4 id="3-asignación-aleatoria-de-ventanillas">3. Asignación Aleatoria de Ventanillas</h4>
+<pre><code class="lang-csharp">public async Task&lt;int&gt; AsignarVentanillaAleatoria(int idHorario)
+{
+    var horarios = await _disponibilidadHorarioService
+        .GetHorariosDisponiblesPorFechaAsync((await _context.Horarios.FindAsync(idHorario))!.Fecha);
+
+    var horarioDisponible = horarios.FirstOrDefault(h =&gt; h.IdHorario == idHorario);
+
+    if (horarioDisponible?.VentanillasLibres?.Any() != true)
+    {
+        throw new InvalidOperationException(&quot;No hay ventanillas disponibles&quot;);
+    }
+
+    int indiceAleatorio = _random.Next(horarioDisponible.VentanillasLibres.Count);
+    return horarioDisponible.VentanillasLibres[indiceAleatorio];
+}
+</code></pre>
+<p><strong>Características</strong>:</p>
+<ul>
+<li><strong>Distribución equitativa</strong> de carga entre ventanillas</li>
+<li><strong>Selección aleatoria</strong> para evitar patrones predecibles</li>
+<li><strong>Validación robusta</strong> de disponibilidad real</li>
+</ul>
+<h4 id="4-gestión-de-horarioventanilla">4. Gestión de HorarioVentanilla</h4>
+<pre><code class="lang-csharp">var horarioVentanilla = await _context.HorarioVentanillas
+    .FirstOrDefaultAsync(hv =&gt; hv.IdHorario == citaDto.IdHorario &amp;&amp; hv.IdVentanilla == ventanilla.Id);
+
+if (horarioVentanilla == null)
+{
+    var horarioVentanillaDto = new HorarioVentanillaCreateDto
+    {
+        IdHorario = citaDto.IdHorario,
+        IdVentanilla = ventanilla.Id,
+        Estado = true
+    };
+
+    horarioVentanilla = _mapper.Map&lt;HorarioVentanilla&gt;(horarioVentanillaDto);
+    _context.HorarioVentanillas.Add(horarioVentanilla);
+    await _context.SaveChangesAsync();
+}
+</code></pre>
+<p><strong>Lógica</strong>: Crear relación horario-ventanilla solo si no existe</p>
+<h4 id="5-creación-de-entidades">5. Creación de Entidades</h4>
+<pre><code class="lang-csharp">// Cliente
+var clienteCreateDto = new ClienteCreateDto
+{
+    Nombre = citaDto.NombreCliente,
+    Telefono = citaDto.TelefonoCliente,
+    Email = citaDto.EmailCliente,
+    FechaRegistro = DateTime.Now,
+    Cui = citaDto.Cui,
+    Estado = true
+};
+var cliente = _mapper.Map&lt;Cliente&gt;(clienteCreateDto);
+_context.Clientes.Add(cliente);
+await _context.SaveChangesAsync();
+
+// Cita
+var citaCreateDto = new CitaCreateDto
+{
+    IdHorarioVentanilla = horarioVentanilla.Id,
+    IdCliente = cliente.Id,
+    Observaciones = citaDto.Observaciones
+};
+var cita = _mapper.Map&lt;Cita&gt;(citaCreateDto);
+_context.Citas.Add(cita);
+await _context.SaveChangesAsync();
+
+// Formulario
+var formularioDto = new FormularioGeneradoCreateDto
+{
+    IdCita = cita.Id,
+    FechaExpiracion = DateTime.Now.AddDays(30)
+};
+var formulario = await _formularioService.CrearFormularioAsync(formularioDto);
+</code></pre>
+<h4 id="6-confirmación-de-transacción">6. Confirmación de Transacción</h4>
+<pre><code class="lang-csharp">await transaction.CommitAsync();
+</code></pre>
+<p><strong>Crítico</strong>: Solo después del commit se ejecutan notificaciones</p>
+<h4 id="7-notificaciones-por-correo">7. Notificaciones por Correo</h4>
+<h5 id="correo-al-cliente">Correo al Cliente</h5>
+<pre><code class="lang-csharp">if (!string.IsNullOrEmpty(citaDto.EmailCliente))
+{
+    var emailClienteEnviado = await _emailService.EnviarCorreoCitaGeneradaAsync(
+        citaDto.EmailCliente,
+        citaDto.NombreCliente,
+        formularioGeneradoReadDto.Token,
+        horarioInfo.Fecha.ToDateTime(TimeOnly.MinValue),
+        horarioInfo.HoraInicio.ToTimeSpan(),
+        horarioInfo.HoraFin.ToTimeSpan(),
+        numeroVentanilla
+    );
+}
+</code></pre>
+<h5 id="correo-al-vendedor">Correo al Vendedor</h5>
+<pre><code class="lang-csharp">if (ventanillaConVendedor?.IdVendedorNavigation != null &amp;&amp;
+    !string.IsNullOrEmpty(ventanillaConVendedor.IdVendedorNavigation.Email))
+{
+    var emailVendedorEnviado = await _emailService.EnviarCorreoNotificacionVendedorAsync(
+        ventanillaConVendedor.IdVendedorNavigation.Email,
+        ventanillaConVendedor.IdVendedorNavigation.Nombre,
+        citaDto.NombreCliente,
+        // ... más parámetros
+    );
+}
+</code></pre>
+<h4 id="8-notificaciones-en-tiempo-real">8. Notificaciones en Tiempo Real</h4>
+<pre><code class="lang-csharp">// Notificar cambios de disponibilidad
+await _notificationService.VerificarYNotificarCambiosDisponibilidad(citaDto.IdHorario);
+
+// Verificar si la fecha completa perdió disponibilidad
+var fechasDisponibles = await _disponibilidadHorarioService.GetFechasDisponiblesAsync();
+if (!fechasDisponibles.Contains(horario.Fecha))
+{
+    await _notificationService.NotificarFechaNoDisponible(horario.Fecha);
+}
+</code></pre>
+<h4 id="9-retorno-de-datos-completos">9. Retorno de Datos Completos</h4>
+<pre><code class="lang-csharp">var citaCreada = await _context.Citas
+    .Include(c =&gt; c.IdHorarioVentanillaNavigation)
+        .ThenInclude(hv =&gt; hv.IdHorarioNavigation)
+    .Include(c =&gt; c.IdHorarioVentanillaNavigation)
+        .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
+    .Include(c =&gt; c.IdClienteNavigation)
+    .FirstAsync(c =&gt; c.Id == cita.Id);
+
+return _mapper.Map&lt;CitaReadDto&gt;(citaCreada);
+</code></pre>
+<h2 id="manejo-de-errores-y-transacciones">Manejo de Errores y Transacciones</h2>
+<h3 id="patrón-unit-of-work">Patrón Unit of Work</h3>
+<pre><code class="lang-csharp">using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
+
+try
+{
+    // ... operaciones ...
+    await transaction.CommitAsync();
+}
+catch
+{
+    await transaction.RollbackAsync();
+    throw;
+}
+</code></pre>
+<h3 id="tipos-de-errores-manejados">Tipos de Errores Manejados</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Mensaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>InvalidOperationException</strong></td>
+<td>Cliente debe esperar 24h</td>
+<td>&quot;Estimado usuario, debe esperar al menos 24 horas...&quot;</td>
+</tr>
+<tr>
+<td><strong>InvalidOperationException</strong></td>
+<td>Sin ventanillas disponibles</td>
+<td>&quot;No hay ventanillas disponibles para este horario&quot;</td>
+</tr>
+<tr>
+<td><strong>InvalidOperationException</strong></td>
+<td>Ventanilla no encontrada</td>
+<td>&quot;Ventanilla {número} no encontrada&quot;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rollback-automático">Rollback Automático</h3>
+<ul>
+<li><strong>Falla en cualquier paso</strong>: Toda la transacción se revierte</li>
+<li><strong>Integridad garantizada</strong>: No quedan datos inconsistentes</li>
+<li><strong>Propagación de errores</strong>: Excepciones originales se mantienen</li>
+</ul>
+<h2 id="validaciones-de-negocio">Validaciones de Negocio</h2>
+<h3 id="restricción-temporal">Restricción Temporal</h3>
+<pre><code class="lang-csharp">// Regla: 24 horas mínimo entre citas por CUI
+var diferenciaTiempo = DateTime.Now - ultimaCita.FechaCreacion;
+return diferenciaTiempo.TotalHours &gt;= 24;
+</code></pre>
+<h3 id="disponibilidad-real">Disponibilidad Real</h3>
+<ul>
+<li><strong>Verificación doble</strong>: Antes y durante la asignación</li>
+<li><strong>Actualización en tiempo real</strong>: Considera cambios concurrentes</li>
+<li><strong>Ventanillas activas</strong>: Solo ventanillas con <code>Estado = true</code></li>
+</ul>
+<h3 id="integridad-referencial">Integridad Referencial</h3>
+<ul>
+<li><strong>Horario válido</strong>: Debe existir en la base de datos</li>
+<li><strong>Ventanilla activa</strong>: Debe tener vendedor asignado</li>
+<li><strong>CUI único</strong>: Validado por el sistema de validación CUI</li>
+</ul>
+<h2 id="patrones-implementados">Patrones Implementados</h2>
+<h3 id="1-dependency-injection">1. Dependency Injection</h3>
+<p>Todas las dependencias inyectadas via constructor</p>
+<h3 id="2-unit-of-work">2. Unit of Work</h3>
+<p>Transacciones de Entity Framework para operaciones atómicas</p>
+<h3 id="3-service-layer">3. Service Layer</h3>
+<p>Encapsulación de lógica de negocio compleja</p>
+<h3 id="4-command-pattern">4. Command Pattern</h3>
+<p><code>CitaCompletaCreateDto</code> como comando que ejecuta múltiples operaciones</p>
+<h3 id="5-factory-pattern">5. Factory Pattern</h3>
+<p>Creación de múltiples entidades relacionadas a partir de un DTO</p>
+<h2 id="optimizaciones-de-rendimiento">Optimizaciones de Rendimiento</h2>
+<h3 id="consultas-eficientes">Consultas Eficientes</h3>
+<pre><code class="lang-csharp">// Single query con múltiples includes para datos completos
+var citaCreada = await _context.Citas
+    .Include(c =&gt; c.IdHorarioVentanillaNavigation)
+        .ThenInclude(hv =&gt; hv.IdHorarioNavigation)
+    .Include(c =&gt; c.IdHorarioVentanillaNavigation)
+        .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
+    .Include(c =&gt; c.IdClienteNavigation)
+    .FirstAsync(c =&gt; c.Id == cita.Id);
+</code></pre>
+<h3 id="generador-de-números-aleatorios">Generador de Números Aleatorios</h3>
+<pre><code class="lang-csharp">private static readonly Random _random = new Random();
+</code></pre>
+<p><strong>Ventaja</strong>: Instancia estática compartida para eficiencia</p>
+<h3 id="notificaciones-asíncronas">Notificaciones Asíncronas</h3>
+<ul>
+<li><strong>Envío paralelo</strong> de correos al cliente y vendedor</li>
+<li><strong>No bloquean</strong> el retorno de la respuesta principal</li>
+<li><strong>Logging de errores</strong> sin fallar la operación principal</li>
+</ul>
+<h2 id="casos-de-uso-y-ejemplos">Casos de Uso y Ejemplos</h2>
+<h3 id="crear-cita-completa">Crear Cita Completa</h3>
+<pre><code class="lang-csharp">var citaDto = new CitaCompletaCreateDto
+{
+    IdHorario = 123,
+    NombreCliente = &quot;Juan Pérez García&quot;,
+    TelefonoCliente = &quot;12345678&quot;,
+    EmailCliente = &quot;juan@email.com&quot;,
+    ConfirmarEmailCliente = &quot;juan@email.com&quot;,
+    Cui = &quot;1234567890123&quot;,
+    Observaciones = &quot;Primera cita para compra de stand&quot;
+};
+
+try
+{
+    var citaCreada = await _citaCompletaService.CrearCitaCompletaAsync(citaDto);
+    Console.WriteLine($&quot;Cita creada con ID: {citaCreada.Id}&quot;);
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine($&quot;Error: {ex.Message}&quot;);
+}
+</code></pre>
+<h3 id="validar-capacidad-del-cliente">Validar Capacidad del Cliente</h3>
+<pre><code class="lang-csharp">var puedeCrear = await _citaCompletaService.PuedeCrearNuevaCitaAsync(&quot;1234567890123&quot;);
+if (!puedeCrear)
+{
+    // Mostrar mensaje de espera al usuario
+    return BadRequest(&quot;Debe esperar 24 horas antes de crear una nueva cita&quot;);
+}
+</code></pre>
+<h3 id="asignación-manual-de-ventanilla">Asignación Manual de Ventanilla</h3>
+<pre><code class="lang-csharp">try
+{
+    var numeroVentanilla = await _citaCompletaService.AsignarVentanillaAleatoria(horarioId);
+    Console.WriteLine($&quot;Ventanilla asignada: {numeroVentanilla}&quot;);
+}
+catch (InvalidOperationException)
+{
+    // No hay ventanillas disponibles
+    return NotFound(&quot;Horario sin disponibilidad&quot;);
+}
+</code></pre>
+<h2 id="monitoreo-y-logging">Monitoreo y Logging</h2>
+<h3 id="puntos-de-logging-recomendados">Puntos de Logging Recomendados</h3>
+<pre><code class="lang-csharp">// Al inicio del proceso
+_logger.LogInformation($&quot;Iniciando creación de cita para CUI: {citaDto.Cui}&quot;);
+
+// Después de validaciones críticas
+_logger.LogInformation($&quot;Ventanilla {numeroVentanilla} asignada para horario {citaDto.IdHorario}&quot;);
+
+// Después del commit
+_logger.LogInformation($&quot;Cita {cita.Id} creada exitosamente para cliente {cliente.Id}&quot;);
+
+// Errores de notificación (no críticos)
+_logger.LogWarning($&quot;No se pudo enviar correo al cliente {citaDto.EmailCliente}&quot;);
+</code></pre>
+<h3 id="métricas-importantes">Métricas Importantes</h3>
+<ul>
+<li><strong>Tiempo de ejecución</strong> del método completo</li>
+<li><strong>Tasa de éxito</strong> vs errores por tipo</li>
+<li><strong>Distribución de ventanillas</strong> asignadas</li>
+<li><strong>Horarios más demandados</strong></li>
+<li><strong>Patrones de error</strong> por validación</li>
+</ul>
+<p>El <code>CitaCompletaService</code> es el núcleo del sistema de citas, garantizando integridad, performance y una experiencia de usuario fluida mediante la coordinación de múltiples servicios especializados.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/services/cita-completa-service.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

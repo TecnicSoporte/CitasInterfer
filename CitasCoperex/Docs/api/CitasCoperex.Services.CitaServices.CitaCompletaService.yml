@@ -1,0 +1,1179 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService
+  commentId: T:CitasCoperex.Services.CitaServices.CitaCompletaService
+  id: CitaCompletaService
+  parent: CitasCoperex.Services.CitaServices
+  children:
+  - CitasCoperex.Services.CitaServices.CitaCompletaService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper,CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService,CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService,CitasCoperex.Services.FormularioServices.IFormularioGeneradoService,CitasCoperex.Services.EmailService.IEmailService,Microsoft.AspNetCore.Hosting.IWebHostEnvironment)
+  - CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+  - CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  - CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+  langs:
+  - csharp
+  - vb
+  name: CitaCompletaService
+  nameWithType: CitaCompletaService
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/Services/CitaServices/CitaCompletaService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: CitaCompletaService
+    path: ../Services/CitaServices/CitaCompletaService.cs
+    startLine: 35
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.CitaServices
+  summary: >-
+    Servicio que gestiona la creación completa de citas en el sistema, encapsulando todo el flujo
+
+    desde la validación inicial hasta la notificación final.
+  remarks: >-
+    Este servicio centraliza la lógica compleja de creación de citas que involucra:
+
+    - Validación de restricciones temporales (24 horas entre citas)
+
+    - Verificación de disponibilidad de horarios y ventanillas
+
+    - Asignación automática y aleatoria de ventanillas
+
+    - Creación transaccional de entidades relacionadas (Cliente, Cita, HorarioVentanilla)
+
+    - Generación de formularios con tokens únicos
+
+    - Envío de notificaciones por correo al cliente y vendedor
+
+    - Actualización de disponibilidad en tiempo real
+
+
+    Patrones implementados:
+
+    - Dependency Injection para desacoplamiento
+
+    - Unit of Work mediante transacciones de Entity Framework
+
+    - Service Layer para encapsular lógica de negocio
+  example: []
+  syntax:
+    content: 'public class CitaCompletaService : ICitaCompletaService'
+    content.vb: Public Class CitaCompletaService Implements ICitaCompletaService
+  inheritance:
+  - System.Object
+  implements:
+  - CitasCoperex.Services.CitaServices.ICitaCompletaService
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper,CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService,CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService,CitasCoperex.Services.FormularioServices.IFormularioGeneradoService,CitasCoperex.Services.EmailService.IEmailService,Microsoft.AspNetCore.Hosting.IWebHostEnvironment)
+  commentId: M:CitasCoperex.Services.CitaServices.CitaCompletaService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper,CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService,CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService,CitasCoperex.Services.FormularioServices.IFormularioGeneradoService,CitasCoperex.Services.EmailService.IEmailService,Microsoft.AspNetCore.Hosting.IWebHostEnvironment)
+  id: '#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper,CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService,CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService,CitasCoperex.Services.FormularioServices.IFormularioGeneradoService,CitasCoperex.Services.EmailService.IEmailService,Microsoft.AspNetCore.Hosting.IWebHostEnvironment)'
+  parent: CitasCoperex.Services.CitaServices.CitaCompletaService
+  langs:
+  - csharp
+  - vb
+  name: CitaCompletaService(CitasCoperexContext, IMapper, IDisponibilidadHorarioService, IDisponibilidadNotificationService, IFormularioGeneradoService, IEmailService, IWebHostEnvironment)
+  nameWithType: CitaCompletaService.CitaCompletaService(CitasCoperexContext, IMapper, IDisponibilidadHorarioService, IDisponibilidadNotificationService, IFormularioGeneradoService, IEmailService, IWebHostEnvironment)
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.CitaCompletaService(CitasCoperex.Models.CitasCoperexContext, AutoMapper.IMapper, CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService, CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService, CitasCoperex.Services.FormularioServices.IFormularioGeneradoService, CitasCoperex.Services.EmailService.IEmailService, Microsoft.AspNetCore.Hosting.IWebHostEnvironment)
+  type: Constructor
+  source:
+    remote:
+      path: CitasCoperex/Services/CitaServices/CitaCompletaService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: .ctor
+    path: ../Services/CitaServices/CitaCompletaService.cs
+    startLine: 87
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.CitaServices
+  summary: Inicializa una nueva instancia del servicio CitaCompletaService.
+  example: []
+  syntax:
+    content: public CitaCompletaService(CitasCoperexContext context, IMapper mapper, IDisponibilidadHorarioService disponibilidadService, IDisponibilidadNotificationService notificationService, IFormularioGeneradoService formularioService, IEmailService emailService, IWebHostEnvironment webHostEnvironment)
+    parameters:
+    - id: context
+      type: CitasCoperex.Models.CitasCoperexContext
+      description: Contexto de Entity Framework
+    - id: mapper
+      type: AutoMapper.IMapper
+      description: AutoMapper para conversiones
+    - id: disponibilidadService
+      type: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+      description: Servicio de disponibilidad de horarios
+    - id: notificationService
+      type: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+      description: Servicio de notificaciones
+    - id: formularioService
+      type: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+      description: Servicio de generación de formularios
+    - id: emailService
+      type: CitasCoperex.Services.EmailService.IEmailService
+      description: Servicio de correo electrónico
+    - id: webHostEnvironment
+      type: Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+      description: Entorno de hosting
+    content.vb: Public Sub New(context As CitasCoperexContext, mapper As IMapper, disponibilidadService As IDisponibilidadHorarioService, notificationService As IDisponibilidadNotificationService, formularioService As IFormularioGeneradoService, emailService As IEmailService, webHostEnvironment As IWebHostEnvironment)
+  overload: CitasCoperex.Services.CitaServices.CitaCompletaService.#ctor*
+  nameWithType.vb: CitaCompletaService.New(CitasCoperexContext, IMapper, IDisponibilidadHorarioService, IDisponibilidadNotificationService, IFormularioGeneradoService, IEmailService, IWebHostEnvironment)
+  fullName.vb: CitasCoperex.Services.CitaServices.CitaCompletaService.New(CitasCoperex.Models.CitasCoperexContext, AutoMapper.IMapper, CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService, CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService, CitasCoperex.Services.FormularioServices.IFormularioGeneradoService, CitasCoperex.Services.EmailService.IEmailService, Microsoft.AspNetCore.Hosting.IWebHostEnvironment)
+  name.vb: New(CitasCoperexContext, IMapper, IDisponibilidadHorarioService, IDisponibilidadNotificationService, IFormularioGeneradoService, IEmailService, IWebHostEnvironment)
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  commentId: M:CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  id: CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  parent: CitasCoperex.Services.CitaServices.CitaCompletaService
+  langs:
+  - csharp
+  - vb
+  name: CrearCitaCompletaAsync(CitaCompletaCreateDto)
+  nameWithType: CitaCompletaService.CrearCitaCompletaAsync(CitaCompletaCreateDto)
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/CitaServices/CitaCompletaService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: CrearCitaCompletaAsync
+    path: ../Services/CitaServices/CitaCompletaService.cs
+    startLine: 133
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.CitaServices
+  summary: Crea una cita completa de manera transaccional, incluyendo cliente, cita, formulario y notificaciones.
+  remarks: >-
+    Flujo de ejecución:
+
+    1. Inicia transacción de base de datos
+
+    2. Valida restricción temporal de 24 horas
+
+    3. Verifica disponibilidad de ventanillas
+
+    4. Asigna ventanilla aleatoriamente
+
+    5. Crea/encuentra relación HorarioVentanilla
+
+    6. Registra nuevo cliente
+
+    7. Crea la cita asociada
+
+    8. Genera formulario con token (válido 30 días) (TODO: implementar expiración)
+
+    9. Confirma transacción
+
+    10. Envía correos al cliente y vendedor
+
+    11. Notifica cambios de disponibilidad
+
+    12. Retorna cita creada con navegaciones completas
+
+
+    En caso de error, se realiza rollback automático de la transacción.
+  example: []
+  syntax:
+    content: public Task<CitaReadDto> CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
+    parameters:
+    - id: citaDto
+      type: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+      description: DTO con todos los datos necesarios para crear la cita completa
+    return:
+      type: System.Threading.Tasks.Task{CitasCoperex.DTOs.CitaDTOs.CitaReadDto}
+      description: CitaReadDto con la información completa de la cita creada
+    content.vb: Public Function CrearCitaCompletaAsync(citaDto As CitaCompletaCreateDto) As Task(Of CitaReadDto)
+  overload: CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync*
+  exceptions:
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: >-
+      Se lanza cuando:
+
+      - El cliente debe esperar 24 horas desde su última cita
+
+      - No hay ventanillas disponibles para el horario seleccionado
+
+      - No se encuentra la ventanilla asignada
+  implements:
+  - CitasCoperex.Services.CitaServices.ICitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+  commentId: M:CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+  id: AsignarVentanillaAleatoria(System.Int32)
+  parent: CitasCoperex.Services.CitaServices.CitaCompletaService
+  langs:
+  - csharp
+  - vb
+  name: AsignarVentanillaAleatoria(int)
+  nameWithType: CitaCompletaService.AsignarVentanillaAleatoria(int)
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria(int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/CitaServices/CitaCompletaService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: AsignarVentanillaAleatoria
+    path: ../Services/CitaServices/CitaCompletaService.cs
+    startLine: 322
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.CitaServices
+  summary: Asigna aleatoriamente una ventanilla disponible para un horario específico.
+  remarks: >-
+    Lógica de asignación:
+
+    1. Obtiene horarios disponibles para la fecha del horario especificado
+
+    2. Filtra el horario específico y sus ventanillas libres
+
+    3. Selecciona aleatoriamente una ventanilla de las disponibles usando Random
+
+    4. Retorna el número de ventanilla para asignación
+
+
+    La asignación aleatoria garantiza distribución equitativa de la carga de trabajo
+
+    entre las diferentes ventanillas disponibles.
+  example: []
+  syntax:
+    content: public Task<int> AsignarVentanillaAleatoria(int idHorario)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+      description: Identificador del horario para el cual asignar ventanilla
+    return:
+      type: System.Threading.Tasks.Task{System.Int32}
+      description: Número de la ventanilla asignada
+    content.vb: Public Function AsignarVentanillaAleatoria(idHorario As Integer) As Task(Of Integer)
+  overload: CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria*
+  exceptions:
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: Se lanza cuando no hay ventanillas disponibles
+  implements:
+  - CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+  nameWithType.vb: CitaCompletaService.AsignarVentanillaAleatoria(Integer)
+  fullName.vb: CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria(Integer)
+  name.vb: AsignarVentanillaAleatoria(Integer)
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+  commentId: M:CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+  id: PuedeCrearNuevaCitaAsync(System.String)
+  parent: CitasCoperex.Services.CitaServices.CitaCompletaService
+  langs:
+  - csharp
+  - vb
+  name: PuedeCrearNuevaCitaAsync(string)
+  nameWithType: CitaCompletaService.PuedeCrearNuevaCitaAsync(string)
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync(string)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/CitaServices/CitaCompletaService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: PuedeCrearNuevaCitaAsync
+    path: ../Services/CitaServices/CitaCompletaService.cs
+    startLine: 356
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.CitaServices
+  summary: Valida si un cliente puede crear una nueva cita basado en la restricción temporal de 24 horas.
+  remarks: >-
+    Regla de negocio implementada:
+
+    - Un cliente identificado por CUI solo puede generar una cita cada 24 horas
+
+    - Se busca la cita más reciente del cliente por CUI
+
+    - Si no tiene citas anteriores, se permite crear nueva cita
+
+    - Si tiene citas anteriores, se calcula la diferencia de tiempo desde la última
+
+    - Se permite nueva cita solo si han transcurrido al menos 24 horas (1440 minutos)
+
+
+    Esta restricción previene el abuso del sistema y garantiza disponibilidad equitativa.
+  example: []
+  syntax:
+    content: public Task<bool> PuedeCrearNuevaCitaAsync(string cui)
+    parameters:
+    - id: cui
+      type: System.String
+      description: Código Único de Identificación del cliente
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: >-
+        true si puede crear una nueva cita (sin citas anteriores o han pasado 24+ horas);
+
+        false si debe esperar más tiempo
+    content.vb: Public Function PuedeCrearNuevaCitaAsync(cui As String) As Task(Of Boolean)
+  overload: CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync*
+  implements:
+  - CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+  nameWithType.vb: CitaCompletaService.PuedeCrearNuevaCitaAsync(String)
+  fullName.vb: CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync(String)
+  name.vb: PuedeCrearNuevaCitaAsync(String)
+references:
+- uid: CitasCoperex.Services.CitaServices
+  commentId: N:CitasCoperex.Services.CitaServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.CitaServices
+  nameWithType: CitasCoperex.Services.CitaServices
+  fullName: CitasCoperex.Services.CitaServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.CitaServices
+    name: CitaServices
+    href: CitasCoperex.Services.CitaServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.CitaServices
+    name: CitaServices
+    href: CitasCoperex.Services.CitaServices.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: CitasCoperex.Services.CitaServices.ICitaCompletaService
+  commentId: T:CitasCoperex.Services.CitaServices.ICitaCompletaService
+  parent: CitasCoperex.Services.CitaServices
+  href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html
+  name: ICitaCompletaService
+  nameWithType: ICitaCompletaService
+  fullName: CitasCoperex.Services.CitaServices.ICitaCompletaService
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.#ctor*
+  commentId: Overload:CitasCoperex.Services.CitaServices.CitaCompletaService.#ctor
+  href: CitasCoperex.Services.CitaServices.CitaCompletaService.html#CitasCoperex_Services_CitaServices_CitaCompletaService__ctor_CitasCoperex_Models_CitasCoperexContext_AutoMapper_IMapper_CitasCoperex_Services_HorarioServices_IDisponibilidadHorarioService_CitasCoperex_Services_NotificationServices_IDisponibilidadNotificationService_CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_CitasCoperex_Services_EmailService_IEmailService_Microsoft_AspNetCore_Hosting_IWebHostEnvironment_
+  name: CitaCompletaService
+  nameWithType: CitaCompletaService.CitaCompletaService
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.CitaCompletaService
+  nameWithType.vb: CitaCompletaService.New
+  fullName.vb: CitasCoperex.Services.CitaServices.CitaCompletaService.New
+  name.vb: New
+- uid: CitasCoperex.Models.CitasCoperexContext
+  commentId: T:CitasCoperex.Models.CitasCoperexContext
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.CitasCoperexContext.html
+  name: CitasCoperexContext
+  nameWithType: CitasCoperexContext
+  fullName: CitasCoperex.Models.CitasCoperexContext
+- uid: AutoMapper.IMapper
+  commentId: T:AutoMapper.IMapper
+  parent: AutoMapper
+  isExternal: true
+  name: IMapper
+  nameWithType: IMapper
+  fullName: AutoMapper.IMapper
+- uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  commentId: T:CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  parent: CitasCoperex.Services.HorarioServices
+  href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html
+  name: IDisponibilidadHorarioService
+  nameWithType: IDisponibilidadHorarioService
+  fullName: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  commentId: T:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  parent: CitasCoperex.Services.NotificationServices
+  href: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html
+  name: IDisponibilidadNotificationService
+  nameWithType: IDisponibilidadNotificationService
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+- uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  commentId: T:CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  parent: CitasCoperex.Services.FormularioServices
+  href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html
+  name: IFormularioGeneradoService
+  nameWithType: IFormularioGeneradoService
+  fullName: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+- uid: CitasCoperex.Services.EmailService.IEmailService
+  commentId: T:CitasCoperex.Services.EmailService.IEmailService
+  parent: CitasCoperex.Services.EmailService
+  href: CitasCoperex.Services.EmailService.IEmailService.html
+  name: IEmailService
+  nameWithType: IEmailService
+  fullName: CitasCoperex.Services.EmailService.IEmailService
+- uid: Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+  commentId: T:Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+  parent: Microsoft.AspNetCore.Hosting
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting.iwebhostenvironment
+  name: IWebHostEnvironment
+  nameWithType: IWebHostEnvironment
+  fullName: Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  href: CitasCoperex.html
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+- uid: AutoMapper
+  commentId: N:AutoMapper
+  isExternal: true
+  name: AutoMapper
+  nameWithType: AutoMapper
+  fullName: AutoMapper
+- uid: CitasCoperex.Services.HorarioServices
+  commentId: N:CitasCoperex.Services.HorarioServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.HorarioServices
+  nameWithType: CitasCoperex.Services.HorarioServices
+  fullName: CitasCoperex.Services.HorarioServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.HorarioServices
+    name: HorarioServices
+    href: CitasCoperex.Services.HorarioServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.HorarioServices
+    name: HorarioServices
+    href: CitasCoperex.Services.HorarioServices.html
+- uid: CitasCoperex.Services.NotificationServices
+  commentId: N:CitasCoperex.Services.NotificationServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.NotificationServices
+  nameWithType: CitasCoperex.Services.NotificationServices
+  fullName: CitasCoperex.Services.NotificationServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.NotificationServices
+    name: NotificationServices
+    href: CitasCoperex.Services.NotificationServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.NotificationServices
+    name: NotificationServices
+    href: CitasCoperex.Services.NotificationServices.html
+- uid: CitasCoperex.Services.FormularioServices
+  commentId: N:CitasCoperex.Services.FormularioServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.FormularioServices
+  nameWithType: CitasCoperex.Services.FormularioServices
+  fullName: CitasCoperex.Services.FormularioServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.FormularioServices
+    name: FormularioServices
+    href: CitasCoperex.Services.FormularioServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.FormularioServices
+    name: FormularioServices
+    href: CitasCoperex.Services.FormularioServices.html
+- uid: CitasCoperex.Services.EmailService
+  commentId: N:CitasCoperex.Services.EmailService
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.EmailService
+  nameWithType: CitasCoperex.Services.EmailService
+  fullName: CitasCoperex.Services.EmailService
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+- uid: Microsoft.AspNetCore.Hosting
+  commentId: N:Microsoft.AspNetCore.Hosting
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.Hosting
+  nameWithType: Microsoft.AspNetCore.Hosting
+  fullName: Microsoft.AspNetCore.Hosting
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Hosting
+    name: Hosting
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Hosting
+    name: Hosting
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting
+- uid: System.InvalidOperationException
+  commentId: T:System.InvalidOperationException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+  name: InvalidOperationException
+  nameWithType: InvalidOperationException
+  fullName: System.InvalidOperationException
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync*
+  commentId: Overload:CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync
+  href: CitasCoperex.Services.CitaServices.CitaCompletaService.html#CitasCoperex_Services_CitaServices_CitaCompletaService_CrearCitaCompletaAsync_CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_
+  name: CrearCitaCompletaAsync
+  nameWithType: CitaCompletaService.CrearCitaCompletaAsync
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.CrearCitaCompletaAsync
+- uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  commentId: M:CitasCoperex.Services.CitaServices.ICitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  parent: CitasCoperex.Services.CitaServices.ICitaCompletaService
+  href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_CrearCitaCompletaAsync_CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_
+  name: CrearCitaCompletaAsync(CitaCompletaCreateDto)
+  nameWithType: ICitaCompletaService.CrearCitaCompletaAsync(CitaCompletaCreateDto)
+  fullName: CitasCoperex.Services.CitaServices.ICitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+  spec.csharp:
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+    name: CrearCitaCompletaAsync
+    href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_CrearCitaCompletaAsync_CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_
+  - name: (
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+    name: CitaCompletaCreateDto
+    href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.CrearCitaCompletaAsync(CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto)
+    name: CrearCitaCompletaAsync
+    href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_CrearCitaCompletaAsync_CitasCoperex_DTOs_CitaDTOs_CitaCompletaCreateDto_
+  - name: (
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+    name: CitaCompletaCreateDto
+    href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html
+  - name: )
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  parent: CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html
+  name: CitaCompletaCreateDto
+  nameWithType: CitaCompletaCreateDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+- uid: System.Threading.Tasks.Task{CitasCoperex.DTOs.CitaDTOs.CitaReadDto}
+  commentId: T:System.Threading.Tasks.Task{CitasCoperex.DTOs.CitaDTOs.CitaReadDto}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<CitaReadDto>
+  nameWithType: Task<CitaReadDto>
+  fullName: System.Threading.Tasks.Task<CitasCoperex.DTOs.CitaDTOs.CitaReadDto>
+  nameWithType.vb: Task(Of CitaReadDto)
+  fullName.vb: System.Threading.Tasks.Task(Of CitasCoperex.DTOs.CitaDTOs.CitaReadDto)
+  name.vb: Task(Of CitaReadDto)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+    name: CitaReadDto
+    href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+    name: CitaReadDto
+    href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html
+  - name: )
+- uid: CitasCoperex.DTOs.CitaDTOs
+  commentId: N:CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.CitaDTOs
+  nameWithType: CitasCoperex.DTOs.CitaDTOs
+  fullName: CitasCoperex.DTOs.CitaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria*
+  commentId: Overload:CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria
+  href: CitasCoperex.Services.CitaServices.CitaCompletaService.html#CitasCoperex_Services_CitaServices_CitaCompletaService_AsignarVentanillaAleatoria_System_Int32_
+  name: AsignarVentanillaAleatoria
+  nameWithType: CitaCompletaService.AsignarVentanillaAleatoria
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.AsignarVentanillaAleatoria
+- uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+  commentId: M:CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+  parent: CitasCoperex.Services.CitaServices.ICitaCompletaService
+  isExternal: true
+  href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_AsignarVentanillaAleatoria_System_Int32_
+  name: AsignarVentanillaAleatoria(int)
+  nameWithType: ICitaCompletaService.AsignarVentanillaAleatoria(int)
+  fullName: CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(int)
+  nameWithType.vb: ICitaCompletaService.AsignarVentanillaAleatoria(Integer)
+  fullName.vb: CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(Integer)
+  name.vb: AsignarVentanillaAleatoria(Integer)
+  spec.csharp:
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+    name: AsignarVentanillaAleatoria
+    href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_AsignarVentanillaAleatoria_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.AsignarVentanillaAleatoria(System.Int32)
+    name: AsignarVentanillaAleatoria
+    href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_AsignarVentanillaAleatoria_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{System.Int32}
+  commentId: T:System.Threading.Tasks.Task{System.Int32}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<int>
+  nameWithType: Task<int>
+  fullName: System.Threading.Tasks.Task<int>
+  nameWithType.vb: Task(Of Integer)
+  fullName.vb: System.Threading.Tasks.Task(Of Integer)
+  name.vb: Task(Of Integer)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync*
+  commentId: Overload:CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync
+  href: CitasCoperex.Services.CitaServices.CitaCompletaService.html#CitasCoperex_Services_CitaServices_CitaCompletaService_PuedeCrearNuevaCitaAsync_System_String_
+  name: PuedeCrearNuevaCitaAsync
+  nameWithType: CitaCompletaService.PuedeCrearNuevaCitaAsync
+  fullName: CitasCoperex.Services.CitaServices.CitaCompletaService.PuedeCrearNuevaCitaAsync
+- uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+  commentId: M:CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+  parent: CitasCoperex.Services.CitaServices.ICitaCompletaService
+  isExternal: true
+  href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_PuedeCrearNuevaCitaAsync_System_String_
+  name: PuedeCrearNuevaCitaAsync(string)
+  nameWithType: ICitaCompletaService.PuedeCrearNuevaCitaAsync(string)
+  fullName: CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(string)
+  nameWithType.vb: ICitaCompletaService.PuedeCrearNuevaCitaAsync(String)
+  fullName.vb: CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(String)
+  name.vb: PuedeCrearNuevaCitaAsync(String)
+  spec.csharp:
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+    name: PuedeCrearNuevaCitaAsync
+    href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_PuedeCrearNuevaCitaAsync_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService.PuedeCrearNuevaCitaAsync(System.String)
+    name: PuedeCrearNuevaCitaAsync
+    href: CitasCoperex.Services.CitaServices.ICitaCompletaService.html#CitasCoperex_Services_CitaServices_ICitaCompletaService_PuedeCrearNuevaCitaAsync_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )

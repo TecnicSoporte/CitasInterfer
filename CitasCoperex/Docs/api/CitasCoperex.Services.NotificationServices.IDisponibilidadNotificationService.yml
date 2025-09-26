@@ -1,0 +1,293 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  commentId: T:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  id: IDisponibilidadNotificationService
+  parent: CitasCoperex.Services.NotificationServices
+  children:
+  - CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas(System.Int32,System.Int32)
+  - CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible(System.DateOnly)
+  - CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible(System.Int32)
+  - CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: IDisponibilidadNotificationService
+  nameWithType: IDisponibilidadNotificationService
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  type: Interface
+  source:
+    remote:
+      path: CitasCoperex/Services/NotificationServices/IDisponibilidadNotificationService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IDisponibilidadNotificationService
+    path: ../Services/NotificationServices/IDisponibilidadNotificationService.cs
+    startLine: 2
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.NotificationServices
+  syntax:
+    content: public interface IDisponibilidadNotificationService
+    content.vb: Public Interface IDisponibilidadNotificationService
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible(System.DateOnly)
+  commentId: M:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible(System.DateOnly)
+  id: NotificarFechaNoDisponible(System.DateOnly)
+  parent: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  langs:
+  - csharp
+  - vb
+  name: NotificarFechaNoDisponible(DateOnly)
+  nameWithType: IDisponibilidadNotificationService.NotificarFechaNoDisponible(DateOnly)
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible(System.DateOnly)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/NotificationServices/IDisponibilidadNotificationService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: NotificarFechaNoDisponible
+    path: ../Services/NotificationServices/IDisponibilidadNotificationService.cs
+    startLine: 4
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.NotificationServices
+  syntax:
+    content: Task NotificarFechaNoDisponible(DateOnly fecha)
+    parameters:
+    - id: fecha
+      type: System.DateOnly
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function NotificarFechaNoDisponible(fecha As DateOnly) As Task
+  overload: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible*
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible(System.Int32)
+  commentId: M:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible(System.Int32)
+  id: NotificarHorarioNoDisponible(System.Int32)
+  parent: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  langs:
+  - csharp
+  - vb
+  name: NotificarHorarioNoDisponible(int)
+  nameWithType: IDisponibilidadNotificationService.NotificarHorarioNoDisponible(int)
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible(int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/NotificationServices/IDisponibilidadNotificationService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: NotificarHorarioNoDisponible
+    path: ../Services/NotificationServices/IDisponibilidadNotificationService.cs
+    startLine: 5
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.NotificationServices
+  syntax:
+    content: Task NotificarHorarioNoDisponible(int idHorario)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function NotificarHorarioNoDisponible(idHorario As Integer) As Task
+  overload: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible*
+  nameWithType.vb: IDisponibilidadNotificationService.NotificarHorarioNoDisponible(Integer)
+  fullName.vb: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible(Integer)
+  name.vb: NotificarHorarioNoDisponible(Integer)
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas(System.Int32,System.Int32)
+  commentId: M:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas(System.Int32,System.Int32)
+  id: NotificarCambioVentanillas(System.Int32,System.Int32)
+  parent: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  langs:
+  - csharp
+  - vb
+  name: NotificarCambioVentanillas(int, int)
+  nameWithType: IDisponibilidadNotificationService.NotificarCambioVentanillas(int, int)
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas(int, int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/NotificationServices/IDisponibilidadNotificationService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: NotificarCambioVentanillas
+    path: ../Services/NotificationServices/IDisponibilidadNotificationService.cs
+    startLine: 6
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.NotificationServices
+  syntax:
+    content: Task NotificarCambioVentanillas(int idHorario, int ventanillasDisponibles)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+    - id: ventanillasDisponibles
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function NotificarCambioVentanillas(idHorario As Integer, ventanillasDisponibles As Integer) As Task
+  overload: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas*
+  nameWithType.vb: IDisponibilidadNotificationService.NotificarCambioVentanillas(Integer, Integer)
+  fullName.vb: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas(Integer, Integer)
+  name.vb: NotificarCambioVentanillas(Integer, Integer)
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(System.Int32)
+  commentId: M:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(System.Int32)
+  id: VerificarYNotificarCambiosDisponibilidad(System.Int32)
+  parent: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+  langs:
+  - csharp
+  - vb
+  name: VerificarYNotificarCambiosDisponibilidad(int)
+  nameWithType: IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(int)
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/NotificationServices/IDisponibilidadNotificationService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: VerificarYNotificarCambiosDisponibilidad
+    path: ../Services/NotificationServices/IDisponibilidadNotificationService.cs
+    startLine: 7
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.NotificationServices
+  syntax:
+    content: Task VerificarYNotificarCambiosDisponibilidad(int idHorario)
+    parameters:
+    - id: idHorario
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function VerificarYNotificarCambiosDisponibilidad(idHorario As Integer) As Task
+  overload: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad*
+  nameWithType.vb: IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(Integer)
+  fullName.vb: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad(Integer)
+  name.vb: VerificarYNotificarCambiosDisponibilidad(Integer)
+references:
+- uid: CitasCoperex.Services.NotificationServices
+  commentId: N:CitasCoperex.Services.NotificationServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.NotificationServices
+  nameWithType: CitasCoperex.Services.NotificationServices
+  fullName: CitasCoperex.Services.NotificationServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.NotificationServices
+    name: NotificationServices
+    href: CitasCoperex.Services.NotificationServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.NotificationServices
+    name: NotificationServices
+    href: CitasCoperex.Services.NotificationServices.html
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible*
+  commentId: Overload:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible
+  href: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html#CitasCoperex_Services_NotificationServices_IDisponibilidadNotificationService_NotificarFechaNoDisponible_System_DateOnly_
+  name: NotificarFechaNoDisponible
+  nameWithType: IDisponibilidadNotificationService.NotificarFechaNoDisponible
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarFechaNoDisponible
+- uid: System.DateOnly
+  commentId: T:System.DateOnly
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  name: DateOnly
+  nameWithType: DateOnly
+  fullName: System.DateOnly
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible*
+  commentId: Overload:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible
+  href: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html#CitasCoperex_Services_NotificationServices_IDisponibilidadNotificationService_NotificarHorarioNoDisponible_System_Int32_
+  name: NotificarHorarioNoDisponible
+  nameWithType: IDisponibilidadNotificationService.NotificarHorarioNoDisponible
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarHorarioNoDisponible
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas*
+  commentId: Overload:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas
+  href: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html#CitasCoperex_Services_NotificationServices_IDisponibilidadNotificationService_NotificarCambioVentanillas_System_Int32_System_Int32_
+  name: NotificarCambioVentanillas
+  nameWithType: IDisponibilidadNotificationService.NotificarCambioVentanillas
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.NotificarCambioVentanillas
+- uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad*
+  commentId: Overload:CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad
+  href: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html#CitasCoperex_Services_NotificationServices_IDisponibilidadNotificationService_VerificarYNotificarCambiosDisponibilidad_System_Int32_
+  name: VerificarYNotificarCambiosDisponibilidad
+  nameWithType: IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad
+  fullName: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.VerificarYNotificarCambiosDisponibilidad

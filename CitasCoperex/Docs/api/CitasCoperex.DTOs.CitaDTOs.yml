@@ -1,0 +1,69 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.CitaDTOs
+  commentId: N:CitasCoperex.DTOs.CitaDTOs
+  id: CitasCoperex.DTOs.CitaDTOs
+  children:
+  - CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  - CitasCoperex.DTOs.CitaDTOs.CitaCreateDto
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.DTOs.CitaDTOs
+  nameWithType: CitasCoperex.DTOs.CitaDTOs
+  fullName: CitasCoperex.DTOs.CitaDTOs
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+  parent: CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html
+  name: CitaCompletaCreateDto
+  nameWithType: CitaCompletaCreateDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaCreateDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaCreateDto
+  href: CitasCoperex.DTOs.CitaDTOs.CitaCreateDto.html
+  name: CitaCreateDto
+  nameWithType: CitaCreateDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaCreateDto
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  parent: CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html
+  name: CitaReadDto
+  nameWithType: CitaReadDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+- uid: CitasCoperex.DTOs.CitaDTOs
+  commentId: N:CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.CitaDTOs
+  nameWithType: CitasCoperex.DTOs.CitaDTOs
+  fullName: CitasCoperex.DTOs.CitaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html

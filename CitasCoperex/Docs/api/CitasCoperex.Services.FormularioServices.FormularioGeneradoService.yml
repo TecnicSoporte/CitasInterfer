@@ -1,0 +1,976 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  commentId: T:CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  id: FormularioGeneradoService
+  parent: CitasCoperex.Services.FormularioServices
+  children:
+  - CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper)
+  - CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  - CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  langs:
+  - csharp
+  - vb
+  name: FormularioGeneradoService
+  nameWithType: FormularioGeneradoService
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FormularioGeneradoService
+    path: ../Services/FormularioServices/FormularioGeneradoService.cs
+    startLine: 47
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.FormularioServices
+  summary: >-
+    Servicio para la gestión de formularios generados con tokens únicos asociados a citas.
+
+    Proporciona funcionalidades para crear formularios con tokens seguros y recuperar información de citas mediante tokens.
+  remarks: >-
+    Este servicio implementa la funcionalidad core del sistema de acceso mediante tokens:
+
+    - Creación de formularios con tokens únicos generados automáticamente
+
+    - Recuperación de información completa de citas usando tokens como identificador
+
+    - Validación automática de vigencia de tokens basada en fechas de expiración
+
+    - Carga optimizada de navegaciones para proporcionar contexto completo
+
+
+    Propósito del sistema de tokens:
+
+    - Permitir acceso a información de citas sin requerir autenticación tradicional
+
+    - Proporcionar enlaces seguros que pueden enviarse por correo electrónico
+
+    - Controlar el acceso temporal mediante fechas de expiración
+
+    - Facilitar consulta de información de citas por parte de clientes
+
+
+    Integración con el flujo de citas:
+
+    - CitaCompletaService crea formularios después de generar citas exitosamente
+
+    - EmailService incluye tokens en correos de confirmación enviados a clientes
+
+    - Interfaces públicas usan tokens para mostrar información sin login
+
+    - Sistema de expiración previene uso indefinido de enlaces antiguos
+
+
+    Seguridad implementada:
+
+    - Tokens GUID únicos con probabilidad de duplicación prácticamente nula
+
+    - Validación automática de expiración en cada consulta
+
+    - No almacenamiento de información sensible en el token mismo
+
+    - Acceso limitado solo a información de la cita específica asociada
+
+
+    Dependencias del servicio:
+
+    - CitasCoperexContext: Acceso a base de datos para operaciones CRUD
+
+    - IMapper (AutoMapper): Mapeo entre entidades y DTOs con configuraciones especializadas
+
+    - Configuraciones de mapeo específicas para generación automática de tokens y fechas
+
+
+    Optimizaciones de rendimiento:
+
+    - Uso de Include/ThenInclude para eager loading de navegaciones complejas
+
+    - Consultas específicas que cargan solo la información necesaria
+
+    - Mapeo automático con AutoMapper para conversión eficiente
+
+    - Creación manual de DTOs de respuesta para garantizar inclusión de datos críticos
+  example: []
+  syntax:
+    content: 'public class FormularioGeneradoService : IFormularioGeneradoService'
+    content.vb: Public Class FormularioGeneradoService Implements IFormularioGeneradoService
+  inheritance:
+  - System.Object
+  implements:
+  - CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper)
+  commentId: M:CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper)
+  id: '#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper)'
+  parent: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  langs:
+  - csharp
+  - vb
+  name: FormularioGeneradoService(CitasCoperexContext, IMapper)
+  nameWithType: FormularioGeneradoService.FormularioGeneradoService(CitasCoperexContext, IMapper)
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.FormularioGeneradoService(CitasCoperex.Models.CitasCoperexContext, AutoMapper.IMapper)
+  type: Constructor
+  source:
+    remote:
+      path: CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: .ctor
+    path: ../Services/FormularioServices/FormularioGeneradoService.cs
+    startLine: 57
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.FormularioServices
+  summary: Inicializa una nueva instancia del servicio con las dependencias requeridas.
+  example: []
+  syntax:
+    content: public FormularioGeneradoService(CitasCoperexContext context, IMapper mapper)
+    parameters:
+    - id: context
+      type: CitasCoperex.Models.CitasCoperexContext
+      description: Contexto de base de datos para operaciones de persistencia
+    - id: mapper
+      type: AutoMapper.IMapper
+      description: AutoMapper para conversión entre entidades y DTOs
+    content.vb: Public Sub New(context As CitasCoperexContext, mapper As IMapper)
+  overload: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor*
+  nameWithType.vb: FormularioGeneradoService.New(CitasCoperexContext, IMapper)
+  fullName.vb: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.New(CitasCoperex.Models.CitasCoperexContext, AutoMapper.IMapper)
+  name.vb: New(CitasCoperexContext, IMapper)
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  commentId: M:CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  id: CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  parent: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  langs:
+  - csharp
+  - vb
+  name: CrearFormularioAsync(FormularioGeneradoCreateDto)
+  nameWithType: FormularioGeneradoService.CrearFormularioAsync(FormularioGeneradoCreateDto)
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: CrearFormularioAsync
+    path: ../Services/FormularioServices/FormularioGeneradoService.cs
+    startLine: 110
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.FormularioServices
+  summary: Crea un nuevo formulario generado con token único asociado a una cita específica.
+  remarks: >-
+    Este método implementa la creación de formularios con las siguientes características:
+
+
+    Proceso de creación:
+
+    1. AutoMapper convierte FormularioGeneradoCreateDto a entidad FormulariosGenerado
+
+    2. Se genera automáticamente un token único (Guid.NewGuid())
+
+    3. Se establece automáticamente FechaCreacion como DateTime.Now
+
+    4. Se persiste en base de datos y se obtiene ID auto-generado
+
+    5. Se retorna DTO con toda la información incluyendo token generado
+
+
+    Configuración automática por AutoMapper:
+
+    - Id: Se ignora en mapeo (auto-generado por base de datos)
+
+    - Token: Se genera automáticamente como Guid.NewGuid()
+
+    - FechaCreacion: Se establece automáticamente como DateTime.Now
+
+    - FechaExpiracion: Se toma del DTO de entrada o puede ser null
+
+    - IdCita: Se mapea directamente desde el DTO de entrada
+
+
+    Validaciones implícitas:
+
+    - IdCita debe referenciar una cita válida existente (integridad referencial)
+
+    - FechaExpiracion puede ser null (token sin expiración) o fecha futura
+
+    - Token generado es único con probabilidad prácticamente nula de duplicación
+
+
+    Construcción manual del DTO de respuesta:
+
+    - Se crea manualmente para garantizar que incluya el token generado
+
+    - Evita problemas de mapeo automático que podrían omitir el token
+
+    - Proporciona control total sobre qué información se retorna
+
+    - Asegura que el cliente reciba el token para inclusión en correos
+
+
+    Uso típico en CitaCompletaService:
+
+    - Se llama después de crear exitosamente una cita completa
+
+    - FechaExpiracion típicamente se establece como DateTime.Now.AddDays(30)
+
+    - El token retornado se incluye en el correo de confirmación
+
+    - Permite al cliente acceder a información de la cita usando solo el token
+
+
+    Consideraciones de seguridad:
+
+    - El token no contiene información sensible en su estructura
+
+    - Su conocimiento permite acceso solo a información de la cita asociada
+
+    - La expiración limita la ventana temporal de acceso
+
+    - No se requiere almacenamiento adicional de credenciales por parte del cliente
+  example: []
+  syntax:
+    content: public Task<FormularioGeneradoReadDto> CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
+    parameters:
+    - id: formularioDto
+      type: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+      description: DTO con información para crear el formulario (IdCita y FechaExpiracion)
+    return:
+      type: System.Threading.Tasks.Task{CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto}
+      description: DTO con información completa del formulario creado incluyendo el token generado
+    content.vb: Public Function CrearFormularioAsync(formularioDto As FormularioGeneradoCreateDto) As Task(Of FormularioGeneradoReadDto)
+  overload: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync*
+  exceptions:
+  - type: Microsoft.EntityFrameworkCore.DbUpdateException
+    commentId: T:Microsoft.EntityFrameworkCore.DbUpdateException
+    description: Si hay problemas de integridad referencial o persistencia
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: Si el IdCita no existe o es inválido
+  implements:
+  - CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  commentId: M:CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  id: ObtenerPorTokenAsync(System.Guid)
+  parent: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  langs:
+  - csharp
+  - vb
+  name: ObtenerPorTokenAsync(Guid)
+  nameWithType: FormularioGeneradoService.ObtenerPorTokenAsync(Guid)
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: ObtenerPorTokenAsync
+    path: ../Services/FormularioServices/FormularioGeneradoService.cs
+    startLine: 188
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.FormularioServices
+  summary: Recupera información completa de una cita usando su token único asociado.
+  remarks: >-
+    Este método implementa la funcionalidad principal de acceso público mediante tokens:
+
+
+    Proceso de consulta:
+
+    1. Busca formulario por token exacto en base de datos
+
+    2. Carga eager loading de toda la información relacionada de la cita
+
+    3. AutoMapper convierte a FormularioGeneradoByTokenDto con validación automática
+
+    4. EsValido se calcula automáticamente comparando fechas de expiración
+
+    5. Se incluye información completa de cita, cliente, horario y ventanilla
+
+
+    Navegaciones cargadas mediante Include/ThenInclude:
+
+    - IdCitaNavigation: Información básica de la cita
+
+    - IdClienteNavigation: Datos del cliente (nombre, teléfono, email, CUI)
+
+    - IdHorarioVentanillaNavigation: Asignación de horario y ventanilla
+
+    - IdHorarioNavigation: Información temporal (fecha, hora inicio, hora fin)
+
+    - IdVentanillaNavigation: Información de ventanilla y vendedor asignado
+
+
+    Validación automática de vigencia:
+
+    - AutoMapper calcula EsValido: FechaExpiracion == null || FechaExpiracion &gt; DateTime.Now
+
+    - Tokens sin FechaExpiracion se consideran válidos indefinidamente
+
+    - Tokens expirados se marcan como inválidos pero se retorna la información
+
+    - El cliente puede decidir cómo manejar tokens expirados
+
+
+    Información incluida en la respuesta:
+
+    - Token: GUID original para referencia
+
+    - EsValido: Booleano indicando vigencia actual del token
+
+    - Cita: CitaReadDto con información completa incluyendo:
+      - Datos del cliente completos
+      - Información de horario con fecha y horas
+      - Datos de ventanilla y vendedor asignado
+      - Estado de la cita y observaciones
+
+    Casos de uso del método:
+
+    - Acceso público a información de citas desde correos electrónicos
+
+    - Validación de tokens en interfaces web sin autenticación
+
+    - Consulta de información completa para confirmación o modificación
+
+    - Verificación de vigencia antes de mostrar información sensible
+
+
+    Optimizaciones de rendimiento:
+
+    - Single query con múltiples Include para cargar toda la información necesaria
+
+    - Uso de FirstOrDefaultAsync para búsqueda eficiente por índice de token
+
+    - Eager loading previene N+1 queries al acceder a navegaciones
+
+    - AutoMapper optimizado para conversión rápida de entidades complejas
+
+
+    Consideraciones de seguridad:
+
+    - Solo se puede acceder a información de la cita específica asociada al token
+
+    - No se exponen tokens de otras citas o información de otros clientes
+
+    - La validación de vigencia previene uso de tokens antiguos
+
+    - Información sensible limitada a lo necesario para el propósito de la cita
+
+
+    Manejo de errores:
+
+    - Retorna null si el token no existe (no se encontró formulario)
+
+    - No lanza excepciones por tokens inválidos o expirados
+
+    - Permite al cliente manejar graciosamente casos de tokens no encontrados
+
+    - Include anidados están protegidos contra navegaciones null
+  example: []
+  syntax:
+    content: public Task<FormularioGeneradoByTokenDto?> ObtenerPorTokenAsync(Guid token)
+    parameters:
+    - id: token
+      type: System.Guid
+      description: Token GUID único que identifica el formulario generado
+    return:
+      type: System.Threading.Tasks.Task{CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto}
+      description: DTO con información completa de la cita y validación de vigencia, o null si no existe
+    content.vb: Public Function ObtenerPorTokenAsync(token As Guid) As Task(Of FormularioGeneradoByTokenDto)
+  overload: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync*
+  implements:
+  - CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+references:
+- uid: CitasCoperex.Services.FormularioServices
+  commentId: N:CitasCoperex.Services.FormularioServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.FormularioServices
+  nameWithType: CitasCoperex.Services.FormularioServices
+  fullName: CitasCoperex.Services.FormularioServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.FormularioServices
+    name: FormularioServices
+    href: CitasCoperex.Services.FormularioServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.FormularioServices
+    name: FormularioServices
+    href: CitasCoperex.Services.FormularioServices.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  commentId: T:CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  parent: CitasCoperex.Services.FormularioServices
+  href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html
+  name: IFormularioGeneradoService
+  nameWithType: IFormularioGeneradoService
+  fullName: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor*
+  commentId: Overload:CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor
+  href: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_FormularioGeneradoService__ctor_CitasCoperex_Models_CitasCoperexContext_AutoMapper_IMapper_
+  name: FormularioGeneradoService
+  nameWithType: FormularioGeneradoService.FormularioGeneradoService
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.FormularioGeneradoService
+  nameWithType.vb: FormularioGeneradoService.New
+  fullName.vb: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.New
+  name.vb: New
+- uid: CitasCoperex.Models.CitasCoperexContext
+  commentId: T:CitasCoperex.Models.CitasCoperexContext
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.CitasCoperexContext.html
+  name: CitasCoperexContext
+  nameWithType: CitasCoperexContext
+  fullName: CitasCoperex.Models.CitasCoperexContext
+- uid: AutoMapper.IMapper
+  commentId: T:AutoMapper.IMapper
+  parent: AutoMapper
+  isExternal: true
+  name: IMapper
+  nameWithType: IMapper
+  fullName: AutoMapper.IMapper
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  href: CitasCoperex.html
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+- uid: AutoMapper
+  commentId: N:AutoMapper
+  isExternal: true
+  name: AutoMapper
+  nameWithType: AutoMapper
+  fullName: AutoMapper
+- uid: Microsoft.EntityFrameworkCore.DbUpdateException
+  commentId: T:Microsoft.EntityFrameworkCore.DbUpdateException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbupdateexception
+  name: DbUpdateException
+  nameWithType: DbUpdateException
+  fullName: Microsoft.EntityFrameworkCore.DbUpdateException
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync*
+  commentId: Overload:CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync
+  href: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_FormularioGeneradoService_CrearFormularioAsync_CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoCreateDto_
+  name: CrearFormularioAsync
+  nameWithType: FormularioGeneradoService.CrearFormularioAsync
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync
+- uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  commentId: M:CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  parent: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_CrearFormularioAsync_CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoCreateDto_
+  name: CrearFormularioAsync(FormularioGeneradoCreateDto)
+  nameWithType: IFormularioGeneradoService.CrearFormularioAsync(FormularioGeneradoCreateDto)
+  fullName: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+  spec.csharp:
+  - uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+    name: CrearFormularioAsync
+    href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_CrearFormularioAsync_CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoCreateDto_
+  - name: (
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+    name: FormularioGeneradoCreateDto
+    href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.html
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)
+    name: CrearFormularioAsync
+    href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_CrearFormularioAsync_CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoCreateDto_
+  - name: (
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+    name: FormularioGeneradoCreateDto
+    href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.html
+  - name: )
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+  commentId: T:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+  parent: CitasCoperex.DTOs.FormulariosDTO
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.html
+  name: FormularioGeneradoCreateDto
+  nameWithType: FormularioGeneradoCreateDto
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+- uid: System.Threading.Tasks.Task{CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto}
+  commentId: T:System.Threading.Tasks.Task{CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<FormularioGeneradoReadDto>
+  nameWithType: Task<FormularioGeneradoReadDto>
+  fullName: System.Threading.Tasks.Task<CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto>
+  nameWithType.vb: Task(Of FormularioGeneradoReadDto)
+  fullName.vb: System.Threading.Tasks.Task(Of CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto)
+  name.vb: Task(Of FormularioGeneradoReadDto)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+    name: FormularioGeneradoReadDto
+    href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+    name: FormularioGeneradoReadDto
+    href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.html
+  - name: )
+- uid: CitasCoperex.DTOs.FormulariosDTO
+  commentId: N:CitasCoperex.DTOs.FormulariosDTO
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.FormulariosDTO
+  nameWithType: CitasCoperex.DTOs.FormulariosDTO
+  fullName: CitasCoperex.DTOs.FormulariosDTO
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.FormulariosDTO
+    name: FormulariosDTO
+    href: CitasCoperex.DTOs.FormulariosDTO.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.FormulariosDTO
+    name: FormulariosDTO
+    href: CitasCoperex.DTOs.FormulariosDTO.html
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync*
+  commentId: Overload:CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync
+  href: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_FormularioGeneradoService_ObtenerPorTokenAsync_System_Guid_
+  name: ObtenerPorTokenAsync
+  nameWithType: FormularioGeneradoService.ObtenerPorTokenAsync
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync
+- uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  commentId: M:CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  parent: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  isExternal: true
+  href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_ObtenerPorTokenAsync_System_Guid_
+  name: ObtenerPorTokenAsync(Guid)
+  nameWithType: IFormularioGeneradoService.ObtenerPorTokenAsync(Guid)
+  fullName: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+  spec.csharp:
+  - uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+    name: ObtenerPorTokenAsync
+    href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_ObtenerPorTokenAsync_System_Guid_
+  - name: (
+  - uid: System.Guid
+    name: Guid
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.guid
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)
+    name: ObtenerPorTokenAsync
+    href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html#CitasCoperex_Services_FormularioServices_IFormularioGeneradoService_ObtenerPorTokenAsync_System_Guid_
+  - name: (
+  - uid: System.Guid
+    name: Guid
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.guid
+  - name: )
+- uid: System.Guid
+  commentId: T:System.Guid
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.guid
+  name: Guid
+  nameWithType: Guid
+  fullName: System.Guid
+- uid: System.Threading.Tasks.Task{CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto}
+  commentId: T:System.Threading.Tasks.Task{CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<FormularioGeneradoByTokenDto>
+  nameWithType: Task<FormularioGeneradoByTokenDto>
+  fullName: System.Threading.Tasks.Task<CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto>
+  nameWithType.vb: Task(Of FormularioGeneradoByTokenDto)
+  fullName.vb: System.Threading.Tasks.Task(Of CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto)
+  name.vb: Task(Of FormularioGeneradoByTokenDto)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+    name: FormularioGeneradoByTokenDto
+    href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+    name: FormularioGeneradoByTokenDto
+    href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html
+  - name: )

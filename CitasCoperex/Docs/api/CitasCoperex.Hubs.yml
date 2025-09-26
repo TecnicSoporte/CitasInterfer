@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Hubs
+  commentId: N:CitasCoperex.Hubs
+  id: CitasCoperex.Hubs
+  children:
+  - CitasCoperex.Hubs.DisponibilidadHub
+  - CitasCoperex.Hubs.IDisponibilidadClient
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Hubs
+  nameWithType: CitasCoperex.Hubs
+  fullName: CitasCoperex.Hubs
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Hubs.DisponibilidadHub
+  commentId: T:CitasCoperex.Hubs.DisponibilidadHub
+  href: CitasCoperex.Hubs.DisponibilidadHub.html
+  name: DisponibilidadHub
+  nameWithType: DisponibilidadHub
+  fullName: CitasCoperex.Hubs.DisponibilidadHub
+- uid: CitasCoperex.Hubs.IDisponibilidadClient
+  commentId: T:CitasCoperex.Hubs.IDisponibilidadClient
+  href: CitasCoperex.Hubs.IDisponibilidadClient.html
+  name: IDisponibilidadClient
+  nameWithType: IDisponibilidadClient
+  fullName: CitasCoperex.Hubs.IDisponibilidadClient

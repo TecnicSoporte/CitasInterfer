@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.HorarioDTOs
+  commentId: N:CitasCoperex.DTOs.HorarioDTOs
+  id: CitasCoperex.DTOs.HorarioDTOs
+  children:
+  - CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+  - CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.DTOs.HorarioDTOs
+  nameWithType: CitasCoperex.DTOs.HorarioDTOs
+  fullName: CitasCoperex.DTOs.HorarioDTOs
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+  commentId: T:CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+  href: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto.html
+  name: HorarioDisponibleDto
+  nameWithType: HorarioDisponibleDto
+  fullName: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+- uid: CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto
+  commentId: T:CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto
+  parent: CitasCoperex.DTOs.HorarioDTOs
+  href: CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto.html
+  name: HorarioSimpleReadDto
+  nameWithType: HorarioSimpleReadDto
+  fullName: CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto
+- uid: CitasCoperex.DTOs.HorarioDTOs
+  commentId: N:CitasCoperex.DTOs.HorarioDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.HorarioDTOs
+  nameWithType: CitasCoperex.DTOs.HorarioDTOs
+  fullName: CitasCoperex.DTOs.HorarioDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.HorarioDTOs
+    name: HorarioDTOs
+    href: CitasCoperex.DTOs.HorarioDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.HorarioDTOs
+    name: HorarioDTOs
+    href: CitasCoperex.DTOs.HorarioDTOs.html

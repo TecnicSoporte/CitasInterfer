@@ -1,7 +1,7 @@
 # Documentación Técnica Completa - Sistema CitasCoperex
 
 ## Resumen Ejecutivo
-CitasCoperex es un sistema desarrollado en **Blazor Server** para la gestión de citas de compra de stands. El sistema implementa una arquitectura limpia con separación por capas, utilizando **Entity Framework Core**, **AutoMapper**, **SignalR** para tiempo real, y un robusto sistema de validación de CUI guatemalteco.
+CitasCoperex es un sistema desarrollado en **Blazor Server** para la gestión de citas de compra de stands. El sistema implementa una arquitectura limpia con separación por capas, utilizando **Entity Framework Core**, **AutoMapper**, **SignalR** para tiempo real, y un sistema de validación de CUI compartido por el MINFIN.
 
 ## 1. Modelos de Datos y Relaciones
 

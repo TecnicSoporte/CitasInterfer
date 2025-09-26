@@ -1,0 +1,809 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  id: CitaReadDto
+  parent: CitasCoperex.DTOs.CitaDTOs
+  children:
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla
+  - CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones
+  langs:
+  - csharp
+  - vb
+  name: CitaReadDto
+  nameWithType: CitaReadDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: CitaReadDto
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 22
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: >-
+    DTO para leer y mostrar información completa de citas existentes en el sistema.
+
+    Incluye todas las navegaciones necesarias para mostrar datos relacionados sin consultas adicionales.
+  remarks: >-
+    Este DTO se utiliza para:
+
+    - Mostrar información completa de citas creadas
+
+    - Retornar datos después de operaciones de creación exitosas
+
+    - Consultas que requieren información detallada del cliente y horario
+
+
+    Incluye navegaciones eager loading hacia:
+
+    - HorarioVentanilla: Información completa del horario, ventanilla y vendedor asignado
+
+    - Cliente: Datos completos del cliente que solicita la cita
+
+
+    Es el DTO principal de respuesta para operaciones relacionadas con citas,
+
+    proporcionando una vista completa y estructurada de toda la información relevante.
+  example: []
+  syntax:
+    content: public class CitaReadDto
+    content.vb: Public Class CitaReadDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id
+  id: Id
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: CitaReadDto.Id
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Id
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 28
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Identificador único de la cita en el sistema.
+  example: []
+  syntax:
+    content: public int Id { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID auto-generado por la base de datos al crear la cita
+    content.vb: Public Property Id As Integer
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla
+  id: IdHorarioVentanilla
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: IdHorarioVentanilla
+  nameWithType: CitaReadDto.IdHorarioVentanilla
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorarioVentanilla
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 38
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Identificador de la relación HorarioVentanilla asociada a esta cita.
+  remarks: >-
+    Esta propiedad es el ID de referencia, mientras que la navegación completa
+
+    está disponible en la propiedad HorarioVentanilla.
+  example: []
+  syntax:
+    content: public int IdHorarioVentanilla { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID de la entidad HorarioVentanilla que define horario y ventanilla asignada
+    content.vb: Public Property IdHorarioVentanilla As Integer
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente
+  id: IdCliente
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: IdCliente
+  nameWithType: CitaReadDto.IdCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdCliente
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 48
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Identificador del cliente que solicita la cita.
+  remarks: >-
+    Esta propiedad es el ID de referencia, mientras que la información completa
+
+    del cliente está disponible en la propiedad Cliente.
+  example: []
+  syntax:
+    content: public int IdCliente { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: ID del cliente registrado en el sistema
+    content.vb: Public Property IdCliente As Integer
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion
+  id: FechaCreacion
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: FechaCreacion
+  nameWithType: CitaReadDto.FechaCreacion
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FechaCreacion
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 58
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Fecha y hora de creación de la cita en el sistema.
+  remarks: >-
+    Esta fecha se establece automáticamente al momento de crear la cita
+
+    y es útil para auditoría y control de las 24 horas entre citas del mismo cliente.
+  example: []
+  syntax:
+    content: public DateTime FechaCreacion { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+      description: Timestamp de cuando se registró la cita, generado automáticamente
+    content.vb: Public Property FechaCreacion As Date
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado
+  id: Estado
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: Estado
+  nameWithType: CitaReadDto.Estado
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Estado
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 68
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Estado actual de la cita.
+  remarks: >-
+    Se establece como true por defecto al crear la cita.
+
+    Puede cambiar a false si la cita es cancelada o el sistema la marca como inválida.
+  example: []
+  syntax:
+    content: public bool Estado { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+      description: true si la cita está activa/válida, false si ha sido cancelada o anulada
+    content.vb: Public Property Estado As Boolean
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones
+  id: Observaciones
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: Observaciones
+  nameWithType: CitaReadDto.Observaciones
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Observaciones
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 81
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Observaciones adicionales sobre la cita.
+  remarks: >-
+    Campo opcional que puede contener:
+
+    - Necesidades específicas del cliente
+
+    - Propósito de la visita
+
+    - Información relevante para el vendedor
+
+    - Notas del sistema sobre la cita
+  example: []
+  syntax:
+    content: public string? Observaciones { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: Comentarios opcionales proporcionados al crear la cita
+    content.vb: Public Property Observaciones As String
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla
+  id: HorarioVentanilla
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: HorarioVentanilla
+  nameWithType: CitaReadDto.HorarioVentanilla
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: HorarioVentanilla
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 97
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Información completa del horario y ventanilla asignada para esta cita.
+  remarks: >-
+    Esta navegación incluye:
+
+    - Horario: fecha, hora inicio, hora fin
+
+    - Ventanilla: número, estado, vendedor asignado
+
+    - Información del vendedor que atenderá la cita
+
+
+    Permite mostrar toda la información temporal y de ubicación sin consultas adicionales.
+  example: []
+  syntax:
+    content: public HorarioVentanillaReadDto? HorarioVentanilla { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto
+      description: DTO con datos del horario (fecha, horas) y ventanilla (número, vendedor) asignada
+    content.vb: Public Property HorarioVentanilla As HorarioVentanillaReadDto
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla*
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente
+  commentId: P:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente
+  id: Cliente
+  parent: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  langs:
+  - csharp
+  - vb
+  name: Cliente
+  nameWithType: CitaReadDto.Cliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/CitaDTOs/CitaReadDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Cliente
+    path: ../DTOs/CitaDTOs/CitaReadDto.cs
+    startLine: 111
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.CitaDTOs
+  summary: Información completa del cliente que solicita la cita.
+  remarks: >-
+    Esta navegación incluye:
+
+    - Datos personales: nombre, teléfono, email
+
+    - Identificación: CUI
+
+    - Información del registro: fecha de registro, estado
+
+
+    Permite mostrar información completa del cliente sin consultas adicionales.
+  example: []
+  syntax:
+    content: public ClienteReadDto? Cliente { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+      description: DTO con todos los datos del cliente registrado
+    content.vb: Public Property Cliente As ClienteReadDto
+  overload: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente*
+references:
+- uid: CitasCoperex.DTOs.CitaDTOs
+  commentId: N:CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.CitaDTOs
+  nameWithType: CitasCoperex.DTOs.CitaDTOs
+  fullName: CitasCoperex.DTOs.CitaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_Id
+  name: Id
+  nameWithType: CitaReadDto.Id
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_IdHorarioVentanilla
+  name: IdHorarioVentanilla
+  nameWithType: CitaReadDto.IdHorarioVentanilla
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdHorarioVentanilla
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_IdCliente
+  name: IdCliente
+  nameWithType: CitaReadDto.IdCliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.IdCliente
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_FechaCreacion
+  name: FechaCreacion
+  nameWithType: CitaReadDto.FechaCreacion
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.FechaCreacion
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_Estado
+  name: Estado
+  nameWithType: CitaReadDto.Estado
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Estado
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_Observaciones
+  name: Observaciones
+  nameWithType: CitaReadDto.Observaciones
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Observaciones
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_HorarioVentanilla
+  name: HorarioVentanilla
+  nameWithType: CitaReadDto.HorarioVentanilla
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.HorarioVentanilla
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto
+  commentId: T:CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto
+  parent: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  href: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.html
+  name: HorarioVentanillaReadDto
+  nameWithType: HorarioVentanillaReadDto
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  commentId: N:CitasCoperex.DTOs.HorarioVentanillaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  nameWithType: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  fullName: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+    name: HorarioVentanillaDTOs
+    href: CitasCoperex.DTOs.HorarioVentanillaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+    name: HorarioVentanillaDTOs
+    href: CitasCoperex.DTOs.HorarioVentanillaDTOs.html
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente*
+  commentId: Overload:CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html#CitasCoperex_DTOs_CitaDTOs_CitaReadDto_Cliente
+  name: Cliente
+  nameWithType: CitaReadDto.Cliente
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.Cliente
+- uid: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+  commentId: T:CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+  parent: CitasCoperex.DTOs.ClientesDTOs
+  href: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto.html
+  name: ClienteReadDto
+  nameWithType: ClienteReadDto
+  fullName: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+- uid: CitasCoperex.DTOs.ClientesDTOs
+  commentId: N:CitasCoperex.DTOs.ClientesDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.ClientesDTOs
+  nameWithType: CitasCoperex.DTOs.ClientesDTOs
+  fullName: CitasCoperex.DTOs.ClientesDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.ClientesDTOs
+    name: ClientesDTOs
+    href: CitasCoperex.DTOs.ClientesDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.ClientesDTOs
+    name: ClientesDTOs
+    href: CitasCoperex.DTOs.ClientesDTOs.html

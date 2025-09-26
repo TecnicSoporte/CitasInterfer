@@ -1,0 +1,778 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Models.Cita
+  commentId: T:CitasCoperex.Models.Cita
+  id: Cita
+  parent: CitasCoperex.Models
+  children:
+  - CitasCoperex.Models.Cita.Estado
+  - CitasCoperex.Models.Cita.FechaCreacion
+  - CitasCoperex.Models.Cita.FormulariosGenerados
+  - CitasCoperex.Models.Cita.Id
+  - CitasCoperex.Models.Cita.IdCliente
+  - CitasCoperex.Models.Cita.IdClienteNavigation
+  - CitasCoperex.Models.Cita.IdHorarioVentanilla
+  - CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation
+  - CitasCoperex.Models.Cita.Observaciones
+  langs:
+  - csharp
+  - vb
+  name: Cita
+  nameWithType: Cita
+  fullName: CitasCoperex.Models.Cita
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Cita
+    path: ../Models/Cita.cs
+    startLine: 5
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public class Cita
+    content.vb: Public Class Cita
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.Models.Cita.Id
+  commentId: P:CitasCoperex.Models.Cita.Id
+  id: Id
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: Cita.Id
+  fullName: CitasCoperex.Models.Cita.Id
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Id
+    path: ../Models/Cita.cs
+    startLine: 7
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public int Id { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Id As Integer
+  overload: CitasCoperex.Models.Cita.Id*
+- uid: CitasCoperex.Models.Cita.IdCliente
+  commentId: P:CitasCoperex.Models.Cita.IdCliente
+  id: IdCliente
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: IdCliente
+  nameWithType: Cita.IdCliente
+  fullName: CitasCoperex.Models.Cita.IdCliente
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdCliente
+    path: ../Models/Cita.cs
+    startLine: 9
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public int IdCliente { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property IdCliente As Integer
+  overload: CitasCoperex.Models.Cita.IdCliente*
+- uid: CitasCoperex.Models.Cita.IdHorarioVentanilla
+  commentId: P:CitasCoperex.Models.Cita.IdHorarioVentanilla
+  id: IdHorarioVentanilla
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: IdHorarioVentanilla
+  nameWithType: Cita.IdHorarioVentanilla
+  fullName: CitasCoperex.Models.Cita.IdHorarioVentanilla
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorarioVentanilla
+    path: ../Models/Cita.cs
+    startLine: 11
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public int IdHorarioVentanilla { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property IdHorarioVentanilla As Integer
+  overload: CitasCoperex.Models.Cita.IdHorarioVentanilla*
+- uid: CitasCoperex.Models.Cita.FechaCreacion
+  commentId: P:CitasCoperex.Models.Cita.FechaCreacion
+  id: FechaCreacion
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: FechaCreacion
+  nameWithType: Cita.FechaCreacion
+  fullName: CitasCoperex.Models.Cita.FechaCreacion
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FechaCreacion
+    path: ../Models/Cita.cs
+    startLine: 13
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public DateTime FechaCreacion { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property FechaCreacion As Date
+  overload: CitasCoperex.Models.Cita.FechaCreacion*
+- uid: CitasCoperex.Models.Cita.Estado
+  commentId: P:CitasCoperex.Models.Cita.Estado
+  id: Estado
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: Estado
+  nameWithType: Cita.Estado
+  fullName: CitasCoperex.Models.Cita.Estado
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Estado
+    path: ../Models/Cita.cs
+    startLine: 15
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public bool Estado { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Estado As Boolean
+  overload: CitasCoperex.Models.Cita.Estado*
+- uid: CitasCoperex.Models.Cita.Observaciones
+  commentId: P:CitasCoperex.Models.Cita.Observaciones
+  id: Observaciones
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: Observaciones
+  nameWithType: Cita.Observaciones
+  fullName: CitasCoperex.Models.Cita.Observaciones
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Observaciones
+    path: ../Models/Cita.cs
+    startLine: 17
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public string? Observaciones { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Observaciones As String
+  overload: CitasCoperex.Models.Cita.Observaciones*
+- uid: CitasCoperex.Models.Cita.FormulariosGenerados
+  commentId: P:CitasCoperex.Models.Cita.FormulariosGenerados
+  id: FormulariosGenerados
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: FormulariosGenerados
+  nameWithType: Cita.FormulariosGenerados
+  fullName: CitasCoperex.Models.Cita.FormulariosGenerados
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FormulariosGenerados
+    path: ../Models/Cita.cs
+    startLine: 19
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public virtual ICollection<FormulariosGenerado> FormulariosGenerados { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.ICollection{CitasCoperex.Models.FormulariosGenerado}
+    content.vb: Public Overridable Property FormulariosGenerados As ICollection(Of FormulariosGenerado)
+  overload: CitasCoperex.Models.Cita.FormulariosGenerados*
+- uid: CitasCoperex.Models.Cita.IdClienteNavigation
+  commentId: P:CitasCoperex.Models.Cita.IdClienteNavigation
+  id: IdClienteNavigation
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: IdClienteNavigation
+  nameWithType: Cita.IdClienteNavigation
+  fullName: CitasCoperex.Models.Cita.IdClienteNavigation
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdClienteNavigation
+    path: ../Models/Cita.cs
+    startLine: 21
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public virtual Cliente IdClienteNavigation { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.Models.Cliente
+    content.vb: Public Overridable Property IdClienteNavigation As Cliente
+  overload: CitasCoperex.Models.Cita.IdClienteNavigation*
+- uid: CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation
+  commentId: P:CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation
+  id: IdHorarioVentanillaNavigation
+  parent: CitasCoperex.Models.Cita
+  langs:
+  - csharp
+  - vb
+  name: IdHorarioVentanillaNavigation
+  nameWithType: Cita.IdHorarioVentanillaNavigation
+  fullName: CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/Models/Cita.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: IdHorarioVentanillaNavigation
+    path: ../Models/Cita.cs
+    startLine: 23
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Models
+  syntax:
+    content: public virtual HorarioVentanilla IdHorarioVentanillaNavigation { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.Models.HorarioVentanilla
+    content.vb: Public Overridable Property IdHorarioVentanillaNavigation As HorarioVentanilla
+  overload: CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation*
+references:
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  href: CitasCoperex.html
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.Models.Cita.Id*
+  commentId: Overload:CitasCoperex.Models.Cita.Id
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_Id
+  name: Id
+  nameWithType: Cita.Id
+  fullName: CitasCoperex.Models.Cita.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CitasCoperex.Models.Cita.IdCliente*
+  commentId: Overload:CitasCoperex.Models.Cita.IdCliente
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_IdCliente
+  name: IdCliente
+  nameWithType: Cita.IdCliente
+  fullName: CitasCoperex.Models.Cita.IdCliente
+- uid: CitasCoperex.Models.Cita.IdHorarioVentanilla*
+  commentId: Overload:CitasCoperex.Models.Cita.IdHorarioVentanilla
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_IdHorarioVentanilla
+  name: IdHorarioVentanilla
+  nameWithType: Cita.IdHorarioVentanilla
+  fullName: CitasCoperex.Models.Cita.IdHorarioVentanilla
+- uid: CitasCoperex.Models.Cita.FechaCreacion*
+  commentId: Overload:CitasCoperex.Models.Cita.FechaCreacion
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_FechaCreacion
+  name: FechaCreacion
+  nameWithType: Cita.FechaCreacion
+  fullName: CitasCoperex.Models.Cita.FechaCreacion
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: CitasCoperex.Models.Cita.Estado*
+  commentId: Overload:CitasCoperex.Models.Cita.Estado
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_Estado
+  name: Estado
+  nameWithType: Cita.Estado
+  fullName: CitasCoperex.Models.Cita.Estado
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CitasCoperex.Models.Cita.Observaciones*
+  commentId: Overload:CitasCoperex.Models.Cita.Observaciones
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_Observaciones
+  name: Observaciones
+  nameWithType: Cita.Observaciones
+  fullName: CitasCoperex.Models.Cita.Observaciones
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CitasCoperex.Models.Cita.FormulariosGenerados*
+  commentId: Overload:CitasCoperex.Models.Cita.FormulariosGenerados
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_FormulariosGenerados
+  name: FormulariosGenerados
+  nameWithType: Cita.FormulariosGenerados
+  fullName: CitasCoperex.Models.Cita.FormulariosGenerados
+- uid: System.Collections.Generic.ICollection{CitasCoperex.Models.FormulariosGenerado}
+  commentId: T:System.Collections.Generic.ICollection{CitasCoperex.Models.FormulariosGenerado}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.ICollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  name: ICollection<FormulariosGenerado>
+  nameWithType: ICollection<FormulariosGenerado>
+  fullName: System.Collections.Generic.ICollection<CitasCoperex.Models.FormulariosGenerado>
+  nameWithType.vb: ICollection(Of FormulariosGenerado)
+  fullName.vb: System.Collections.Generic.ICollection(Of CitasCoperex.Models.FormulariosGenerado)
+  name.vb: ICollection(Of FormulariosGenerado)
+  spec.csharp:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: <
+  - uid: CitasCoperex.Models.FormulariosGenerado
+    name: FormulariosGenerado
+    href: CitasCoperex.Models.FormulariosGenerado.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.Models.FormulariosGenerado
+    name: FormulariosGenerado
+    href: CitasCoperex.Models.FormulariosGenerado.html
+  - name: )
+- uid: System.Collections.Generic.ICollection`1
+  commentId: T:System.Collections.Generic.ICollection`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  name: ICollection<T>
+  nameWithType: ICollection<T>
+  fullName: System.Collections.Generic.ICollection<T>
+  nameWithType.vb: ICollection(Of T)
+  fullName.vb: System.Collections.Generic.ICollection(Of T)
+  name.vb: ICollection(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.ICollection`1
+    name: ICollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: CitasCoperex.Models.Cita.IdClienteNavigation*
+  commentId: Overload:CitasCoperex.Models.Cita.IdClienteNavigation
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_IdClienteNavigation
+  name: IdClienteNavigation
+  nameWithType: Cita.IdClienteNavigation
+  fullName: CitasCoperex.Models.Cita.IdClienteNavigation
+- uid: CitasCoperex.Models.Cliente
+  commentId: T:CitasCoperex.Models.Cliente
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Cliente.html
+  name: Cliente
+  nameWithType: Cliente
+  fullName: CitasCoperex.Models.Cliente
+- uid: CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation*
+  commentId: Overload:CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation
+  href: CitasCoperex.Models.Cita.html#CitasCoperex_Models_Cita_IdHorarioVentanillaNavigation
+  name: IdHorarioVentanillaNavigation
+  nameWithType: Cita.IdHorarioVentanillaNavigation
+  fullName: CitasCoperex.Models.Cita.IdHorarioVentanillaNavigation
+- uid: CitasCoperex.Models.HorarioVentanilla
+  commentId: T:CitasCoperex.Models.HorarioVentanilla
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.HorarioVentanilla.html
+  name: HorarioVentanilla
+  nameWithType: HorarioVentanilla
+  fullName: CitasCoperex.Models.HorarioVentanilla

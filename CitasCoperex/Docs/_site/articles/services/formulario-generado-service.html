@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>FormularioGeneradoService - Gesti&#243;n de Formularios con Tokens | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="FormularioGeneradoService - Gesti&#243;n de Formularios con Tokens | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/services/formulario-generado-service.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="formulariogeneradoservice---gestión-de-formularios-con-tokens">FormularioGeneradoService - Gestión de Formularios con Tokens</h1>
+
+<p>El <code>FormularioGeneradoService</code> gestiona la creación y consulta de formularios con tokens únicos que permiten acceso seguro a información de citas sin autenticación tradicional.</p>
+<h2 id="información-general">Información General</h2>
+<p><strong>Ubicación</strong>: <code>CitasCoperex.Services.FormularioServices.FormularioGeneradoService</code>
+<strong>Interfaz</strong>: <code>IFormularioGeneradoService</code>
+<strong>Propósito</strong>: Sistema de acceso mediante tokens únicos para formularios de citas</p>
+<h3 id="características-principales">Características Principales</h3>
+<ul>
+<li><strong>Tokens únicos GUID</strong> con probabilidad prácticamente nula de duplicación</li>
+<li><strong>Validación automática de vigencia</strong> basada en fechas de expiración</li>
+<li><strong>Carga optimizada</strong> con eager loading de navegaciones complejas</li>
+<li><strong>Acceso público seguro</strong> sin requerir autenticación tradicional</li>
+<li><strong>Control temporal</strong> mediante fechas de expiración configurables</li>
+</ul>
+<h2 id="dependencias">Dependencias</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CitasCoperexContext</code></td>
+<td>Acceso a base de datos para operaciones CRUD</td>
+</tr>
+<tr>
+<td><code>IMapper</code></td>
+<td>Mapeo entre entidades y DTOs con configuraciones especializadas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sistema-de-tokens">Sistema de Tokens</h2>
+<h3 id="generación-de-tokens">Generación de Tokens</h3>
+<p>Los tokens se generan automáticamente mediante AutoMapper con la siguiente configuración:</p>
+<pre><code class="lang-csharp">CreateMap&lt;FormularioGeneradoCreateDto, FormulariosGenerado&gt;()
+    .ForMember(dest =&gt; dest.Id, opt =&gt; opt.Ignore()) // Auto-generado por BD
+    .ForMember(dest =&gt; dest.Token, opt =&gt; opt.MapFrom(src =&gt; Guid.NewGuid()))
+    .ForMember(dest =&gt; dest.FechaCreacion, opt =&gt; opt.MapFrom(src =&gt; DateTime.Now))
+    .ForMember(dest =&gt; dest.FechaExpiracion, opt =&gt; opt.MapFrom(src =&gt; src.FechaExpiracion));
+</code></pre>
+<h3 id="características-de-seguridad">Características de Seguridad</h3>
+<ul>
+<li><strong>GUID únicos</strong>: 128 bits de entropía, prácticamente imposible de adivinar</li>
+<li><strong>No información sensible</strong>: El token no contiene datos de la cita</li>
+<li><strong>Acceso limitado</strong>: Solo permite acceso a la cita específica asociada</li>
+<li><strong>Expiración controlada</strong>: Ventana temporal limitada de acceso</li>
+</ul>
+<h2 id="métodos-principales">Métodos Principales</h2>
+<h3 id="crearformularioasync">CrearFormularioAsync</h3>
+<p>Crea un nuevo formulario generado con token único asociado a una cita específica.</p>
+<h4 id="firma">Firma</h4>
+<pre><code class="lang-csharp">Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
+</code></pre>
+<h4 id="parámetros">Parámetros</h4>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formularioDto</code></td>
+<td><code>FormularioGeneradoCreateDto</code></td>
+<td>DTO con IdCita y FechaExpiracion</td>
+</tr>
+</tbody>
+</table>
+<h4 id="proceso-de-creación">Proceso de Creación</h4>
+<pre><code class="lang-csharp">public async Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
+{
+    // 1. AutoMapper convierte DTO a entidad con configuraciones automáticas
+    var formulario = _mapper.Map&lt;FormulariosGenerado&gt;(formularioDto);
+
+    // 2. Persiste en base de datos
+    _context.FormulariosGenerados.Add(formulario);
+    await _context.SaveChangesAsync();
+
+    // 3. Crea DTO de respuesta manualmente para garantizar inclusión del token
+    return new FormularioGeneradoReadDto
+    {
+        Id = formulario.Id,
+        IdCita = formulario.IdCita,
+        Token = formulario.Token,           // Token generado automáticamente
+        FechaCreacion = formulario.FechaCreacion,
+        FechaExpiracion = formulario.FechaExpiracion
+    };
+}
+</code></pre>
+<h4 id="configuración-automática-por-automapper">Configuración Automática por AutoMapper</h4>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Id</code></td>
+<td>Auto-generado</td>
+<td>Primary key de base de datos</td>
+</tr>
+<tr>
+<td><code>Token</code></td>
+<td><code>Guid.NewGuid()</code></td>
+<td>Token único generado automáticamente</td>
+</tr>
+<tr>
+<td><code>FechaCreacion</code></td>
+<td><code>DateTime.Now</code></td>
+<td>Timestamp de creación</td>
+</tr>
+<tr>
+<td><code>FechaExpiracion</code></td>
+<td>Del DTO</td>
+<td>Fecha límite de validez (puede ser null)</td>
+</tr>
+<tr>
+<td><code>IdCita</code></td>
+<td>Del DTO</td>
+<td>Foreign key hacia la cita asociada</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ejemplo-de-uso">Ejemplo de Uso</h4>
+<pre><code class="lang-csharp">// En CitaCompletaService después de crear la cita
+var formularioDto = new FormularioGeneradoCreateDto
+{
+    IdCita = cita.Id,
+    FechaExpiracion = DateTime.Now.AddDays(30) // Válido por 30 días
+};
+
+var formulario = await _formularioService.CrearFormularioAsync(formularioDto);
+
+// El token se incluye en el correo al cliente
+var urlFormulario = $&quot;{baseUrl}/formulario/{formulario.Token}&quot;;
+</code></pre>
+<h3 id="obtenerportokenasync">ObtenerPorTokenAsync</h3>
+<p>Recupera información completa de una cita usando su token único asociado.</p>
+<h4 id="firma-1">Firma</h4>
+<pre><code class="lang-csharp">Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenAsync(Guid token)
+</code></pre>
+<h4 id="parámetros-1">Parámetros</h4>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td><code>Guid</code></td>
+<td>Token único que identifica el formulario</td>
+</tr>
+</tbody>
+</table>
+<h4 id="navegaciones-cargadas">Navegaciones Cargadas</h4>
+<p>La consulta utiliza eager loading para cargar toda la información relacionada:</p>
+<pre><code class="lang-csharp">var formulario = await _context.FormulariosGenerados
+    .Include(f =&gt; f.IdCitaNavigation)                    // Información básica de la cita
+        .ThenInclude(c =&gt; c.IdClienteNavigation)         // Datos del cliente
+    .Include(f =&gt; f.IdCitaNavigation)                    // Asignación de horario y ventanilla
+        .ThenInclude(c =&gt; c.IdHorarioVentanillaNavigation)
+            .ThenInclude(hv =&gt; hv.IdHorarioNavigation)   // Información temporal
+    .Include(f =&gt; f.IdCitaNavigation)                    // Información de ventanilla y vendedor
+        .ThenInclude(c =&gt; c.IdHorarioVentanillaNavigation)
+            .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
+    .FirstOrDefaultAsync(f =&gt; f.Token == token);
+</code></pre>
+<h4 id="información-incluida-en-la-respuesta">Información Incluida en la Respuesta</h4>
+<pre><code class="lang-csharp">public class FormularioGeneradoByTokenDto
+{
+    public Guid Token { get; set; }              // Token original para referencia
+    public bool EsValido { get; set; }           // Validación automática de vigencia
+    public CitaReadDto? Cita { get; set; }       // Información completa de la cita
+}
+</code></pre>
+<h4 id="validación-automática-de-vigencia">Validación Automática de Vigencia</h4>
+<p>AutoMapper calcula automáticamente la validez del token:</p>
+<pre><code class="lang-csharp">CreateMap&lt;FormulariosGenerado, FormularioGeneradoByTokenDto&gt;()
+    .ForMember(dest =&gt; dest.EsValido, opt =&gt; opt.MapFrom(src =&gt;
+        src.FechaExpiracion == null || src.FechaExpiracion &gt; DateTime.Now))
+    .ForMember(dest =&gt; dest.Cita, opt =&gt; opt.MapFrom(src =&gt; src.IdCitaNavigation));
+</code></pre>
+<h4 id="lógica-de-validación">Lógica de Validación</h4>
+<table>
+<thead>
+<tr>
+<th>Condición</th>
+<th>Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FechaExpiracion == null</code></td>
+<td><code>EsValido = true</code></td>
+<td>Token sin expiración</td>
+</tr>
+<tr>
+<td><code>FechaExpiracion &gt; DateTime.Now</code></td>
+<td><code>EsValido = true</code></td>
+<td>Token dentro del período válido</td>
+</tr>
+<tr>
+<td><code>FechaExpiracion &lt;= DateTime.Now</code></td>
+<td><code>EsValido = false</code></td>
+<td>Token expirado</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ejemplo-de-uso-1">Ejemplo de Uso</h4>
+<pre><code class="lang-csharp">// En controlador público para acceso a formularios
+[HttpGet(&quot;/formulario/{token}&quot;)]
+public async Task&lt;IActionResult&gt; MostrarFormulario(Guid token)
+{
+    var formulario = await _formularioService.ObtenerPorTokenAsync(token);
+
+    if (formulario == null)
+    {
+        return NotFound(&quot;Formulario no encontrado&quot;);
+    }
+
+    if (!formulario.EsValido)
+    {
+        return BadRequest(&quot;El enlace ha expirado&quot;);
+    }
+
+    // Mostrar información completa de la cita
+    return View(formulario);
+}
+</code></pre>
+<h2 id="estructura-de-dtos">Estructura de DTOs</h2>
+<h3 id="formulariogeneradocreatedto">FormularioGeneradoCreateDto</h3>
+<p>DTO para crear nuevos formularios con tokens únicos.</p>
+<pre><code class="lang-csharp">public class FormularioGeneradoCreateDto
+{
+    [Required]
+    public int IdCita { get; set; }                    // Cita asociada (obligatorio)
+    public DateTime? FechaExpiracion { get; set; }     // Fecha límite (opcional)
+}
+</code></pre>
+<h3 id="formulariogeneradoreaddto">FormularioGeneradoReadDto</h3>
+<p>DTO de respuesta con información del formulario creado.</p>
+<pre><code class="lang-csharp">public class FormularioGeneradoReadDto
+{
+    public int Id { get; set; }                        // ID en base de datos
+    public int IdCita { get; set; }                    // ID de cita asociada
+    public Guid Token { get; set; }                    // Token único generado
+    public DateTime FechaCreacion { get; set; }        // Timestamp de creación
+    public DateTime? FechaExpiracion { get; set; }     // Fecha de expiración
+}
+</code></pre>
+<h3 id="formulariogeneradobytokendto">FormularioGeneradoByTokenDto</h3>
+<p>DTO para consulta completa por token con validación de vigencia.</p>
+<pre><code class="lang-csharp">public class FormularioGeneradoByTokenDto
+{
+    public Guid Token { get; set; }                    // Token de referencia
+    public bool EsValido { get; set; }                 // Validación de vigencia
+    public CitaReadDto? Cita { get; set; }             // Información completa de cita
+}
+</code></pre>
+<h2 id="información-completa-de-la-cita">Información Completa de la Cita</h2>
+<p>Cuando se consulta por token, se incluye toda la información relevante:</p>
+<h3 id="datos-del-cliente">Datos del Cliente</h3>
+<ul>
+<li>Nombre completo, teléfono, email, CUI</li>
+<li>Fecha de registro y estado</li>
+</ul>
+<h3 id="información-temporal">Información Temporal</h3>
+<ul>
+<li>Fecha de la cita</li>
+<li>Hora de inicio y finalización</li>
+<li>Duración del bloque horario</li>
+</ul>
+<h3 id="detalles-de-atención">Detalles de Atención</h3>
+<ul>
+<li>Número de ventanilla asignada</li>
+<li>Información del vendedor responsable</li>
+<li>Estado operativo de la ventanilla</li>
+</ul>
+<h3 id="datos-de-la-cita">Datos de la Cita</h3>
+<ul>
+<li>Número de cita único</li>
+<li>Fecha de creación</li>
+<li>Estado actual</li>
+<li>Observaciones del cliente</li>
+</ul>
+<h2 id="casos-de-uso">Casos de Uso</h2>
+<h3 id="1-acceso-público-a-formularios">1. Acceso Público a Formularios</h3>
+<pre><code class="lang-csharp">// Usuario hace clic en enlace del correo
+var token = Guid.Parse(&quot;12345678-1234-1234-1234-123456789012&quot;);
+var formulario = await _formularioService.ObtenerPorTokenAsync(token);
+
+if (formulario?.EsValido == true)
+{
+    // Mostrar formulario imprimible con todos los datos
+    var datosCompletos = formulario.Cita;
+    return View(&quot;FormularioImprimible&quot;, datosCompletos);
+}
+</code></pre>
+<h3 id="2-validación-antes-de-mostrar-información">2. Validación Antes de Mostrar Información</h3>
+<pre><code class="lang-csharp">public async Task&lt;bool&gt; ValidarTokenAsync(Guid token)
+{
+    var formulario = await _formularioService.ObtenerPorTokenAsync(token);
+    return formulario?.EsValido == true;
+}
+</code></pre>
+<h3 id="3-información-para-impresión">3. Información para Impresión</h3>
+<pre><code class="lang-csharp">// Generar PDF o vista de impresión
+var formulario = await _formularioService.ObtenerPorTokenAsync(token);
+var datosImpresion = new
+{
+    Cliente = formulario.Cita.Cliente.Nombre,
+    CUI = formulario.Cita.Cliente.Cui,
+    Fecha = formulario.Cita.HorarioVentanilla.Horario.Fecha,
+    Horario = $&quot;{formulario.Cita.HorarioVentanilla.Horario.HoraInicio} - {formulario.Cita.HorarioVentanilla.Horario.HoraFin}&quot;,
+    Ventanilla = formulario.Cita.HorarioVentanilla.Ventanilla.Numero,
+    Vendedor = formulario.Cita.HorarioVentanilla.Ventanilla.Vendedor?.NombreCompleto
+};
+</code></pre>
+<h2 id="optimizaciones-de-rendimiento">Optimizaciones de Rendimiento</h2>
+<h3 id="single-query-con-múltiples-includes">Single Query con Múltiples Includes</h3>
+<pre><code class="lang-csharp">// Una sola consulta para toda la información necesaria
+var formulario = await _context.FormulariosGenerados
+    .Include(f =&gt; f.IdCitaNavigation)
+        .ThenInclude(c =&gt; c.IdClienteNavigation)
+    .Include(f =&gt; f.IdCitaNavigation)
+        .ThenInclude(c =&gt; c.IdHorarioVentanillaNavigation)
+            .ThenInclude(hv =&gt; hv.IdHorarioNavigation)
+    .Include(f =&gt; f.IdCitaNavigation)
+        .ThenInclude(c =&gt; c.IdHorarioVentanillaNavigation)
+            .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
+    .FirstOrDefaultAsync(f =&gt; f.Token == token);
+</code></pre>
+<h3 id="búsqueda-eficiente-por-índice">Búsqueda Eficiente por Índice</h3>
+<pre><code class="lang-sql">-- Índice recomendado en la tabla FormulariosGenerados
+CREATE INDEX IX_FormulariosGenerados_Token ON FormulariosGenerados (Token);
+</code></pre>
+<h3 id="caching-de-tokens-frecuentes">Caching de Tokens Frecuentes</h3>
+<pre><code class="lang-csharp">// Implementación con caché para tokens accedidos frecuentemente
+public async Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenConCacheAsync(Guid token)
+{
+    var cacheKey = $&quot;formulario_token_{token}&quot;;
+    var cached = await _cache.GetAsync&lt;FormularioGeneradoByTokenDto&gt;(cacheKey);
+
+    if (cached != null) return cached;
+
+    var resultado = await ObtenerPorTokenAsync(token);
+
+    if (resultado?.EsValido == true)
+    {
+        await _cache.SetAsync(cacheKey, resultado, TimeSpan.FromMinutes(15));
+    }
+
+    return resultado;
+}
+</code></pre>
+<h2 id="consideraciones-de-seguridad">Consideraciones de Seguridad</h2>
+<h3 id="tokens-no-adivinables">Tokens No Adivinables</h3>
+<ul>
+<li><strong>128 bits de entropía</strong> en cada GUID</li>
+<li><strong>Probabilidad de colisión</strong> prácticamente nula</li>
+<li><strong>No patrones predecibles</strong> en la generación</li>
+</ul>
+<h3 id="acceso-controlado">Acceso Controlado</h3>
+<ul>
+<li><strong>Solo información de la cita asociada</strong> al token</li>
+<li><strong>No navegación hacia otras citas</strong> o datos de otros clientes</li>
+<li><strong>Validación de vigencia</strong> en cada acceso</li>
+<li><strong>No exposición</strong> de tokens de otras citas</li>
+</ul>
+<h3 id="gestión-de-expiración">Gestión de Expiración</h3>
+<pre><code class="lang-csharp">// Configuración típica de expiración
+var formularioDto = new FormularioGeneradoCreateDto
+{
+    IdCita = citaId,
+    FechaExpiracion = DateTime.Now.AddDays(30) // 30 días de validez
+};
+
+// Token sin expiración (para casos especiales)
+var formularioPermanente = new FormularioGeneradoCreateDto
+{
+    IdCita = citaId,
+    FechaExpiracion = null // Válido indefinidamente
+};
+</code></pre>
+<h2 id="integración-con-el-sistema">Integración con el Sistema</h2>
+<h3 id="citacompletaservice">CitaCompletaService</h3>
+<pre><code class="lang-csharp">// Creación automática de formulario después de cita exitosa
+var formularioDto = new FormularioGeneradoCreateDto
+{
+    IdCita = cita.Id,
+    FechaExpiracion = DateTime.Now.AddDays(30)
+};
+
+var formulario = await _formularioService.CrearFormularioAsync(formularioDto);
+
+// Token se incluye en correo de confirmación
+await _emailService.EnviarCorreoCitaGeneradaAsync(
+    cliente.Email,
+    cliente.Nombre,
+    formulario.Token, // Token para acceso al formulario
+    // ... otros parámetros
+);
+</code></pre>
+<h3 id="controladores-públicos">Controladores Públicos</h3>
+<pre><code class="lang-csharp">[AllowAnonymous]
+[Route(&quot;formulario/{token}&quot;)]
+public class FormularioController : Controller
+{
+    public async Task&lt;IActionResult&gt; Index(Guid token)
+    {
+        var formulario = await _formularioService.ObtenerPorTokenAsync(token);
+
+        if (formulario?.EsValido != true)
+        {
+            return View(&quot;TokenInvalido&quot;);
+        }
+
+        return View(&quot;Formulario&quot;, formulario);
+    }
+}
+</code></pre>
+<p>El <code>FormularioGeneradoService</code> proporciona un sistema seguro y eficiente para el acceso público a información de citas mediante tokens únicos, facilitando la impresión de formularios sin comprometer la seguridad del sistema.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/services/formulario-generado-service.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.FormularioServices
+  commentId: N:CitasCoperex.Services.FormularioServices
+  id: CitasCoperex.Services.FormularioServices
+  children:
+  - CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  - CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Services.FormularioServices
+  nameWithType: CitasCoperex.Services.FormularioServices
+  fullName: CitasCoperex.Services.FormularioServices
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  commentId: T:CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+  href: CitasCoperex.Services.FormularioServices.FormularioGeneradoService.html
+  name: FormularioGeneradoService
+  nameWithType: FormularioGeneradoService
+  fullName: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+- uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  commentId: T:CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+  parent: CitasCoperex.Services.FormularioServices
+  href: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html
+  name: IFormularioGeneradoService
+  nameWithType: IFormularioGeneradoService
+  fullName: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+- uid: CitasCoperex.Services.FormularioServices
+  commentId: N:CitasCoperex.Services.FormularioServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.FormularioServices
+  nameWithType: CitasCoperex.Services.FormularioServices
+  fullName: CitasCoperex.Services.FormularioServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.FormularioServices
+    name: FormularioServices
+    href: CitasCoperex.Services.FormularioServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.FormularioServices
+    name: FormularioServices
+    href: CitasCoperex.Services.FormularioServices.html

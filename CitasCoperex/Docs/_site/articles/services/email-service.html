@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>EmailService - Servicio de Correo Electr&#243;nico | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="EmailService - Servicio de Correo Electr&#243;nico | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/services/email-service.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="emailservice---servicio-de-correo-electrónico">EmailService - Servicio de Correo Electrónico</h1>
+
+<p>El <code>EmailService</code> gestiona el envío de correos electrónicos del sistema, proporcionando comunicación automatizada con clientes y vendedores mediante templates HTML responsivos.</p>
+<h2 id="información-general">Información General</h2>
+<p><strong>Ubicación</strong>: <code>CitasCoperex.Services.EmailService.EmailService</code>
+<strong>Interfaz</strong>: <code>IEmailService</code>
+<strong>Tecnología</strong>: MailKit con SMTP
+<strong>Propósito</strong>: Notificaciones automáticas por correo con diseño profesional</p>
+<h3 id="características-principales">Características Principales</h3>
+<ul>
+<li><strong>Templates HTML responsivos</strong> con estilos CSS embebidos</li>
+<li><strong>Configuración SMTP segura</strong> con StartTLS</li>
+<li><strong>Logging detallado</strong> de éxitos y errores</li>
+<li><strong>Manejo robusto de errores</strong> sin fallar operaciones críticas</li>
+<li><strong>Personalización dinámica</strong> de contenido por tipo de correo</li>
+</ul>
+<h2 id="dependencias">Dependencias</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IConfiguration</code></td>
+<td>Configuración SMTP y URLs base</td>
+</tr>
+<tr>
+<td><code>IWebHostEnvironment</code></td>
+<td>Información del entorno de hosting</td>
+</tr>
+<tr>
+<td><code>ILogger&lt;EmailService&gt;</code></td>
+<td>Logging de operaciones y errores</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuración-requerida">Configuración Requerida</h3>
+<pre><code class="lang-json">{
+  &quot;EmailSettings&quot;: {
+    &quot;SmtpServer&quot;: &quot;smtp.gmail.com&quot;,
+    &quot;Port&quot;: &quot;587&quot;,
+    &quot;Username&quot;: &quot;tu-email@gmail.com&quot;,
+    &quot;Password&quot;: &quot;tu-password-app&quot;,
+    &quot;From&quot;: &quot;noreply@citascoperex.com&quot;
+  },
+  &quot;AppSettings&quot;: {
+    &quot;BaseUrl&quot;: &quot;https://tu-dominio.com&quot;
+  }
+}
+</code></pre>
+<h2 id="métodos-principales">Métodos Principales</h2>
+<h3 id="enviarcorreocitageneradaasync">EnviarCorreoCitaGeneradaAsync</h3>
+<p>Envía correo de confirmación al cliente con enlace al formulario imprimible.</p>
+<h4 id="parámetros">Parámetros</h4>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emailCliente</code></td>
+<td><code>string</code></td>
+<td>Email de destino del cliente</td>
+</tr>
+<tr>
+<td><code>nombreCliente</code></td>
+<td><code>string</code></td>
+<td>Nombre completo del cliente</td>
+</tr>
+<tr>
+<td><code>tokenFormulario</code></td>
+<td><code>Guid</code></td>
+<td>Token único para acceder al formulario</td>
+</tr>
+<tr>
+<td><code>fechaCita</code></td>
+<td><code>DateTime</code></td>
+<td>Fecha de la cita programada</td>
+</tr>
+<tr>
+<td><code>horaInicio</code></td>
+<td><code>TimeSpan</code></td>
+<td>Hora de inicio de la cita</td>
+</tr>
+<tr>
+<td><code>horaFin</code></td>
+<td><code>TimeSpan</code></td>
+<td>Hora de finalización de la cita</td>
+</tr>
+<tr>
+<td><code>numeroVentanilla</code></td>
+<td><code>int</code></td>
+<td>Número de ventanilla asignada</td>
+</tr>
+</tbody>
+</table>
+<h4 id="template-del-correo">Template del Correo</h4>
+<pre><code class="lang-html">&lt;html&gt;
+&lt;head&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { width: 100%; max-width: 600px; margin: 0 auto; padding: 20px; }
+        h1 { color: #007bff; text-align: center; }
+        .cita-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #007bff;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .important-info {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class='container'&gt;
+        &lt;h1&gt;✅ ¡Su cita ha sido confirmada!&lt;/h1&gt;
+
+        &lt;p&gt;Estimado/a &lt;strong&gt;{nombreCliente}&lt;/strong&gt;,&lt;/p&gt;
+
+        &lt;div class='cita-details'&gt;
+            &lt;h3&gt;📋 Detalles de su Cita&lt;/h3&gt;
+            &lt;p&gt;&lt;strong&gt;📅 Fecha:&lt;/strong&gt; {fechaCita:dddd, dd 'de' MMMM 'de' yyyy}&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;🕐 Horario:&lt;/strong&gt; {horaInicio} - {horaFin}&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;🏢 Ventanilla:&lt;/strong&gt; Número {numeroVentanilla}&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class='important-info'&gt;
+            &lt;h3&gt;ℹ️ Información Importante&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Ingrese al enlace para imprimir el formulario&lt;/li&gt;
+                &lt;li&gt;Imprima según sus preferencias&lt;/li&gt;
+                &lt;li&gt;Preséntese 15 minutos antes&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;div class='text-center'&gt;
+            &lt;a href='{urlFormulario}' class='btn'&gt;🔗 Acceder para imprimir&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h4 id="ejemplo-de-uso">Ejemplo de Uso</h4>
+<pre><code class="lang-csharp">var emailEnviado = await _emailService.EnviarCorreoCitaGeneradaAsync(
+    &quot;cliente@email.com&quot;,
+    &quot;Juan Pérez García&quot;,
+    Guid.NewGuid(),
+    DateTime.Now.AddDays(7),
+    TimeSpan.FromHours(9),
+    TimeSpan.FromHours(10),
+    3
+);
+
+if (emailEnviado)
+{
+    Console.WriteLine(&quot;Correo enviado exitosamente&quot;);
+}
+</code></pre>
+<h3 id="enviarcorreonotificacionvendedorasync">EnviarCorreoNotificacionVendedorAsync</h3>
+<p>Envía notificación al vendedor sobre nueva cita asignada a su ventanilla.</p>
+<h4 id="parámetros-1">Parámetros</h4>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emailVendedor</code></td>
+<td><code>string</code></td>
+<td>Email del vendedor</td>
+</tr>
+<tr>
+<td><code>nombreVendedor</code></td>
+<td><code>string</code></td>
+<td>Nombre completo del vendedor</td>
+</tr>
+<tr>
+<td><code>nombreCliente</code></td>
+<td><code>string</code></td>
+<td>Nombre del cliente</td>
+</tr>
+<tr>
+<td><code>telefonoCliente</code></td>
+<td><code>string</code></td>
+<td>Teléfono del cliente</td>
+</tr>
+<tr>
+<td><code>emailCliente</code></td>
+<td><code>string</code></td>
+<td>Email del cliente</td>
+</tr>
+<tr>
+<td><code>cui</code></td>
+<td><code>string</code></td>
+<td>CUI del cliente</td>
+</tr>
+<tr>
+<td><code>fechaCita</code></td>
+<td><code>DateTime</code></td>
+<td>Fecha de la cita</td>
+</tr>
+<tr>
+<td><code>horaInicio</code></td>
+<td><code>TimeSpan</code></td>
+<td>Hora de inicio</td>
+</tr>
+<tr>
+<td><code>horaFin</code></td>
+<td><code>TimeSpan</code></td>
+<td>Hora de finalización</td>
+</tr>
+<tr>
+<td><code>numeroVentanilla</code></td>
+<td><code>int</code></td>
+<td>Número de ventanilla</td>
+</tr>
+<tr>
+<td><code>observaciones</code></td>
+<td><code>string</code></td>
+<td>Observaciones del cliente</td>
+</tr>
+<tr>
+<td><code>numeroCita</code></td>
+<td><code>int</code></td>
+<td>Número de cita generado</td>
+</tr>
+</tbody>
+</table>
+<h4 id="contenido-del-correo">Contenido del Correo</h4>
+<pre><code class="lang-html">&lt;div class='container'&gt;
+    &lt;h1&gt;📅 Nueva Cita Programada&lt;/h1&gt;
+
+    &lt;p&gt;Estimado/a &lt;strong&gt;{nombreVendedor}&lt;/strong&gt;,&lt;/p&gt;
+
+    &lt;div class='cita-details'&gt;
+        &lt;h3&gt;🏢 Información de la Cita&lt;/h3&gt;
+        &lt;p&gt;&lt;strong&gt;🎫 Número de Cita:&lt;/strong&gt; {numeroCita}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;📅 Fecha:&lt;/strong&gt; {fechaCita}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;🕐 Horario:&lt;/strong&gt; {horaInicio} - {horaFin}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;🏢 Ventanilla:&lt;/strong&gt; Número {numeroVentanilla}&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class='cliente-details'&gt;
+        &lt;h3&gt;👤 Datos del Cliente&lt;/h3&gt;
+        &lt;p&gt;&lt;strong&gt;👤 Nombre:&lt;/strong&gt; {nombreCliente}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;📱 Teléfono:&lt;/strong&gt; {telefonoCliente}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;📧 Email:&lt;/strong&gt; {emailCliente}&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;🆔 CUI:&lt;/strong&gt; {cui}&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class='observaciones'&gt;
+        &lt;h3&gt;📝 Observaciones del Cliente&lt;/h3&gt;
+        &lt;p&gt;&lt;em&gt;{observaciones}&lt;/em&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class='highlight'&gt;
+        &lt;h3&gt;ℹ️ Recordatorio&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;El cliente debe presentar el formulario impreso&lt;/li&gt;
+            &lt;li&gt;Verifique que el CUI coincida con el documento&lt;/li&gt;
+            &lt;li&gt;Mantenga el horario programado&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="configuración-smtp">Configuración SMTP</h2>
+<h3 id="conexión-segura">Conexión Segura</h3>
+<pre><code class="lang-csharp">using var smtp = new SmtpClient();
+await smtp.ConnectAsync(
+    _configuration[&quot;EmailSettings:SmtpServer&quot;],
+    Int32.Parse(_configuration[&quot;EmailSettings:Port&quot;]),
+    SecureSocketOptions.StartTls
+);
+
+await smtp.AuthenticateAsync(
+    _configuration[&quot;EmailSettings:Username&quot;],
+    _configuration[&quot;EmailSettings:Password&quot;]
+);
+
+await smtp.SendAsync(email);
+await smtp.DisconnectAsync(true);
+</code></pre>
+<h3 id="proveedores-soportados">Proveedores Soportados</h3>
+<table>
+<thead>
+<tr>
+<th>Proveedor</th>
+<th>SMTP Server</th>
+<th>Puerto</th>
+<th>Seguridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gmail</strong></td>
+<td>smtp.gmail.com</td>
+<td>587</td>
+<td>StartTLS</td>
+</tr>
+<tr>
+<td><strong>Outlook</strong></td>
+<td>smtp-mail.outlook.com</td>
+<td>587</td>
+<td>StartTLS</td>
+</tr>
+<tr>
+<td><strong>Yahoo</strong></td>
+<td>smtp.mail.yahoo.com</td>
+<td>587</td>
+<td>StartTLS</td>
+</tr>
+<tr>
+<td><strong>Custom</strong></td>
+<td>tu-servidor.com</td>
+<td>587/465</td>
+<td>StartTLS/SSL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuración-gmail">Configuración Gmail</h3>
+<pre><code class="lang-json">{
+  &quot;EmailSettings&quot;: {
+    &quot;SmtpServer&quot;: &quot;smtp.gmail.com&quot;,
+    &quot;Port&quot;: &quot;587&quot;,
+    &quot;Username&quot;: &quot;tu-email@gmail.com&quot;,
+    &quot;Password&quot;: &quot;abcd-efgh-ijkl-mnop&quot;, // App Password
+    &quot;From&quot;: &quot;noreply@tu-empresa.com&quot;
+  }
+}
+</code></pre>
+<p><strong>Nota</strong>: Para Gmail, usar App Passwords en lugar de contraseña regular.</p>
+<h2 id="manejo-de-errores">Manejo de Errores</h2>
+<h3 id="logging-detallado">Logging Detallado</h3>
+<pre><code class="lang-csharp">try
+{
+    // ... envío de correo ...
+    _logger.LogInformation($&quot;Correo enviado exitosamente a {emailCliente} para cita con token {tokenFormulario}&quot;);
+    return true;
+}
+catch (Exception ex)
+{
+    _logger.LogError(ex, $&quot;Error enviando correo a {emailCliente}: {ex.Message}&quot;);
+    return false;
+}
+</code></pre>
+<h3 id="tipos-de-errores-comunes">Tipos de Errores Comunes</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AuthenticationException</strong></td>
+<td>Credenciales incorrectas</td>
+<td>Verificar username/password</td>
+</tr>
+<tr>
+<td><strong>SmtpException</strong></td>
+<td>Servidor SMTP no responde</td>
+<td>Verificar servidor y puerto</td>
+</tr>
+<tr>
+<td><strong>ArgumentException</strong></td>
+<td>Email malformado</td>
+<td>Validar formato de email</td>
+</tr>
+<tr>
+<td><strong>TimeoutException</strong></td>
+<td>Conexión timeout</td>
+<td>Aumentar timeout o verificar red</td>
+</tr>
+</tbody>
+</table>
+<h3 id="manejo-robusto">Manejo Robusto</h3>
+<pre><code class="lang-csharp">public async Task&lt;bool&gt; EnviarCorreoConReintentos(string email, string contenido, int maxReintentos = 3)
+{
+    for (int intento = 1; intento &lt;= maxReintentos; intento++)
+    {
+        try
+        {
+            // ... lógica de envío ...
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning($&quot;Intento {intento} falló para {email}: {ex.Message}&quot;);
+
+            if (intento == maxReintentos)
+            {
+                _logger.LogError($&quot;Falló después de {maxReintentos} intentos para {email}&quot;);
+                return false;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, intento))); // Backoff exponencial
+        }
+    }
+
+    return false;
+}
+</code></pre>
+<h2 id="diseño-de-templates">Diseño de Templates</h2>
+<h3 id="principios-de-diseño">Principios de Diseño</h3>
+<ol>
+<li><strong>Responsivo</strong>: Funciona en móviles y desktop</li>
+<li><strong>Accesible</strong>: Colores con contraste adecuado</li>
+<li><strong>Profesional</strong>: Diseño limpio y consistente</li>
+<li><strong>Funcional</strong>: CTAs claros y enlaces prominentes</li>
+</ol>
+<h3 id="estilos-css-embebidos">Estilos CSS Embebidos</h3>
+<pre><code class="lang-css">/* Estilos base */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Container principal */
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Botones call-to-action */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #007bff;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Secciones destacadas */
+.cita-details {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+</code></pre>
+<h3 id="personalización-por-cliente">Personalización por Cliente</h3>
+<pre><code class="lang-csharp">// Variables dinámicas en templates
+var variables = new Dictionary&lt;string, string&gt;
+{
+    [&quot;nombreCliente&quot;] = citaDto.NombreCliente,
+    [&quot;fechaCita&quot;] = fechaCita.ToString(&quot;dddd, dd 'de' MMMM 'de' yyyy&quot;),
+    [&quot;horaInicio&quot;] = $&quot;{horaInicio.Hours:D2}:{horaInicio.Minutes:D2}&quot;,
+    [&quot;numeroVentanilla&quot;] = numeroVentanilla.ToString(),
+    [&quot;urlFormulario&quot;] = $&quot;{baseUrl}/formulario/{tokenFormulario}&quot;
+};
+
+// Reemplazar en template
+var contenidoPersonalizado = template;
+foreach (var variable in variables)
+{
+    contenidoPersonalizado = contenidoPersonalizado.Replace($&quot;{{{variable.Key}}}&quot;, variable.Value);
+}
+</code></pre>
+<h2 id="integración-con-citacompletaservice">Integración con CitaCompletaService</h2>
+<h3 id="flujo-de-notificaciones">Flujo de Notificaciones</h3>
+<pre><code class="lang-csharp">// En CitaCompletaService después del commit
+await transaction.CommitAsync();
+
+// 1. Correo al cliente
+var emailClienteEnviado = await _emailService.EnviarCorreoCitaGeneradaAsync(
+    citaDto.EmailCliente,
+    citaDto.NombreCliente,
+    formulario.Token,
+    horario.Fecha.ToDateTime(TimeOnly.MinValue),
+    horario.HoraInicio.ToTimeSpan(),
+    horario.HoraFin.ToTimeSpan(),
+    numeroVentanilla
+);
+
+// 2. Correo al vendedor
+var emailVendedorEnviado = await _emailService.EnviarCorreoNotificacionVendedorAsync(
+    vendedor.Email,
+    vendedor.NombreCompleto,
+    citaDto.NombreCliente,
+    // ... más parámetros
+);
+
+// 3. Log de resultados (no críticos)
+if (!emailClienteEnviado)
+{
+    Console.WriteLine($&quot;No se pudo enviar correo al cliente {citaDto.EmailCliente}&quot;);
+}
+</code></pre>
+<h3 id="manejo-de-fallos-no-críticos">Manejo de Fallos No Críticos</h3>
+<ul>
+<li><strong>Cita se crea</strong>: Independientemente del éxito del correo</li>
+<li><strong>Logging detallado</strong>: Para troubleshooting posterior</li>
+<li><strong>Reintentos opcionales</strong>: Para fallos temporales</li>
+<li><strong>Monitoreo</strong>: Métricas de tasa de entrega</li>
+</ul>
+<h2 id="optimizaciones-y-mejores-prácticas">Optimizaciones y Mejores Prácticas</h2>
+<h3 id="performance">Performance</h3>
+<pre><code class="lang-csharp">// Pool de conexiones SMTP reutilizables
+private static readonly ObjectPool&lt;SmtpClient&gt; _smtpPool =
+    new DefaultObjectPool&lt;SmtpClient&gt;(new SmtpClientPooledObjectPolicy());
+
+// Envío en background para no bloquear respuesta
+_ = Task.Run(async () =&gt; await EnviarCorreoAsync(email, contenido));
+</code></pre>
+<h3 id="seguridad">Seguridad</h3>
+<ul>
+<li><strong>No logging de credenciales</strong> SMTP</li>
+<li><strong>Validación de emails</strong> antes de envío</li>
+<li><strong>Rate limiting</strong> para prevenir spam</li>
+<li><strong>Templates seguros</strong> sin injection de HTML</li>
+</ul>
+<h3 id="monitoreo">Monitoreo</h3>
+<pre><code class="lang-csharp">// Métricas importantes
+_logger.LogInformation($&quot;Email sent to {emailCliente} - Delivery time: {stopwatch.ElapsedMilliseconds}ms&quot;);
+
+// Contadores para dashboard
+_metrics.IncrementCounter(&quot;emails_sent_total&quot;, new[] { &quot;type&quot;, &quot;cliente&quot; });
+_metrics.IncrementCounter(&quot;emails_failed_total&quot;, new[] { &quot;type&quot;, &quot;cliente&quot; });
+</code></pre>
+<h3 id="testing">Testing</h3>
+<pre><code class="lang-csharp">// Mock para testing
+public class MockEmailService : IEmailService
+{
+    public Task&lt;bool&gt; EnviarCorreoCitaGeneradaAsync(...) =&gt; Task.FromResult(true);
+    public Task&lt;bool&gt; EnviarCorreoNotificacionVendedorAsync(...) =&gt; Task.FromResult(true);
+}
+
+// Test unitario
+[Test]
+public async Task EnviarCorreo_ConDatosValidos_DebeRetornarTrue()
+{
+    var resultado = await _emailService.EnviarCorreoCitaGeneradaAsync(
+        &quot;test@email.com&quot;, &quot;Test User&quot;, Guid.NewGuid(),
+        DateTime.Now, TimeSpan.FromHours(9), TimeSpan.FromHours(10), 1
+    );
+
+    Assert.IsTrue(resultado);
+}
+</code></pre>
+<p>El <code>EmailService</code> es fundamental para la comunicación automatizada del sistema, proporcionando una experiencia profesional y confiable tanto para clientes como para el personal operativo.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/services/email-service.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

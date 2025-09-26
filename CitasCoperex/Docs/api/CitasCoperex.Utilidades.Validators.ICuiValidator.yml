@@ -1,0 +1,199 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Utilidades.Validators.ICuiValidator
+  commentId: T:CitasCoperex.Utilidades.Validators.ICuiValidator
+  id: ICuiValidator
+  parent: CitasCoperex.Utilidades.Validators
+  children:
+  - CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo(System.String)
+  langs:
+  - csharp
+  - vb
+  name: ICuiValidator
+  nameWithType: ICuiValidator
+  fullName: CitasCoperex.Utilidades.Validators.ICuiValidator
+  type: Interface
+  source:
+    remote:
+      path: CitasCoperex/Utilidades/Validators/ICuiValidator.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: ICuiValidator
+    path: ../Utilidades/Validators/ICuiValidator.cs
+    startLine: 2
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Utilidades.Validators
+  syntax:
+    content: 'public interface ICuiValidator : IValidator'
+    content.vb: Public Interface ICuiValidator Inherits IValidator
+  inheritedMembers:
+  - CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(System.String)
+  - CitasCoperex.Utilidades.Validators.IValidator.IsValid(System.String)
+- uid: CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo(System.String)
+  commentId: M:CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo(System.String)
+  id: GetCuiInfo(System.String)
+  parent: CitasCoperex.Utilidades.Validators.ICuiValidator
+  langs:
+  - csharp
+  - vb
+  name: GetCuiInfo(string)
+  nameWithType: ICuiValidator.GetCuiInfo(string)
+  fullName: CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo(string)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Utilidades/Validators/ICuiValidator.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: GetCuiInfo
+    path: ../Utilidades/Validators/ICuiValidator.cs
+    startLine: 7
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Utilidades.Validators
+  summary: Obtiene información detallada del departamento y municipio basado en el CUI
+  example: []
+  syntax:
+    content: CuiInfo? GetCuiInfo(string cui)
+    parameters:
+    - id: cui
+      type: System.String
+    return:
+      type: CitasCoperex.Utilidades.Validators.CuiInfo
+    content.vb: Function GetCuiInfo(cui As String) As CuiInfo
+  overload: CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo*
+  nameWithType.vb: ICuiValidator.GetCuiInfo(String)
+  fullName.vb: CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo(String)
+  name.vb: GetCuiInfo(String)
+references:
+- uid: CitasCoperex.Utilidades.Validators
+  commentId: N:CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.html
+  name: CitasCoperex.Utilidades.Validators
+  nameWithType: CitasCoperex.Utilidades.Validators
+  fullName: CitasCoperex.Utilidades.Validators
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Utilidades
+    name: Utilidades
+    href: CitasCoperex.Utilidades.html
+  - name: .
+  - uid: CitasCoperex.Utilidades.Validators
+    name: Validators
+    href: CitasCoperex.Utilidades.Validators.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Utilidades
+    name: Utilidades
+    href: CitasCoperex.Utilidades.html
+  - name: .
+  - uid: CitasCoperex.Utilidades.Validators
+    name: Validators
+    href: CitasCoperex.Utilidades.Validators.html
+- uid: CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(System.String)
+  commentId: M:CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(System.String)
+  parent: CitasCoperex.Utilidades.Validators.IValidator
+  isExternal: true
+  href: CitasCoperex.Utilidades.Validators.IValidator.html#CitasCoperex_Utilidades_Validators_IValidator_HasValidFormat_System_String_
+  name: HasValidFormat(string)
+  nameWithType: IValidator.HasValidFormat(string)
+  fullName: CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(string)
+  nameWithType.vb: IValidator.HasValidFormat(String)
+  fullName.vb: CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(String)
+  name.vb: HasValidFormat(String)
+  spec.csharp:
+  - uid: CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(System.String)
+    name: HasValidFormat
+    href: CitasCoperex.Utilidades.Validators.IValidator.html#CitasCoperex_Utilidades_Validators_IValidator_HasValidFormat_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Utilidades.Validators.IValidator.HasValidFormat(System.String)
+    name: HasValidFormat
+    href: CitasCoperex.Utilidades.Validators.IValidator.html#CitasCoperex_Utilidades_Validators_IValidator_HasValidFormat_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: CitasCoperex.Utilidades.Validators.IValidator.IsValid(System.String)
+  commentId: M:CitasCoperex.Utilidades.Validators.IValidator.IsValid(System.String)
+  parent: CitasCoperex.Utilidades.Validators.IValidator
+  isExternal: true
+  href: CitasCoperex.Utilidades.Validators.IValidator.html#CitasCoperex_Utilidades_Validators_IValidator_IsValid_System_String_
+  name: IsValid(string)
+  nameWithType: IValidator.IsValid(string)
+  fullName: CitasCoperex.Utilidades.Validators.IValidator.IsValid(string)
+  nameWithType.vb: IValidator.IsValid(String)
+  fullName.vb: CitasCoperex.Utilidades.Validators.IValidator.IsValid(String)
+  name.vb: IsValid(String)
+  spec.csharp:
+  - uid: CitasCoperex.Utilidades.Validators.IValidator.IsValid(System.String)
+    name: IsValid
+    href: CitasCoperex.Utilidades.Validators.IValidator.html#CitasCoperex_Utilidades_Validators_IValidator_IsValid_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Utilidades.Validators.IValidator.IsValid(System.String)
+    name: IsValid
+    href: CitasCoperex.Utilidades.Validators.IValidator.html#CitasCoperex_Utilidades_Validators_IValidator_IsValid_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: CitasCoperex.Utilidades.Validators.IValidator
+  commentId: T:CitasCoperex.Utilidades.Validators.IValidator
+  parent: CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.Utilidades.Validators.IValidator.html
+  name: IValidator
+  nameWithType: IValidator
+  fullName: CitasCoperex.Utilidades.Validators.IValidator
+- uid: CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo*
+  commentId: Overload:CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo
+  href: CitasCoperex.Utilidades.Validators.ICuiValidator.html#CitasCoperex_Utilidades_Validators_ICuiValidator_GetCuiInfo_System_String_
+  name: GetCuiInfo
+  nameWithType: ICuiValidator.GetCuiInfo
+  fullName: CitasCoperex.Utilidades.Validators.ICuiValidator.GetCuiInfo
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CitasCoperex.Utilidades.Validators.CuiInfo
+  commentId: T:CitasCoperex.Utilidades.Validators.CuiInfo
+  parent: CitasCoperex.Utilidades.Validators
+  href: CitasCoperex.Utilidades.Validators.CuiInfo.html
+  name: CuiInfo
+  nameWithType: CuiInfo
+  fullName: CitasCoperex.Utilidades.Validators.CuiInfo
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

@@ -1,0 +1,211 @@
+### YamlMime:TableOfContent
+items:
+- uid: CitasCoperex.DTOs.CitaDTOs
+  name: CitasCoperex.DTOs.CitaDTOs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto
+    name: CitaCompletaCreateDto
+    type: Class
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaCreateDto
+    name: CitaCreateDto
+    type: Class
+  - uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+    name: CitaReadDto
+    type: Class
+- uid: CitasCoperex.DTOs.ClientesDTOs
+  name: CitasCoperex.DTOs.ClientesDTOs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto
+    name: ClienteCreateDto
+    type: Class
+  - uid: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+    name: ClienteReadDto
+    type: Class
+- uid: CitasCoperex.DTOs.FormulariosDTO
+  name: CitasCoperex.DTOs.FormulariosDTO
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+    name: FormularioGeneradoByTokenDto
+    type: Class
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+    name: FormularioGeneradoCreateDto
+    type: Class
+  - uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+    name: FormularioGeneradoReadDto
+    type: Class
+- uid: CitasCoperex.DTOs.HorarioDTOs
+  name: CitasCoperex.DTOs.HorarioDTOs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto
+    name: HorarioDisponibleDto
+    type: Class
+  - uid: CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto
+    name: HorarioSimpleReadDto
+    type: Class
+- uid: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  name: CitasCoperex.DTOs.HorarioVentanillaDTOs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto
+    name: HorarioVentanillaCreateDto
+    type: Class
+  - uid: CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto
+    name: HorarioVentanillaReadDto
+    type: Class
+- uid: CitasCoperex.DTOs.VendedorDTOs
+  name: CitasCoperex.DTOs.VendedorDTOs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto
+    name: VendedorReadDto
+    type: Class
+- uid: CitasCoperex.DTOs.VentanillaDTOs
+  name: CitasCoperex.DTOs.VentanillaDTOs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto
+    name: VentanillaSimpleReadDto
+    type: Class
+- uid: CitasCoperex.Hubs
+  name: CitasCoperex.Hubs
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Hubs.DisponibilidadHub
+    name: DisponibilidadHub
+    type: Class
+  - uid: CitasCoperex.Hubs.IDisponibilidadClient
+    name: IDisponibilidadClient
+    type: Interface
+- uid: CitasCoperex.Mapper
+  name: CitasCoperex.Mapper
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Mapper.VendedorReadDto
+    name: VendedorReadDto
+    type: Class
+- uid: CitasCoperex.Models
+  name: CitasCoperex.Models
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Models.Cita
+    name: Cita
+    type: Class
+  - uid: CitasCoperex.Models.CitasCoperexContext
+    name: CitasCoperexContext
+    type: Class
+  - uid: CitasCoperex.Models.Cliente
+    name: Cliente
+    type: Class
+  - uid: CitasCoperex.Models.FormulariosGenerado
+    name: FormulariosGenerado
+    type: Class
+  - uid: CitasCoperex.Models.Horario
+    name: Horario
+    type: Class
+  - uid: CitasCoperex.Models.HorarioVentanilla
+    name: HorarioVentanilla
+    type: Class
+  - uid: CitasCoperex.Models.Vendedor
+    name: Vendedor
+    type: Class
+  - uid: CitasCoperex.Models.Ventanilla
+    name: Ventanilla
+    type: Class
+- uid: CitasCoperex.Services.CitaServices
+  name: CitasCoperex.Services.CitaServices
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Services.CitaServices.CitaCompletaService
+    name: CitaCompletaService
+    type: Class
+  - uid: CitasCoperex.Services.CitaServices.ICitaCompletaService
+    name: ICitaCompletaService
+    type: Interface
+- uid: CitasCoperex.Services.EmailService
+  name: CitasCoperex.Services.EmailService
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Services.EmailService.EmailService
+    name: EmailService
+    type: Class
+  - uid: CitasCoperex.Services.EmailService.IEmailService
+    name: IEmailService
+    type: Interface
+- uid: CitasCoperex.Services.FormularioServices
+  name: CitasCoperex.Services.FormularioServices
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Services.FormularioServices.FormularioGeneradoService
+    name: FormularioGeneradoService
+    type: Class
+  - uid: CitasCoperex.Services.FormularioServices.IFormularioGeneradoService
+    name: IFormularioGeneradoService
+    type: Interface
+- uid: CitasCoperex.Services.HorarioServices
+  name: CitasCoperex.Services.HorarioServices
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+    name: DisponibilidadHorarioService
+    type: Class
+  - uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+    name: IDisponibilidadHorarioService
+    type: Interface
+- uid: CitasCoperex.Services.NotificationServices
+  name: CitasCoperex.Services.NotificationServices
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService
+    name: DisponibilidadNotificationService
+    type: Class
+  - uid: CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService
+    name: IDisponibilidadNotificationService
+    type: Interface
+- uid: CitasCoperex.Services.ValidationCuiServices
+  name: CitasCoperex.Services.ValidationCuiServices
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Services.ValidationCuiServices.CuiValidationService
+    name: CuiValidationService
+    type: Class
+- uid: CitasCoperex.Utilidades
+  name: CitasCoperex.Utilidades
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Utilidades.CuiFormatoAttribute
+    name: CuiFormatoAttribute
+    type: Class
+  - uid: CitasCoperex.Utilidades.CuiRequeridoAttribute
+    name: CuiRequeridoAttribute
+    type: Class
+  - uid: CitasCoperex.Utilidades.CuiSinGuionesAttribute
+    name: CuiSinGuionesAttribute
+    type: Class
+- uid: CitasCoperex.Utilidades.Extensions
+  name: CitasCoperex.Utilidades.Extensions
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Utilidades.Extensions.CuiExtensions
+    name: CuiExtensions
+    type: Class
+- uid: CitasCoperex.Utilidades.Validators
+  name: CitasCoperex.Utilidades.Validators
+  type: Namespace
+  items:
+  - uid: CitasCoperex.Utilidades.Validators.CuiInfo
+    name: CuiInfo
+    type: Class
+  - uid: CitasCoperex.Utilidades.Validators.CuiValidator
+    name: CuiValidator
+    type: Class
+  - uid: CitasCoperex.Utilidades.Validators.ICuiValidator
+    name: ICuiValidator
+    type: Interface
+  - uid: CitasCoperex.Utilidades.Validators.IValidator
+    name: IValidator
+    type: Interface
+memberLayout: SamePage

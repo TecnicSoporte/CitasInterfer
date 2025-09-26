@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HorarioVentanillaReadDto | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HorarioVentanillaReadDto | Documentacion ">
+      
+      <meta name="description" content="DTO para leer informaci&#243;n completa de asignaciones horario-ventanilla con todas sus navegaciones. Se utiliza para mostrar la relaci&#243;n completa entre horarios, ventanillas y las citas asociadas.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/new/master/apiSpec/new?filename=CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto.md&amp;value=---%0Auid%3A%20CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto">
+
+
+
+  <h1 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto" class="text-break">
+Class HorarioVentanillaReadDto  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CitasCoperex.html">CitasCoperex</a>.<a class="xref" href="CitasCoperex.DTOs.html">DTOs</a>.<a class="xref" href="CitasCoperex.DTOs.HorarioVentanillaDTOs.html">HorarioVentanillaDTOs</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>DTO para leer información completa de asignaciones horario-ventanilla con todas sus navegaciones.
+Se utiliza para mostrar la relación completa entre horarios, ventanillas y las citas asociadas.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class HorarioVentanillaReadDto</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">HorarioVentanillaReadDto</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Este DTO se utiliza para:</p>
+<ul>
+<li>Mostrar asignaciones completas de horarios y ventanillas con información contextual</li>
+<li>Consultar todas las citas asociadas a una combinación horario-ventanilla específica</li>
+<li>Proporcionar información detallada para administración y monitoreo del sistema</li>
+<li>Facilitar análisis de utilización de recursos y capacidad</li>
+</ul>
+<p>Navegaciones incluidas:</p>
+<ul>
+<li>Horario: Información básica del horario (fecha, hora inicio, hora fin) vía HorarioSimpleReadDto</li>
+<li>Ventanilla: Información básica de la ventanilla vía VentanillaSimpleReadDto</li>
+<li>Citas: Lista completa de todas las citas asignadas a esta combinación horario-ventanilla</li>
+</ul>
+<p>Configuración en AutoMapper:</p>
+<ul>
+<li>Se mapea desde la entidad HorarioVentanilla</li>
+<li>Incluye navegaciones: IdHorarioNavigation → Horario, IdVentanillaNavigation → Ventanilla</li>
+<li>Las citas se cargan automáticamente si están configuradas las navegaciones inversas</li>
+<li>Optimizada para consultas que requieren información completa del contexto</li>
+</ul>
+<p>Casos de uso principales:</p>
+<ul>
+<li>Administración: Visualizar asignaciones completas con contexto</li>
+<li>Monitoreo: Analizar utilización de horarios y ventanillas específicas</li>
+<li>Reportes: Generar informes de capacidad y ocupación</li>
+<li>Auditoría: Rastrear historial de asignaciones y su utilización</li>
+</ul>
+<p>Diferencias con otros DTOs:</p>
+<ul>
+<li>HorarioVentanillaCreateDto: Para crear nuevas asignaciones</li>
+<li>HorarioVentanillaSimpleReadDto: Solo información básica sin navegaciones</li>
+<li>HorarioVentanillaReadDto: Información completa con todas las relaciones</li>
+</ul>
+<p>Optimizaciones de rendimiento:</p>
+<ul>
+<li>Usar eager loading para cargar navegaciones eficientemente</li>
+<li>Considerar paginación para listas grandes de citas</li>
+<li>Filtrar por Estado activo cuando solo se necesiten asignaciones vigentes</li>
+<li>Usar projection cuando no se necesiten todas las propiedades de navegación</li>
+</ul>
+<p>Relación con el sistema de citas:</p>
+<ul>
+<li>Cada cita referencia una instancia de HorarioVentanilla específica</li>
+<li>La lista de Citas muestra todas las citas programadas para esta combinación</li>
+<li>Permite análisis de carga y distribución de citas por recurso</li>
+<li>Facilita identificación de patrones de uso y optimización de recursos</li>
+</ul>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Citas_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Citas*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Citas" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Citas">
+  Citas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L301"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lista de todas las citas asociadas a esta combinación horario-ventanilla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;CitaReadDto&gt; Citas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html">CitaReadDto</a>&gt;</dt>
+    <dd><p>Colección de citas completas que están programadas para esta asignación</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Citas_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Esta colección muestra todas las citas que utilizan esta asignación específica.</p>
+<p>Contenido de la lista:</p>
+<ul>
+<li>Cada CitaReadDto incluye información completa de la cita</li>
+<li>Datos del cliente, estado de la cita, fechas y observaciones</li>
+<li>Navegaciones hacia cliente, horario-ventanilla completos</li>
+<li>Historial completo de citas para esta combinación específica</li>
+</ul>
+<p>Usos analíticos y operativos:</p>
+<ul>
+<li>Calcular utilización real de cada asignación horario-ventanilla</li>
+<li>Identificar patrones de demanda por horario y ventanilla</li>
+<li>Generar reportes de eficiencia y ocupación</li>
+<li>Facilitar análisis de balanceamiento de carga</li>
+</ul>
+<p>Consideraciones de rendimiento:</p>
+<ul>
+<li>Lista puede ser extensa para asignaciones muy utilizadas</li>
+<li>Considerar paginación o filtrado para mejorar rendimiento</li>
+<li>Usar lazy loading cuando no se necesite información de citas</li>
+<li>Optimizar consultas con proyección cuando solo se necesiten estadísticas</li>
+</ul>
+<p>Inicialización y configuración:</p>
+<ul>
+<li>Se inicializa como lista vacía por defecto</li>
+<li>Se puebla automáticamente con navegación inversa si está configurada</li>
+<li>Incluye tanto citas activas como históricas según configuración</li>
+<li>Ordenamiento típico por fecha de creación o fecha de cita</li>
+</ul>
+<p>Valor para administración:</p>
+<ul>
+<li>Visibilidad completa de utilización de recursos</li>
+<li>Base para decisiones de optimización de horarios y ventanillas</li>
+<li>Facilita identificación de cuellos de botella</li>
+<li>Soporte para planificación de capacidad futura</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Estado_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Estado*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Estado" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Estado">
+  Estado
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L162"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Estado actual de la asignación horario-ventanilla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? Estado { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd><p>true si está activa, false si está inactiva, null para estados indefinidos</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Estado_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este campo controla la disponibilidad operativa de la asignación.</p>
+<p>Estados operativos:</p>
+<ul>
+<li>true (Activo): La asignación está operativa y puede recibir nuevas citas</li>
+<li>false (Inactivo): Asignación deshabilitada temporalmente por mantenimiento u otras razones</li>
+<li>null: Estado indefinido o en transición (poco común en operación normal)</li>
+</ul>
+<p>Impacto en disponibilidad:</p>
+<ul>
+<li>Solo asignaciones con Estado = true se consideran en cálculos de disponibilidad</li>
+<li>DisponibilidadHorarioService filtra por Estado activo al calcular ventanillas libres</li>
+<li>CitaCompletaService valida estado antes de usar asignaciones existentes</li>
+<li>Cambios de estado afectan inmediatamente la capacidad calculada del sistema</li>
+</ul>
+<p>Casos de uso para control de estado:</p>
+<ul>
+<li>Mantenimiento: Deshabilitar ventanillas específicas sin eliminar configuración</li>
+<li>Gestión de recursos: Ajustar capacidad dinámicamente según disponibilidad de personal</li>
+<li>Operaciones especiales: Reservar combinaciones para eventos o situaciones especiales</li>
+<li>Auditoría: Mantener historial de asignaciones sin afectar operación actual</li>
+</ul>
+<p>Consideraciones administrativas:</p>
+<ul>
+<li>Estado false preserva historial pero impide nuevas asignaciones</li>
+<li>Cambios de estado requieren coordinación con personal operativo</li>
+<li>Estados temporales permiten flexibilidad operativa sin reestructuración</li>
+<li>Facilita gestión granular de excepciones y situaciones especiales</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_FechaAsignacion_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.FechaAsignacion*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_FechaAsignacion" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.FechaAsignacion">
+  FechaAsignacion
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fecha y hora cuando se creó esta asignación en el sistema.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime? FechaAsignacion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd><p>Timestamp de creación de la asignación, o null si no se registró</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_FechaAsignacion_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Campo de auditoría que registra cuándo se estableció la asignación.</p>
+<p>Propósitos de auditoría:</p>
+<ul>
+<li>Rastrear cuándo se configuraron asignaciones específicas</li>
+<li>Análisis temporal de crecimiento y configuración del sistema</li>
+<li>Historial de cambios en la estructura de horarios y ventanillas</li>
+<li>Base para reportes de evolución del sistema</li>
+</ul>
+<p>Configuración automática:</p>
+<ul>
+<li>Se establece como DateTime.Now al crear nuevas asignaciones vía AutoMapper</li>
+<li>Inmutable después de la creación inicial</li>
+<li>Puede ser null en asignaciones migradas o importadas sin timestamp</li>
+<li>Usado para ordenamiento cronológico de asignaciones</li>
+</ul>
+<p>Usos analíticos:</p>
+<ul>
+<li>Identificar períodos de configuración intensa</li>
+<li>Correlacionar asignaciones con eventos del sistema</li>
+<li>Análisis de patrones temporales en configuración de recursos</li>
+<li>Soporte para investigación de problemas históricos</li>
+</ul>
+<p>Consideraciones operativas:</p>
+<ul>
+<li>No afecta la funcionalidad operativa de la asignación</li>
+<li>Información valiosa para administración y mantenimiento</li>
+<li>Facilita trazabilidad de cambios en configuración</li>
+<li>Soporte para auditorías y compliance organizacional</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Horario_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Horario*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Horario" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Horario">
+  Horario
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L229"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Información básica del horario asociado a esta asignación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HorarioSimpleReadDto? Horario { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto.html">HorarioSimpleReadDto</a></dt>
+    <dd><p>Datos del horario incluyendo fecha, hora inicio y hora fin, o null si no está cargado</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Horario_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Esta navegación proporciona contexto temporal de la asignación.</p>
+<p>Información incluida via HorarioSimpleReadDto:</p>
+<ul>
+<li>Id: Identificador único del horario</li>
+<li>Fecha: Día específico del horario (DateOnly)</li>
+<li>HoraInicio: Hora de inicio del bloque (TimeOnly)</li>
+<li>HoraFin: Hora de finalización del bloque (TimeOnly)</li>
+</ul>
+<p>Ventajas de la navegación simple:</p>
+<ul>
+<li>Información temporal suficiente sin sobrecarga de datos</li>
+<li>Optimizada para rendimiento al evitar navegaciones complejas</li>
+<li>Facilita presentación de datos en interfaces de usuario</li>
+<li>Proporciona contexto completo para identificación temporal</li>
+</ul>
+<p>Uso en presentación:</p>
+<ul>
+<li>Mostrar fecha y horarios en listados administrativos</li>
+<li>Facilitar identificación temporal de asignaciones</li>
+<li>Proporcionar contexto para análisis de utilización</li>
+<li>Base para agrupación y filtrado por criterios temporales</li>
+</ul>
+<p>Configuración en AutoMapper:</p>
+<ul>
+<li>Se mapea desde IdHorarioNavigation de la entidad HorarioVentanilla</li>
+<li>Carga automática con eager loading cuando se especifica</li>
+<li>Puede ser null si no se incluye en la consulta o si el horario fue eliminado</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Id_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Id*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Id" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Id">
+  Id
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador único de la asignación horario-ventanilla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Id { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>ID auto-generado por la base de datos al crear la asignación</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Id_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este ID se utiliza como:</p>
+<ul>
+<li>Clave primaria única para identificar la asignación específica</li>
+<li>Foreign key en la tabla Citas para referenciar la combinación horario-ventanilla</li>
+<li>Identificador para operaciones CRUD sobre asignaciones específicas</li>
+<li>Clave para auditoría y trazabilidad de cambios en asignaciones</li>
+</ul>
+<p>Características técnicas:</p>
+<ul>
+<li>Auto-generado por la base de datos (Identity)</li>
+<li>Único e inmutable después de la creación</li>
+<li>Usado como IdHorarioVentanilla en CitaReadDto para establecer la relación</li>
+<li>Facilita consultas específicas sobre asignaciones individuales</li>
+</ul>
+<p>Uso en relaciones:</p>
+<ul>
+<li>Las citas referencian este ID para indicar dónde y cuándo ocurrirán</li>
+<li>Permite navegación inversa desde citas hacia información de horario y ventanilla</li>
+<li>Base para consultas de utilización y análisis de capacidad</li>
+<li>Clave para operaciones de mantenimiento y actualización de asignaciones</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdHorario_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.IdHorario*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdHorario" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.IdHorario">
+  IdHorario
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador del horario asociado a esta asignación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int IdHorario { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>ID del horario que forma parte de la relación</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdHorario_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este campo mantiene la referencia directa al horario específico.</p>
+<p>Propósitos de la referencia:</p>
+<ul>
+<li>Establecer la relación con la entidad Horario</li>
+<li>Facilitar consultas y joins cuando se necesite información del horario</li>
+<li>Permitir filtrado de asignaciones por horario específico</li>
+<li>Base para validaciones de integridad referencial</li>
+</ul>
+<p>Uso en consultas:</p>
+<ul>
+<li>Filtrar asignaciones por fecha específica usando horarios</li>
+<li>Agrupar asignaciones por horario para análisis de capacidad</li>
+<li>Validar consistencia entre navegación y foreign key</li>
+<li>Optimizar consultas que solo necesitan el ID sin cargar navegación completa</li>
+</ul>
+<p>Relación con navegación:</p>
+<ul>
+<li>Corresponde al ID de la navegación Horario (HorarioSimpleReadDto)</li>
+<li>Permite acceso directo al ID cuando la navegación no está cargada</li>
+<li>Usado para verificar coherencia de datos en validaciones</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdVentanilla_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.IdVentanilla*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdVentanilla" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.IdVentanilla">
+  IdVentanilla
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador de la ventanilla asociada a esta asignación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int IdVentanilla { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>ID de la ventanilla que forma parte de la relación</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdVentanilla_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este campo mantiene la referencia directa a la ventanilla específica.</p>
+<p>Propósitos de identificación:</p>
+<ul>
+<li>Establecer la relación con la entidad Ventanilla</li>
+<li>Facilitar consultas de asignaciones por ventanilla específica</li>
+<li>Permitir análisis de utilización por ventanilla individual</li>
+<li>Base para balanceamiento de carga entre ventanillas</li>
+</ul>
+<p>Uso en análisis:</p>
+<ul>
+<li>Calcular utilización promedio por ventanilla</li>
+<li>Identificar ventanillas con mayor o menor demanda</li>
+<li>Filtrar asignaciones para mantenimiento de ventanillas específicas</li>
+<li>Generar reportes de eficiencia por recurso físico</li>
+</ul>
+<p>Relación con navegación:</p>
+<ul>
+<li>Corresponde al ID de la navegación Ventanilla (VentanillaSimpleReadDto)</li>
+<li>Permite consultas optimizadas cuando solo se necesita el ID</li>
+<li>Usado para validaciones de consistencia de datos</li>
+<li>Facilita operaciones que requieren identificación rápida de ventanilla</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Ventanilla_" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Ventanilla*"></a>
+
+  <h3 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Ventanilla" data-uid="CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.Ventanilla">
+  Ventanilla
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L262"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Información básica de la ventanilla asociada a esta asignación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VentanillaSimpleReadDto? Ventanilla { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.html">VentanillaSimpleReadDto</a></dt>
+    <dd><p>Datos de la ventanilla incluyendo número y vendedor, o null si no está cargado</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Ventanilla_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Esta navegación proporciona contexto del recurso físico de la asignación.</p>
+<p>Información incluida via VentanillaSimpleReadDto:</p>
+<ul>
+<li>Id: Identificador único de la ventanilla</li>
+<li>Numero: Número identificativo de la ventanilla</li>
+<li>Estado: Estado operativo de la ventanilla</li>
+<li>Información del vendedor asignado (si está incluida)</li>
+</ul>
+<p>Ventajas de la navegación simple:</p>
+<ul>
+<li>Información esencial sin complejidad innecesaria</li>
+<li>Optimizada para consultas frecuentes de administración</li>
+<li>Facilita identificación rápida del recurso físico</li>
+<li>Proporciona contexto suficiente para operaciones normales</li>
+</ul>
+<p>Uso en operaciones:</p>
+<ul>
+<li>Identificar dónde físicamente ocurrirán las citas</li>
+<li>Mostrar información del vendedor responsable</li>
+<li>Facilitar coordinación de recursos y personal</li>
+<li>Base para análisis de eficiencia por ventanilla</li>
+</ul>
+<p>Configuración en AutoMapper:</p>
+<ul>
+<li>Se mapea desde IdVentanillaNavigation de la entidad HorarioVentanilla</li>
+<li>Incluye información del vendedor si está configurada la navegación anidada</li>
+<li>Puede ser null si no se carga o si la ventanilla fue desactivada</li>
+<li>Optimizada para casos de uso administrativos comunes</li>
+</ul>
+</div>
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L52" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

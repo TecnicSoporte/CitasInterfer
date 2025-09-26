@@ -14,17 +14,77 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace CitasCoperex.Services.CitaServices
 {
+    /// <summary>
+    /// Servicio que gestiona la creación completa de citas en el sistema, encapsulando todo el flujo
+    /// desde la validación inicial hasta la notificación final.
+    /// </summary>
+    /// <remarks>
+    /// Este servicio centraliza la lógica compleja de creación de citas que involucra:
+    /// - Validación de restricciones temporales (24 horas entre citas)
+    /// - Verificación de disponibilidad de horarios y ventanillas
+    /// - Asignación automática y aleatoria de ventanillas
+    /// - Creación transaccional de entidades relacionadas (Cliente, Cita, HorarioVentanilla)
+    /// - Generación de formularios con tokens únicos
+    /// - Envío de notificaciones por correo al cliente y vendedor
+    /// - Actualización de disponibilidad en tiempo real
+    ///
+    /// Patrones implementados:
+    /// - Dependency Injection para desacoplamiento
+    /// - Unit of Work mediante transacciones de Entity Framework
+    /// - Service Layer para encapsular lógica de negocio
+    /// </remarks>
     public class CitaCompletaService : ICitaCompletaService
     {
+        /// <summary>
+        /// Contexto de Entity Framework para acceso a datos.
+        /// </summary>
         private readonly CitasCoperexContext _context;
+
+        /// <summary>
+        /// AutoMapper para conversión entre DTOs y entidades.
+        /// </summary>
         private readonly IMapper _mapper;
+
+        /// <summary>
+        /// Servicio para gestión de disponibilidad de horarios y ventanillas.
+        /// </summary>
         private readonly IDisponibilidadHorarioService _disponibilidadHorarioService;
+
+        /// <summary>
+        /// Servicio para notificaciones de cambios de disponibilidad.
+        /// </summary>
         private readonly IDisponibilidadNotificationService _notificationService;
+
+        /// <summary>
+        /// Servicio para generación de formularios con tokens únicos.
+        /// </summary>
         private IFormularioGeneradoService _formularioService;
+
+        /// <summary>
+        /// Servicio para envío de correos electrónicos.
+        /// </summary>
         private readonly IEmailService _emailService;
+
+        /// <summary>
+        /// Información del entorno de hosting.
+        /// </summary>
         private readonly IWebHostEnvironment webHostEnvironment;
+
+        /// <summary>
+        /// Generador de números aleatorios para asignación equitativa de ventanillas.
+        /// </summary>
         private static readonly Random _random = new Random();
 
+        /// <summary>
+        /// Inicializa una nueva instancia del servicio CitaCompletaService.
+        /// </summary>
+        /// <param name="context">Contexto de Entity Framework</param>
+        /// <param name="mapper">AutoMapper para conversiones</param>
+        /// <param name="disponibilidadService">Servicio de disponibilidad de horarios</param>
+        /// <param name="notificationService">Servicio de notificaciones</param>
+        /// <param name="formularioService">Servicio de generación de formularios</param>
+        /// <param name="emailService">Servicio de correo electrónico</param>
+        /// <param name="webHostEnvironment">Entorno de hosting</param>
         public CitaCompletaService(
      CitasCoperexContext context,
      IMapper mapper,
@@ -43,6 +103,34 @@ namespace CitasCoperex.Services.CitaServices
             this.webHostEnvironment = webHostEnvironment;
         }
 
+        /// <summary>
+        /// Crea una cita completa de manera transaccional, incluyendo cliente, cita, formulario y notificaciones.
+        /// </summary>
+        /// <param name="citaDto">DTO con todos los datos necesarios para crear la cita completa</param>
+        /// <returns>CitaReadDto con la información completa de la cita creada</returns>
+        /// <exception cref="InvalidOperationException">
+        /// Se lanza cuando:
+        /// - El cliente debe esperar 24 horas desde su última cita
+        /// - No hay ventanillas disponibles para el horario seleccionado
+        /// - No se encuentra la ventanilla asignada
+        /// </exception>
+        /// <remarks>
+        /// Flujo de ejecución:
+        /// 1. Inicia transacción de base de datos
+        /// 2. Valida restricción temporal de 24 horas
+        /// 3. Verifica disponibilidad de ventanillas
+        /// 4. Asigna ventanilla aleatoriamente
+        /// 5. Crea/encuentra relación HorarioVentanilla
+        /// 6. Registra nuevo cliente
+        /// 7. Crea la cita asociada
+        /// 8. Genera formulario con token (válido 30 días) (TODO: implementar expiración)
+        /// 9. Confirma transacción
+        /// 10. Envía correos al cliente y vendedor
+        /// 11. Notifica cambios de disponibilidad
+        /// 12. Retorna cita creada con navegaciones completas
+        ///
+        /// En caso de error, se realiza rollback automático de la transacción.
+        /// </remarks>
         public async Task<CitaReadDto> CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
         {
             using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
@@ -52,7 +140,7 @@ namespace CitasCoperex.Services.CitaServices
                 // Validar que el cliente pueda crear una nueva cita (24 horas de espera)
                 if (!await PuedeCrearNuevaCitaAsync(citaDto.Cui!))
                 {
-                    throw new InvalidOperationException("Estimado usuario debe esperar al menos 24 horas desde la generación de su última cita para generar una nueva cita.");
+                    throw new InvalidOperationException("Estimado usuario, debe esperar al menos 24 horas desde la generación de su última cita para generar una nueva cita.");
                 }
                 // Verificar disponibilidad de horarios y ventanillas
                 if (!await _disponibilidadHorarioService.TieneVentanillasDisponiblesAsync(citaDto.IdHorario))
@@ -170,7 +258,8 @@ namespace CitasCoperex.Services.CitaServices
                         horarioInfo.HoraInicio.ToTimeSpan(),
                         horarioInfo.HoraFin.ToTimeSpan(),
                         numeroVentanilla,
-                        citaDto.Observaciones
+                        citaDto.Observaciones,
+                        cita.Id
                     );
 
                     if (!emailVendedorEnviado)
@@ -215,6 +304,22 @@ namespace CitasCoperex.Services.CitaServices
             }
         }
 
+        /// <summary>
+        /// Asigna aleatoriamente una ventanilla disponible para un horario específico.
+        /// </summary>
+        /// <param name="idHorario">Identificador del horario para el cual asignar ventanilla</param>
+        /// <returns>Número de la ventanilla asignada</returns>
+        /// <exception cref="InvalidOperationException">Se lanza cuando no hay ventanillas disponibles</exception>
+        /// <remarks>
+        /// Lógica de asignación:
+        /// 1. Obtiene horarios disponibles para la fecha del horario especificado
+        /// 2. Filtra el horario específico y sus ventanillas libres
+        /// 3. Selecciona aleatoriamente una ventanilla de las disponibles usando Random
+        /// 4. Retorna el número de ventanilla para asignación
+        ///
+        /// La asignación aleatoria garantiza distribución equitativa de la carga de trabajo
+        /// entre las diferentes ventanillas disponibles.
+        /// </remarks>
         public async Task<int> AsignarVentanillaAleatoria(int idHorario)
         {
             List<HorarioDisponibleDto>? horarios = await _disponibilidadHorarioService.GetHorariosDisponiblesPorFechaAsync(
@@ -231,6 +336,24 @@ namespace CitasCoperex.Services.CitaServices
             return horarioDisponible.VentanillasLibres[indiceAleatorio];
         }
 
+        /// <summary>
+        /// Valida si un cliente puede crear una nueva cita basado en la restricción temporal de 24 horas.
+        /// </summary>
+        /// <param name="cui">Código Único de Identificación del cliente</param>
+        /// <returns>
+        /// true si puede crear una nueva cita (sin citas anteriores o han pasado 24+ horas);
+        /// false si debe esperar más tiempo
+        /// </returns>
+        /// <remarks>
+        /// Regla de negocio implementada:
+        /// - Un cliente identificado por CUI solo puede generar una cita cada 24 horas
+        /// - Se busca la cita más reciente del cliente por CUI
+        /// - Si no tiene citas anteriores, se permite crear nueva cita
+        /// - Si tiene citas anteriores, se calcula la diferencia de tiempo desde la última
+        /// - Se permite nueva cita solo si han transcurrido al menos 24 horas (1440 minutos)
+        ///
+        /// Esta restricción previene el abuso del sistema y garantiza disponibilidad equitativa.
+        /// </remarks>
         public async Task<bool> PuedeCrearNuevaCitaAsync(string cui)
         {
             // Buscar la cita más reciente del cliente por CUI

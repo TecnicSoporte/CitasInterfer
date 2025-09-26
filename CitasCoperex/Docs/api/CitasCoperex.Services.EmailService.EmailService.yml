@@ -1,0 +1,1086 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.EmailService.EmailService
+  commentId: T:CitasCoperex.Services.EmailService.EmailService
+  id: EmailService
+  parent: CitasCoperex.Services.EmailService
+  children:
+  - CitasCoperex.Services.EmailService.EmailService.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService})
+  - CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  - CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: EmailService
+  nameWithType: EmailService
+  fullName: CitasCoperex.Services.EmailService.EmailService
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/EmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EmailService
+    path: ../Services/EmailService/EmailService.cs
+    startLine: 6
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  syntax:
+    content: 'public class EmailService : IEmailService'
+    content.vb: Public Class EmailService Implements IEmailService
+  inheritance:
+  - System.Object
+  implements:
+  - CitasCoperex.Services.EmailService.IEmailService
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.Services.EmailService.EmailService.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService})
+  commentId: M:CitasCoperex.Services.EmailService.EmailService.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService})
+  id: '#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService})'
+  parent: CitasCoperex.Services.EmailService.EmailService
+  langs:
+  - csharp
+  - vb
+  name: EmailService(IConfiguration, IWebHostEnvironment, ILogger<EmailService>)
+  nameWithType: EmailService.EmailService(IConfiguration, IWebHostEnvironment, ILogger<EmailService>)
+  fullName: CitasCoperex.Services.EmailService.EmailService.EmailService(Microsoft.Extensions.Configuration.IConfiguration, Microsoft.AspNetCore.Hosting.IWebHostEnvironment, Microsoft.Extensions.Logging.ILogger<CitasCoperex.Services.EmailService.EmailService>)
+  type: Constructor
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/EmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: .ctor
+    path: ../Services/EmailService/EmailService.cs
+    startLine: 12
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  syntax:
+    content: public EmailService(IConfiguration configuration, IWebHostEnvironment hostEnvironment, ILogger<EmailService> logger)
+    parameters:
+    - id: configuration
+      type: Microsoft.Extensions.Configuration.IConfiguration
+    - id: hostEnvironment
+      type: Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+    - id: logger
+      type: Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService}
+    content.vb: Public Sub New(configuration As IConfiguration, hostEnvironment As IWebHostEnvironment, logger As ILogger(Of EmailService))
+  overload: CitasCoperex.Services.EmailService.EmailService.#ctor*
+  nameWithType.vb: EmailService.New(IConfiguration, IWebHostEnvironment, ILogger(Of EmailService))
+  fullName.vb: CitasCoperex.Services.EmailService.EmailService.New(Microsoft.Extensions.Configuration.IConfiguration, Microsoft.AspNetCore.Hosting.IWebHostEnvironment, Microsoft.Extensions.Logging.ILogger(Of CitasCoperex.Services.EmailService.EmailService))
+  name.vb: New(IConfiguration, IWebHostEnvironment, ILogger(Of EmailService))
+- uid: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  commentId: M:CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  id: EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  parent: CitasCoperex.Services.EmailService.EmailService
+  langs:
+  - csharp
+  - vb
+  name: EnviarCorreoCitaGeneradaAsync(string, string, Guid, DateTime, TimeSpan, TimeSpan, int)
+  nameWithType: EmailService.EnviarCorreoCitaGeneradaAsync(string, string, Guid, DateTime, TimeSpan, TimeSpan, int)
+  fullName: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync(string, string, System.Guid, System.DateTime, System.TimeSpan, System.TimeSpan, int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/EmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EnviarCorreoCitaGeneradaAsync
+    path: ../Services/EmailService/EmailService.cs
+    startLine: 19
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  example: []
+  syntax:
+    content: public Task<bool> EnviarCorreoCitaGeneradaAsync(string emailCliente, string nombreCliente, Guid tokenFormulario, DateTime fechaCita, TimeSpan horaInicio, TimeSpan horaFin, int numeroVentanilla)
+    parameters:
+    - id: emailCliente
+      type: System.String
+    - id: nombreCliente
+      type: System.String
+    - id: tokenFormulario
+      type: System.Guid
+    - id: fechaCita
+      type: System.DateTime
+    - id: horaInicio
+      type: System.TimeSpan
+    - id: horaFin
+      type: System.TimeSpan
+    - id: numeroVentanilla
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+    content.vb: Public Function EnviarCorreoCitaGeneradaAsync(emailCliente As String, nombreCliente As String, tokenFormulario As Guid, fechaCita As Date, horaInicio As TimeSpan, horaFin As TimeSpan, numeroVentanilla As Integer) As Task(Of Boolean)
+  overload: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync*
+  implements:
+  - CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  nameWithType.vb: EmailService.EnviarCorreoCitaGeneradaAsync(String, String, Guid, Date, TimeSpan, TimeSpan, Integer)
+  fullName.vb: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync(String, String, System.Guid, Date, System.TimeSpan, System.TimeSpan, Integer)
+  name.vb: EnviarCorreoCitaGeneradaAsync(String, String, Guid, Date, TimeSpan, TimeSpan, Integer)
+- uid: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  commentId: M:CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  id: EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  parent: CitasCoperex.Services.EmailService.EmailService
+  langs:
+  - csharp
+  - vb
+  name: EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, DateTime, TimeSpan, TimeSpan, int, string, int)
+  nameWithType: EmailService.EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, DateTime, TimeSpan, TimeSpan, int, string, int)
+  fullName: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, System.DateTime, System.TimeSpan, System.TimeSpan, int, string, int)
+  type: Method
+  source:
+    remote:
+      path: CitasCoperex/Services/EmailService/EmailService.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EnviarCorreoNotificacionVendedorAsync
+    path: ../Services/EmailService/EmailService.cs
+    startLine: 119
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.Services.EmailService
+  example: []
+  syntax:
+    content: public Task<bool> EnviarCorreoNotificacionVendedorAsync(string emailVendedor, string nombreVendedor, string nombreCliente, string telefonoCliente, string emailCliente, string cui, DateTime fechaCita, TimeSpan horaInicio, TimeSpan horaFin, int numeroVentanilla, string observaciones, int numeroCita)
+    parameters:
+    - id: emailVendedor
+      type: System.String
+    - id: nombreVendedor
+      type: System.String
+    - id: nombreCliente
+      type: System.String
+    - id: telefonoCliente
+      type: System.String
+    - id: emailCliente
+      type: System.String
+    - id: cui
+      type: System.String
+    - id: fechaCita
+      type: System.DateTime
+    - id: horaInicio
+      type: System.TimeSpan
+    - id: horaFin
+      type: System.TimeSpan
+    - id: numeroVentanilla
+      type: System.Int32
+    - id: observaciones
+      type: System.String
+    - id: numeroCita
+      type: System.Int32
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+    content.vb: Public Function EnviarCorreoNotificacionVendedorAsync(emailVendedor As String, nombreVendedor As String, nombreCliente As String, telefonoCliente As String, emailCliente As String, cui As String, fechaCita As Date, horaInicio As TimeSpan, horaFin As TimeSpan, numeroVentanilla As Integer, observaciones As String, numeroCita As Integer) As Task(Of Boolean)
+  overload: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync*
+  implements:
+  - CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  nameWithType.vb: EmailService.EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, TimeSpan, TimeSpan, Integer, String, Integer)
+  fullName.vb: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, System.TimeSpan, System.TimeSpan, Integer, String, Integer)
+  name.vb: EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, TimeSpan, TimeSpan, Integer, String, Integer)
+references:
+- uid: CitasCoperex.Services.EmailService
+  commentId: N:CitasCoperex.Services.EmailService
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.EmailService
+  nameWithType: CitasCoperex.Services.EmailService
+  fullName: CitasCoperex.Services.EmailService
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: CitasCoperex.Services.EmailService.IEmailService
+  commentId: T:CitasCoperex.Services.EmailService.IEmailService
+  parent: CitasCoperex.Services.EmailService
+  href: CitasCoperex.Services.EmailService.IEmailService.html
+  name: IEmailService
+  nameWithType: IEmailService
+  fullName: CitasCoperex.Services.EmailService.IEmailService
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.Services.EmailService.EmailService.#ctor*
+  commentId: Overload:CitasCoperex.Services.EmailService.EmailService.#ctor
+  href: CitasCoperex.Services.EmailService.EmailService.html#CitasCoperex_Services_EmailService_EmailService__ctor_Microsoft_Extensions_Configuration_IConfiguration_Microsoft_AspNetCore_Hosting_IWebHostEnvironment_Microsoft_Extensions_Logging_ILogger_CitasCoperex_Services_EmailService_EmailService__
+  name: EmailService
+  nameWithType: EmailService.EmailService
+  fullName: CitasCoperex.Services.EmailService.EmailService.EmailService
+  nameWithType.vb: EmailService.New
+  fullName.vb: CitasCoperex.Services.EmailService.EmailService.New
+  name.vb: New
+- uid: Microsoft.Extensions.Configuration.IConfiguration
+  commentId: T:Microsoft.Extensions.Configuration.IConfiguration
+  parent: Microsoft.Extensions.Configuration
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration
+  name: IConfiguration
+  nameWithType: IConfiguration
+  fullName: Microsoft.Extensions.Configuration.IConfiguration
+- uid: Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+  commentId: T:Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+  parent: Microsoft.AspNetCore.Hosting
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting.iwebhostenvironment
+  name: IWebHostEnvironment
+  nameWithType: IWebHostEnvironment
+  fullName: Microsoft.AspNetCore.Hosting.IWebHostEnvironment
+- uid: Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService}
+  commentId: T:Microsoft.Extensions.Logging.ILogger{CitasCoperex.Services.EmailService.EmailService}
+  parent: Microsoft.Extensions.Logging
+  definition: Microsoft.Extensions.Logging.ILogger`1
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  name: ILogger<EmailService>
+  nameWithType: ILogger<EmailService>
+  fullName: Microsoft.Extensions.Logging.ILogger<CitasCoperex.Services.EmailService.EmailService>
+  nameWithType.vb: ILogger(Of EmailService)
+  fullName.vb: Microsoft.Extensions.Logging.ILogger(Of CitasCoperex.Services.EmailService.EmailService)
+  name.vb: ILogger(Of EmailService)
+  spec.csharp:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: <
+  - uid: CitasCoperex.Services.EmailService.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.EmailService.html
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CitasCoperex.Services.EmailService.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.EmailService.html
+  - name: )
+- uid: Microsoft.Extensions.Configuration
+  commentId: N:Microsoft.Extensions.Configuration
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Extensions.Configuration
+  nameWithType: Microsoft.Extensions.Configuration
+  fullName: Microsoft.Extensions.Configuration
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Configuration
+    name: Configuration
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Configuration
+    name: Configuration
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration
+- uid: Microsoft.AspNetCore.Hosting
+  commentId: N:Microsoft.AspNetCore.Hosting
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.Hosting
+  nameWithType: Microsoft.AspNetCore.Hosting
+  fullName: Microsoft.AspNetCore.Hosting
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Hosting
+    name: Hosting
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Hosting
+    name: Hosting
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.hosting
+- uid: Microsoft.Extensions.Logging.ILogger`1
+  commentId: T:Microsoft.Extensions.Logging.ILogger`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  name: ILogger<TCategoryName>
+  nameWithType: ILogger<TCategoryName>
+  fullName: Microsoft.Extensions.Logging.ILogger<TCategoryName>
+  nameWithType.vb: ILogger(Of TCategoryName)
+  fullName.vb: Microsoft.Extensions.Logging.ILogger(Of TCategoryName)
+  name.vb: ILogger(Of TCategoryName)
+  spec.csharp:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: <
+  - name: TCategoryName
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TCategoryName
+  - name: )
+- uid: Microsoft.Extensions.Logging
+  commentId: N:Microsoft.Extensions.Logging
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Extensions.Logging
+  nameWithType: Microsoft.Extensions.Logging
+  fullName: Microsoft.Extensions.Logging
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Logging
+    name: Logging
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Logging
+    name: Logging
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging
+- uid: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync*
+  commentId: Overload:CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync
+  href: CitasCoperex.Services.EmailService.EmailService.html#CitasCoperex_Services_EmailService_EmailService_EnviarCorreoCitaGeneradaAsync_System_String_System_String_System_Guid_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_
+  name: EnviarCorreoCitaGeneradaAsync
+  nameWithType: EmailService.EnviarCorreoCitaGeneradaAsync
+  fullName: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoCitaGeneradaAsync
+- uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  commentId: M:CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+  parent: CitasCoperex.Services.EmailService.IEmailService
+  isExternal: true
+  href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoCitaGeneradaAsync_System_String_System_String_System_Guid_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_
+  name: EnviarCorreoCitaGeneradaAsync(string, string, Guid, DateTime, TimeSpan, TimeSpan, int)
+  nameWithType: IEmailService.EnviarCorreoCitaGeneradaAsync(string, string, Guid, DateTime, TimeSpan, TimeSpan, int)
+  fullName: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(string, string, System.Guid, System.DateTime, System.TimeSpan, System.TimeSpan, int)
+  nameWithType.vb: IEmailService.EnviarCorreoCitaGeneradaAsync(String, String, Guid, Date, TimeSpan, TimeSpan, Integer)
+  fullName.vb: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(String, String, System.Guid, Date, System.TimeSpan, System.TimeSpan, Integer)
+  name.vb: EnviarCorreoCitaGeneradaAsync(String, String, Guid, Date, TimeSpan, TimeSpan, Integer)
+  spec.csharp:
+  - uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+    name: EnviarCorreoCitaGeneradaAsync
+    href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoCitaGeneradaAsync_System_String_System_String_System_Guid_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Guid
+    name: Guid
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.guid
+  - name: ','
+  - name: " "
+  - uid: System.DateTime
+    name: DateTime
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoCitaGeneradaAsync(System.String,System.String,System.Guid,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32)
+    name: EnviarCorreoCitaGeneradaAsync
+    href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoCitaGeneradaAsync_System_String_System_String_System_Guid_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Guid
+    name: Guid
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.guid
+  - name: ','
+  - name: " "
+  - uid: System.DateTime
+    name: Date
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Guid
+  commentId: T:System.Guid
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.guid
+  name: Guid
+  nameWithType: Guid
+  fullName: System.Guid
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync*
+  commentId: Overload:CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync
+  href: CitasCoperex.Services.EmailService.EmailService.html#CitasCoperex_Services_EmailService_EmailService_EnviarCorreoNotificacionVendedorAsync_System_String_System_String_System_String_System_String_System_String_System_String_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_System_String_System_Int32_
+  name: EnviarCorreoNotificacionVendedorAsync
+  nameWithType: EmailService.EnviarCorreoNotificacionVendedorAsync
+  fullName: CitasCoperex.Services.EmailService.EmailService.EnviarCorreoNotificacionVendedorAsync
+- uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  commentId: M:CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+  parent: CitasCoperex.Services.EmailService.IEmailService
+  isExternal: true
+  href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoNotificacionVendedorAsync_System_String_System_String_System_String_System_String_System_String_System_String_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_System_String_System_Int32_
+  name: EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, DateTime, TimeSpan, TimeSpan, int, string, int)
+  nameWithType: IEmailService.EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, DateTime, TimeSpan, TimeSpan, int, string, int)
+  fullName: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(string, string, string, string, string, string, System.DateTime, System.TimeSpan, System.TimeSpan, int, string, int)
+  nameWithType.vb: IEmailService.EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, TimeSpan, TimeSpan, Integer, String, Integer)
+  fullName.vb: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, System.TimeSpan, System.TimeSpan, Integer, String, Integer)
+  name.vb: EnviarCorreoNotificacionVendedorAsync(String, String, String, String, String, String, Date, TimeSpan, TimeSpan, Integer, String, Integer)
+  spec.csharp:
+  - uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+    name: EnviarCorreoNotificacionVendedorAsync
+    href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoNotificacionVendedorAsync_System_String_System_String_System_String_System_String_System_String_System_String_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_System_String_System_Int32_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.DateTime
+    name: DateTime
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: CitasCoperex.Services.EmailService.IEmailService.EnviarCorreoNotificacionVendedorAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.TimeSpan,System.TimeSpan,System.Int32,System.String,System.Int32)
+    name: EnviarCorreoNotificacionVendedorAsync
+    href: CitasCoperex.Services.EmailService.IEmailService.html#CitasCoperex_Services_EmailService_IEmailService_EnviarCorreoNotificacionVendedorAsync_System_String_System_String_System_String_System_String_System_String_System_String_System_DateTime_System_TimeSpan_System_TimeSpan_System_Int32_System_String_System_Int32_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.DateTime
+    name: Date
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.TimeSpan
+    name: TimeSpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.timespan
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )

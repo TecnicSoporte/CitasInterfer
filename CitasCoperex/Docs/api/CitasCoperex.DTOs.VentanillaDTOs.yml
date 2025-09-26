@@ -1,0 +1,54 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.VentanillaDTOs
+  commentId: N:CitasCoperex.DTOs.VentanillaDTOs
+  id: CitasCoperex.DTOs.VentanillaDTOs
+  children:
+  - CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.DTOs.VentanillaDTOs
+  nameWithType: CitasCoperex.DTOs.VentanillaDTOs
+  fullName: CitasCoperex.DTOs.VentanillaDTOs
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto
+  commentId: T:CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto
+  parent: CitasCoperex.DTOs.VentanillaDTOs
+  href: CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.html
+  name: VentanillaSimpleReadDto
+  nameWithType: VentanillaSimpleReadDto
+  fullName: CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto
+- uid: CitasCoperex.DTOs.VentanillaDTOs
+  commentId: N:CitasCoperex.DTOs.VentanillaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.VentanillaDTOs
+  nameWithType: CitasCoperex.DTOs.VentanillaDTOs
+  fullName: CitasCoperex.DTOs.VentanillaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.VentanillaDTOs
+    name: VentanillaDTOs
+    href: CitasCoperex.DTOs.VentanillaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.VentanillaDTOs
+    name: VentanillaDTOs
+    href: CitasCoperex.DTOs.VentanillaDTOs.html

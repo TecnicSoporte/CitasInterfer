@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.ClientesDTOs
+  commentId: N:CitasCoperex.DTOs.ClientesDTOs
+  id: CitasCoperex.DTOs.ClientesDTOs
+  children:
+  - CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto
+  - CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.DTOs.ClientesDTOs
+  nameWithType: CitasCoperex.DTOs.ClientesDTOs
+  fullName: CitasCoperex.DTOs.ClientesDTOs
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto
+  commentId: T:CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto
+  href: CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto.html
+  name: ClienteCreateDto
+  nameWithType: ClienteCreateDto
+  fullName: CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto
+- uid: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+  commentId: T:CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+  parent: CitasCoperex.DTOs.ClientesDTOs
+  href: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto.html
+  name: ClienteReadDto
+  nameWithType: ClienteReadDto
+  fullName: CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto
+- uid: CitasCoperex.DTOs.ClientesDTOs
+  commentId: N:CitasCoperex.DTOs.ClientesDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.ClientesDTOs
+  nameWithType: CitasCoperex.DTOs.ClientesDTOs
+  fullName: CitasCoperex.DTOs.ClientesDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.ClientesDTOs
+    name: ClientesDTOs
+    href: CitasCoperex.DTOs.ClientesDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.ClientesDTOs
+    name: ClientesDTOs
+    href: CitasCoperex.DTOs.ClientesDTOs.html

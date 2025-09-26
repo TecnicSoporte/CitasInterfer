@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Utilidades.Extensions
+  commentId: N:CitasCoperex.Utilidades.Extensions
+  id: CitasCoperex.Utilidades.Extensions
+  children:
+  - CitasCoperex.Utilidades.Extensions.CuiExtensions
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Utilidades.Extensions
+  nameWithType: CitasCoperex.Utilidades.Extensions
+  fullName: CitasCoperex.Utilidades.Extensions
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Utilidades.Extensions.CuiExtensions
+  commentId: T:CitasCoperex.Utilidades.Extensions.CuiExtensions
+  href: CitasCoperex.Utilidades.Extensions.CuiExtensions.html
+  name: CuiExtensions
+  nameWithType: CuiExtensions
+  fullName: CitasCoperex.Utilidades.Extensions.CuiExtensions

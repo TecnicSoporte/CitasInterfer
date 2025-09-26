@@ -1,0 +1,60 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Utilidades
+  commentId: N:CitasCoperex.Utilidades
+  id: CitasCoperex.Utilidades
+  children:
+  - CitasCoperex.Utilidades.CuiFormatoAttribute
+  - CitasCoperex.Utilidades.CuiRequeridoAttribute
+  - CitasCoperex.Utilidades.CuiSinGuionesAttribute
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Utilidades
+  nameWithType: CitasCoperex.Utilidades
+  fullName: CitasCoperex.Utilidades
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Utilidades.CuiFormatoAttribute
+  commentId: T:CitasCoperex.Utilidades.CuiFormatoAttribute
+  href: CitasCoperex.Utilidades.CuiFormatoAttribute.html
+  name: CuiFormatoAttribute
+  nameWithType: CuiFormatoAttribute
+  fullName: CitasCoperex.Utilidades.CuiFormatoAttribute
+- uid: CitasCoperex.Utilidades.CuiRequeridoAttribute
+  commentId: T:CitasCoperex.Utilidades.CuiRequeridoAttribute
+  href: CitasCoperex.Utilidades.CuiRequeridoAttribute.html
+  name: CuiRequeridoAttribute
+  nameWithType: CuiRequeridoAttribute
+  fullName: CitasCoperex.Utilidades.CuiRequeridoAttribute
+- uid: CitasCoperex.Utilidades.CuiSinGuionesAttribute
+  commentId: T:CitasCoperex.Utilidades.CuiSinGuionesAttribute
+  parent: CitasCoperex.Utilidades
+  href: CitasCoperex.Utilidades.CuiSinGuionesAttribute.html
+  name: CuiSinGuionesAttribute
+  nameWithType: CuiSinGuionesAttribute
+  fullName: CitasCoperex.Utilidades.CuiSinGuionesAttribute
+- uid: CitasCoperex.Utilidades
+  commentId: N:CitasCoperex.Utilidades
+  href: CitasCoperex.html
+  name: CitasCoperex.Utilidades
+  nameWithType: CitasCoperex.Utilidades
+  fullName: CitasCoperex.Utilidades
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Utilidades
+    name: Utilidades
+    href: CitasCoperex.Utilidades.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Utilidades
+    name: Utilidades
+    href: CitasCoperex.Utilidades.html

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Diagramas de Relaciones entre DTOs | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Diagramas de Relaciones entre DTOs | Documentacion ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/architecture/dto-relationships.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="diagramas-de-relaciones-entre-dtos">Diagramas de Relaciones entre DTOs</h1>
+
+<p>Esta página muestra las relaciones y dependencias entre los diferentes DTOs del sistema CitasCoperex.</p>
+<h2 id="-diagrama-general-de-relaciones">🏗️ Diagrama General de Relaciones</h2>
+<pre><code class="lang-mermaid">classDiagram
+    %% DTOs de Cita
+    class CitaCompletaCreateDto {
+        +int IdHorario
+        +string NombreCliente
+        +string TelefonoCliente
+        +string EmailCliente
+        +string ConfirmarEmailCliente
+        +string Cui
+        +string Observaciones
+    }
+
+    class CitaCreateDto {
+        +int IdHorarioVentanilla
+        +int IdCliente
+        +string Observaciones
+    }
+
+    class CitaReadDto {
+        +int Id
+        +int IdHorarioVentanilla
+        +int IdCliente
+        +DateTime FechaCreacion
+        +bool Estado
+        +string Observaciones
+        +HorarioVentanillaReadDto HorarioVentanilla
+        +ClienteReadDto Cliente
+    }
+
+    %% DTOs de Cliente
+    class ClienteCreateDto {
+        +string Nombre
+        +string Telefono
+        +string Email
+        +string Cui
+        +DateTime FechaRegistro
+        +bool Estado
+    }
+
+    class ClienteReadDto {
+        +int Id
+        +string Nombre
+        +string Telefono
+        +string Email
+        +string Cui
+        +DateTime FechaRegistro
+        +bool Estado
+    }
+
+    %% DTOs de HorarioVentanilla
+    class HorarioVentanillaReadDto {
+        +int Id
+        +int IdHorario
+        +int IdVentanilla
+        +bool Estado
+        +DateTime FechaAsignacion
+        +HorarioSimpleReadDto Horario
+        +VentanillaSimpleReadDto Ventanilla
+        +List~CitaReadDto~ Citas
+    }
+
+    class HorarioVentanillaCreateDto {
+        +int IdHorario
+        +int IdVentanilla
+        +bool Estado
+    }
+
+    %% DTOs de Horario
+    class HorarioSimpleReadDto {
+        +int Id
+        +DateOnly Fecha
+        +TimeOnly HoraInicio
+        +TimeOnly HoraFin
+    }
+
+    class HorarioDisponibleDto {
+        +int IdHorario
+        +DateOnly Fecha
+        +TimeOnly HoraInicio
+        +TimeOnly HoraFin
+        +int VentanillasDisponibles
+        +List~int~ VentanillasLibres
+    }
+
+    %% DTOs de Ventanilla
+    class VentanillaReadDto {
+        +int Id
+        +int Numero
+        +bool Estado
+        +int IdVendedor
+        +List~HorarioVentanillaReadDto~ HorarioVentanillas
+        +VendedorReadDto Vendedor
+    }
+
+    class VentanillaSimpleReadDto {
+        +int Id
+        +int Numero
+        +bool Estado
+        +int IdVendedor
+    }
+
+    %% DTOs de Vendedor
+    class VendedorReadDto {
+        +int Id
+        +string PrimerNombre
+        +string SegundoNombre
+        +string PrimerApellido
+        +string SegundoApellido
+        +string TercerNombre
+        +string Email
+        +string Telefono
+        +string NombreCompleto
+    }
+
+    %% DTOs de Formularios
+    class FormularioGeneradoCreateDto {
+        +int IdCita
+        +DateTime FechaExpiracion
+    }
+
+    class FormularioGeneradoReadDto {
+        +int Id
+        +int IdCita
+        +Guid Token
+        +DateTime FechaCreacion
+        +DateTime FechaExpiracion
+    }
+
+    class FormularioGeneradoByTokenDto {
+        +Guid Token
+        +bool EsValido
+        +CitaReadDto Cita
+    }
+
+    %% Relaciones de Composición/Agregación
+    CitaReadDto o-- HorarioVentanillaReadDto : contiene
+    CitaReadDto o-- ClienteReadDto : contiene
+
+    HorarioVentanillaReadDto o-- HorarioSimpleReadDto : contiene
+    HorarioVentanillaReadDto o-- VentanillaSimpleReadDto : contiene
+    HorarioVentanillaReadDto o-- CitaReadDto : lista de
+
+    VentanillaReadDto o-- VendedorReadDto : contiene
+    VentanillaReadDto o-- HorarioVentanillaReadDto : lista de
+
+    FormularioGeneradoByTokenDto o-- CitaReadDto : contiene
+
+    %% Relaciones de Creación/Transformación
+    CitaCompletaCreateDto ..&gt; ClienteCreateDto : genera
+    CitaCompletaCreateDto ..&gt; CitaCreateDto : genera
+    CitaCompletaCreateDto ..&gt; FormularioGeneradoCreateDto : genera
+    ClienteCreateDto ..&gt; ClienteReadDto : se convierte en
+    CitaCreateDto ..&gt; CitaReadDto : se convierte en
+    FormularioGeneradoCreateDto ..&gt; FormularioGeneradoReadDto : se convierte en
+</code></pre>
+<h2 id="-diagrama-de-flujo-de-creación-de-citas">📋 Diagrama de Flujo de Creación de Citas</h2>
+<pre><code class="lang-mermaid">graph TD
+    A[CitaCompletaCreateDto] --&gt; B{Validaciones}
+    B --&gt;|✓ Válido| C[Crear ClienteCreateDto]
+    B --&gt;|✗ Inválido| Z[Error de Validación]
+
+    C --&gt; D[Crear Cliente en BD]
+    D --&gt; E[ClienteReadDto]
+
+    A --&gt; F[Buscar/Crear HorarioVentanilla]
+    F --&gt; G[HorarioVentanillaCreateDto]
+    G --&gt; H[HorarioVentanillaReadDto]
+
+    E --&gt; I[Crear CitaCreateDto]
+    H --&gt; I
+    I --&gt; J[Crear Cita en BD]
+    J --&gt; K[CitaReadDto completo]
+
+    K --&gt; L[Incluir navegaciones]
+    L --&gt; M[HorarioVentanillaReadDto con Horario y Ventanilla]
+    L --&gt; N[ClienteReadDto]
+
+    style A fill:#e1f5fe
+    style K fill:#c8e6c9
+    style Z fill:#ffcdd2
+</code></pre>
+<h2 id="-tipos-de-relaciones">🔗 Tipos de Relaciones</h2>
+<h3 id="relaciones-de-composición-parte-todo"><strong>Relaciones de Composición</strong> (Parte-Todo)</h3>
+<ul>
+<li><code>CitaReadDto</code> <strong>contiene</strong> <code>ClienteReadDto</code> y <code>HorarioVentanillaReadDto</code></li>
+<li><code>HorarioVentanillaReadDto</code> <strong>contiene</strong> <code>HorarioSimpleReadDto</code> y <code>VentanillaSimpleReadDto</code></li>
+<li><code>VentanillaReadDto</code> <strong>contiene</strong> <code>VendedorReadDto</code></li>
+</ul>
+<h3 id="relaciones-de-agregación-colecciones"><strong>Relaciones de Agregación</strong> (Colecciones)</h3>
+<ul>
+<li><code>HorarioVentanillaReadDto</code> <strong>tiene lista de</strong> <code>CitaReadDto</code></li>
+<li><code>VentanillaReadDto</code> <strong>tiene lista de</strong> <code>HorarioVentanillaReadDto</code></li>
+</ul>
+<h3 id="relaciones-de-transformación-create--read"><strong>Relaciones de Transformación</strong> (Create → Read)</h3>
+<ul>
+<li><code>CitaCompletaCreateDto</code> → <code>ClienteCreateDto</code> → <code>ClienteReadDto</code></li>
+<li><code>CitaCompletaCreateDto</code> → <code>CitaCreateDto</code> → <code>CitaReadDto</code></li>
+<li><code>HorarioVentanillaCreateDto</code> → <code>HorarioVentanillaReadDto</code></li>
+</ul>
+<h2 id="-matriz-de-dependencias">📊 Matriz de Dependencias</h2>
+<table>
+<thead>
+<tr>
+<th>DTO</th>
+<th>Depende de</th>
+<th>Usado por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CitaCompletaCreateDto</code></td>
+<td>-</td>
+<td><code>CitaCompletaService</code></td>
+</tr>
+<tr>
+<td><code>CitaCreateDto</code></td>
+<td>-</td>
+<td><code>CitaCompletaService</code></td>
+</tr>
+<tr>
+<td><code>CitaReadDto</code></td>
+<td><code>ClienteReadDto</code>, <code>HorarioVentanillaReadDto</code></td>
+<td>Respuestas API</td>
+</tr>
+<tr>
+<td><code>ClienteCreateDto</code></td>
+<td>-</td>
+<td><code>CitaCompletaService</code></td>
+</tr>
+<tr>
+<td><code>ClienteReadDto</code></td>
+<td>-</td>
+<td><code>CitaReadDto</code></td>
+</tr>
+<tr>
+<td><code>HorarioVentanillaReadDto</code></td>
+<td><code>HorarioSimpleReadDto</code>, <code>VentanillaSimpleReadDto</code>, <code>CitaReadDto</code></td>
+<td><code>CitaReadDto</code></td>
+</tr>
+<tr>
+<td><code>VentanillaReadDto</code></td>
+<td><code>VendedorReadDto</code>, <code>HorarioVentanillaReadDto</code></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-patrones-de-diseño-identificados">🎯 Patrones de Diseño Identificados</h2>
+<h3 id="command-query-separation"><strong>Command-Query Separation</strong></h3>
+<ul>
+<li><strong>Create DTOs</strong>: Para comandos (CitaCompletaCreateDto, ClienteCreateDto)</li>
+<li><strong>Read DTOs</strong>: Para consultas (CitaReadDto, ClienteReadDto)</li>
+</ul>
+<h3 id="composite-pattern"><strong>Composite Pattern</strong></h3>
+<ul>
+<li><code>CitaReadDto</code> actúa como composite conteniendo otros DTOs</li>
+<li><code>HorarioVentanillaReadDto</code> también es composite</li>
+</ul>
+<h3 id="factory-pattern"><strong>Factory Pattern</strong></h3>
+<ul>
+<li><code>CitaCompletaCreateDto</code> actúa como factory para crear múltiples entidades</li>
+</ul>
+<h2 id="-flujo-de-datos-en-el-sistema">🔄 Flujo de Datos en el Sistema</h2>
+<ol>
+<li><strong>Entrada</strong>: <code>CitaCompletaCreateDto</code> (desde formulario web)</li>
+<li><strong>Procesamiento</strong>: Se descompone en <code>ClienteCreateDto</code> y <code>CitaCreateDto</code></li>
+<li><strong>Persistencia</strong>: Se crean entidades en base de datos</li>
+<li><strong>Salida</strong>: <code>CitaReadDto</code> con navegaciones completas</li>
+<li><strong>Presentación</strong>: JSON serializado al frontend</li>
+</ol>
+<h2 id="-consideraciones-de-desarrollo">💡 Consideraciones de Desarrollo</h2>
+<h3 id="para-agregar-nuevos-dtos"><strong>Para Agregar Nuevos DTOs:</strong></h3>
+<ol>
+<li>Seguir el patrón <code>[Entidad][Acción]Dto</code> (ej: <code>ClienteUpdateDto</code>)</li>
+<li>Definir relaciones de navegación si es Read DTO</li>
+<li>Agregar validaciones si es Create/Update DTO</li>
+<li>Actualizar mappings en AutoMapper</li>
+<li>Actualizar este diagrama</li>
+</ol>
+<h3 id="para-modificar-relaciones"><strong>Para Modificar Relaciones:</strong></h3>
+<ol>
+<li>Verificar impacto en DTOs dependientes</li>
+<li>Actualizar documentación XML</li>
+<li>Regenerar documentación API</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Docs/articles/architecture/dto-relationships.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

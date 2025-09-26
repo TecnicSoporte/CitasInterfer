@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Stop-Process -Force)",
+      "Read(//d/OneDrive/CitasCoperex/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

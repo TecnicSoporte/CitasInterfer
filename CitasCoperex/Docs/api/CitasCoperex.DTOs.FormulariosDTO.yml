@@ -1,0 +1,68 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.FormulariosDTO
+  commentId: N:CitasCoperex.DTOs.FormulariosDTO
+  id: CitasCoperex.DTOs.FormulariosDTO
+  children:
+  - CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  - CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+  - CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.DTOs.FormulariosDTO
+  nameWithType: CitasCoperex.DTOs.FormulariosDTO
+  fullName: CitasCoperex.DTOs.FormulariosDTO
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  commentId: T:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html
+  name: FormularioGeneradoByTokenDto
+  nameWithType: FormularioGeneradoByTokenDto
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+  commentId: T:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+  parent: CitasCoperex.DTOs.FormulariosDTO
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.html
+  name: FormularioGeneradoCreateDto
+  nameWithType: FormularioGeneradoCreateDto
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+  commentId: T:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.html
+  name: FormularioGeneradoReadDto
+  nameWithType: FormularioGeneradoReadDto
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto
+- uid: CitasCoperex.DTOs.FormulariosDTO
+  commentId: N:CitasCoperex.DTOs.FormulariosDTO
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.FormulariosDTO
+  nameWithType: CitasCoperex.DTOs.FormulariosDTO
+  fullName: CitasCoperex.DTOs.FormulariosDTO
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.FormulariosDTO
+    name: FormulariosDTO
+    href: CitasCoperex.DTOs.FormulariosDTO.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.FormulariosDTO
+    name: FormulariosDTO
+    href: CitasCoperex.DTOs.FormulariosDTO.html

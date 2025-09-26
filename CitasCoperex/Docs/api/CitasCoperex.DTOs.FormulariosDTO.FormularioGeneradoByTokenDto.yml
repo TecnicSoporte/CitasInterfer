@@ -1,0 +1,609 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  commentId: T:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  id: FormularioGeneradoByTokenDto
+  parent: CitasCoperex.DTOs.FormulariosDTO
+  children:
+  - CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita
+  - CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido
+  - CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token
+  langs:
+  - csharp
+  - vb
+  name: FormularioGeneradoByTokenDto
+  nameWithType: FormularioGeneradoByTokenDto
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  type: Class
+  source:
+    remote:
+      path: CitasCoperex/DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: FormularioGeneradoByTokenDto
+    path: ../DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+    startLine: 32
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.FormulariosDTO
+  summary: >-
+    DTO para consultar y validar formularios generados usando su token único.
+
+    Se utiliza para verificar la validez de tokens y obtener información de citas asociadas.
+  remarks: >-
+    Este DTO se utiliza para:
+
+    - Validar tokens de formularios enviados por correo electrónico
+
+    - Recuperar información de citas usando el token como identificador
+
+    - Verificar si un formulario aún está vigente (no expirado)
+
+    - Proporcionar acceso seguro a datos de citas sin requerir autenticación adicional
+
+
+    Contexto de uso:
+
+    - Los clientes reciben tokens únicos por correo tras crear una cita
+
+    - Pueden usar estos tokens para acceder a información de su cita
+
+    - El sistema valida automáticamente la vigencia del token
+
+    - Se incluye información completa de la cita si el token es válido
+
+
+    Configuración de mapeo:
+
+    - Se mapea desde FormulariosGenerado con validación automática de expiración
+
+    - EsValido se calcula comparando FechaExpiracion con DateTime.Now
+
+    - Incluye navegación completa hacia CitaReadDto para mostrar todos los datos
+
+
+    Seguridad:
+
+    - El token GUID proporciona acceso seguro sin credenciales
+
+    - La validación temporal previene uso de tokens expirados
+
+    - Solo se expone información de la cita específica asociada al token
+  example: []
+  syntax:
+    content: public class FormularioGeneradoByTokenDto
+    content.vb: Public Class FormularioGeneradoByTokenDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token
+  commentId: P:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token
+  id: Token
+  parent: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  langs:
+  - csharp
+  - vb
+  name: Token
+  nameWithType: FormularioGeneradoByTokenDto.Token
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Token
+    path: ../DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+    startLine: 53
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.FormulariosDTO
+  summary: Token único que identifica al formulario generado.
+  remarks: >-
+    Este token se utiliza como:
+
+    - Identificador único para acceder a la información de la cita
+
+    - Parámetro en URLs enviadas por correo electrónico
+
+    - Mecanismo de seguridad para acceso sin autenticación
+
+    - Clave para recuperar datos específicos de una cita
+
+
+    Características del token:
+
+    - Generado automáticamente como Guid.NewGuid() al crear el formulario
+
+    - Único en todo el sistema (probabilidad de duplicación prácticamente nula)
+
+    - No contiene información sensible en sí mismo
+
+    - Se incluye en URLs como: /formulario?token=12345678-1234-1234-1234-123456789012
+
+
+    El token se envía al cliente por correo electrónico junto con la confirmación de la cita.
+  example: []
+  syntax:
+    content: public Guid Token { get; set; }
+    parameters: []
+    return:
+      type: System.Guid
+      description: GUID único generado automáticamente al crear el formulario
+    content.vb: Public Property Token As Guid
+  overload: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token*
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido
+  commentId: P:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido
+  id: EsValido
+  parent: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  langs:
+  - csharp
+  - vb
+  name: EsValido
+  nameWithType: FormularioGeneradoByTokenDto.EsValido
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: EsValido
+    path: ../DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+    startLine: 76
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.FormulariosDTO
+  summary: Indica si el formulario y su token siguen siendo válidos.
+  remarks: >-
+    Esta propiedad se calcula automáticamente en el mapeo de AutoMapper mediante:
+
+    .ForMember(dest =&gt; dest.EsValido, opt =&gt; opt.MapFrom(src =&gt;
+        src.FechaExpiracion == null || src.FechaExpiracion &gt; DateTime.Now))
+
+    Lógica de validación:
+
+    - true: Si FechaExpiracion es null (nunca expira) O si aún no ha llegado la fecha de expiración
+
+    - false: Si la FechaExpiracion ya pasó (token expirado)
+
+
+    Usos de la validación:
+
+    - Determinar si mostrar la información de la cita o un mensaje de expiración
+
+    - Controlar el acceso a funcionalidades del formulario
+
+    - Informar al usuario sobre el estado de su token
+
+    - Prevenir uso de tokens antiguos para acceso no autorizado
+
+
+    Nota: Los tokens normalmente expiran 30 días después de su creación.
+  example: []
+  syntax:
+    content: public bool EsValido { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+      description: true si el token no ha expirado, false si ya expiró
+    content.vb: Public Property EsValido As Boolean
+  overload: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido*
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita
+  commentId: P:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita
+  id: Cita
+  parent: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto
+  langs:
+  - csharp
+  - vb
+  name: Cita
+  nameWithType: FormularioGeneradoByTokenDto.Cita
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita
+  type: Property
+  source:
+    remote:
+      path: CitasCoperex/DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+      branch: master
+      repo: https://github.com/bprogramador/CitasCoperex.git
+    id: Cita
+    path: ../DTOs/FormulariosDTO/FormularioGeneradoByTokenDto.cs
+    startLine: 104
+  assemblies:
+  - CitasCoperex
+  namespace: CitasCoperex.DTOs.FormulariosDTO
+  summary: Información completa de la cita asociada al formulario.
+  remarks: >-
+    Esta navegación incluye información completa de:
+
+    - Datos de la cita: ID, fecha de creación, estado, observaciones
+
+    - Información del cliente: nombre, teléfono, email, CUI
+
+    - Detalles del horario: fecha, hora inicio, hora fin
+
+    - Información de la ventanilla: número, vendedor asignado
+
+
+    Casos de uso:
+
+    - Mostrar al cliente toda la información relevante de su cita
+
+    - Permitir verificación de datos sin requerir login
+
+    - Facilitar modificaciones o cancelaciones usando solo el token
+
+    - Proporcionar contexto completo para confirmaciones
+
+
+    Consideraciones:
+
+    - Solo se incluye si el token es válido y la cita existe
+
+    - Puede ser null si el formulario existe pero la cita fue eliminada
+
+    - Incluye todas las navegaciones necesarias para mostrar información completa
+
+    - Se mapea desde IdCitaNavigation del FormulariosGenerado
+
+
+    La información se presenta de forma que el cliente pueda ver todos los detalles
+
+    relevantes de su cita sin necesidad de autenticación adicional.
+  example: []
+  syntax:
+    content: public CitaReadDto? Cita { get; set; }
+    parameters: []
+    return:
+      type: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+      description: DTO con todos los datos de la cita, cliente, horario y ventanilla, o null si no existe
+    content.vb: Public Property Cita As CitaReadDto
+  overload: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita*
+references:
+- uid: CitasCoperex.DTOs.FormulariosDTO
+  commentId: N:CitasCoperex.DTOs.FormulariosDTO
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.FormulariosDTO
+  nameWithType: CitasCoperex.DTOs.FormulariosDTO
+  fullName: CitasCoperex.DTOs.FormulariosDTO
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.FormulariosDTO
+    name: FormulariosDTO
+    href: CitasCoperex.DTOs.FormulariosDTO.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.FormulariosDTO
+    name: FormulariosDTO
+    href: CitasCoperex.DTOs.FormulariosDTO.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token*
+  commentId: Overload:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html#CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoByTokenDto_Token
+  name: Token
+  nameWithType: FormularioGeneradoByTokenDto.Token
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Token
+- uid: System.Guid
+  commentId: T:System.Guid
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.guid
+  name: Guid
+  nameWithType: Guid
+  fullName: System.Guid
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido*
+  commentId: Overload:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html#CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoByTokenDto_EsValido
+  name: EsValido
+  nameWithType: FormularioGeneradoByTokenDto.EsValido
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.EsValido
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita*
+  commentId: Overload:CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita
+  href: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html#CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoByTokenDto_Cita
+  name: Cita
+  nameWithType: FormularioGeneradoByTokenDto.Cita
+  fullName: CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.Cita
+- uid: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  commentId: T:CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+  parent: CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html
+  name: CitaReadDto
+  nameWithType: CitaReadDto
+  fullName: CitasCoperex.DTOs.CitaDTOs.CitaReadDto
+- uid: CitasCoperex.DTOs.CitaDTOs
+  commentId: N:CitasCoperex.DTOs.CitaDTOs
+  href: CitasCoperex.html
+  name: CitasCoperex.DTOs.CitaDTOs
+  nameWithType: CitasCoperex.DTOs.CitaDTOs
+  fullName: CitasCoperex.DTOs.CitaDTOs
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.DTOs
+    name: DTOs
+    href: CitasCoperex.DTOs.html
+  - name: .
+  - uid: CitasCoperex.DTOs.CitaDTOs
+    name: CitaDTOs
+    href: CitasCoperex.DTOs.CitaDTOs.html

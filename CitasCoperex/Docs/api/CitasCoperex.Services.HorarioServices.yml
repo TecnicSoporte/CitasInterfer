@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.HorarioServices
+  commentId: N:CitasCoperex.Services.HorarioServices
+  id: CitasCoperex.Services.HorarioServices
+  children:
+  - CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  - CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Services.HorarioServices
+  nameWithType: CitasCoperex.Services.HorarioServices
+  fullName: CitasCoperex.Services.HorarioServices
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  commentId: T:CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+  href: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.html
+  name: DisponibilidadHorarioService
+  nameWithType: DisponibilidadHorarioService
+  fullName: CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService
+- uid: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  commentId: T:CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+  parent: CitasCoperex.Services.HorarioServices
+  href: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html
+  name: IDisponibilidadHorarioService
+  nameWithType: IDisponibilidadHorarioService
+  fullName: CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService
+- uid: CitasCoperex.Services.HorarioServices
+  commentId: N:CitasCoperex.Services.HorarioServices
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.HorarioServices
+  nameWithType: CitasCoperex.Services.HorarioServices
+  fullName: CitasCoperex.Services.HorarioServices
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.HorarioServices
+    name: HorarioServices
+    href: CitasCoperex.Services.HorarioServices.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.HorarioServices
+    name: HorarioServices
+    href: CitasCoperex.Services.HorarioServices.html

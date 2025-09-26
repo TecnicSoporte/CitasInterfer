@@ -1,0 +1,1100 @@
+{
+  "source_base_path": "D:/OneDrive/CitasCoperex/CitasCoperex/Docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "Docs/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "Docs/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "Docs/introduction.md",
+      "output": {
+        ".html": {
+          "relative_path": "Docs/introduction.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "Docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "Docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "Docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.CitaDTOs.CitaCompletaCreateDto.yml\" sourcestartlinenumber=\"1\">DTO para crear citas completas en el sistema. Encapsula toda la información necesaria\npara generar una nueva cita incluyendo datos del cliente y detalles de la cita en una sola operación.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.CitaDTOs.CitaCreateDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.CitaDTOs.CitaCreateDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.CitaDTOs.CitaCreateDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.CitaDTOs.CitaCreateDto.yml\" sourcestartlinenumber=\"1\">DTO para crear citas básicas en el sistema. Se utiliza internamente cuando ya se tienen\nlas entidades Cliente y HorarioVentanilla previamente creadas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.CitaDTOs.CitaReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.CitaDTOs.CitaReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.CitaDTOs.CitaReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer y mostrar información completa de citas existentes en el sistema.\nIncluye todas las navegaciones necesarias para mostrar datos relacionados sin consultas adicionales.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.CitaDTOs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.CitaDTOs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.CitaDTOs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.ClientesDTOs.ClienteCreateDto.yml\" sourcestartlinenumber=\"1\">DTO para crear nuevos clientes en el sistema. Contiene toda la información necesaria\npara registrar un cliente que posteriormente podrá solicitar citas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.ClientesDTOs.ClienteReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer y mostrar información completa de clientes existentes en el sistema.\nSe utiliza para consultas y respuestas donde se necesita mostrar datos del cliente.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.ClientesDTOs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.ClientesDTOs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.ClientesDTOs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.yml\" sourcestartlinenumber=\"1\">DTO para consultar y validar formularios generados usando su token único.\nSe utiliza para verificar la validez de tokens y obtener información de citas asociadas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.yml\" sourcestartlinenumber=\"1\">DTO para crear formularios generados con tokens únicos asociados a citas.\nSe utiliza para generar tokens de acceso que se envían a los clientes por correo electrónico.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer y mostrar información completa de formularios generados existentes.\nProporciona acceso a todos los datos del formulario incluyendo tokens, fechas y cita asociada.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.FormulariosDTO.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.FormulariosDTO",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto.yml\" sourcestartlinenumber=\"1\">DTO para mostrar información de horarios con disponibilidad de ventanillas.\nSe utiliza para consultar y mostrar horarios que tienen al menos una ventanilla libre para nuevas citas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer información básica de horarios sin navegaciones complejas.\nSe utiliza como navegación en otros DTOs donde se necesita información simple del horario.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.HorarioDTOs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.HorarioDTOs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.HorarioDTOs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml\" sourcestartlinenumber=\"1\">DTO para crear asignaciones de ventanillas a horarios específicos.\nSe utiliza para establecer la relación entre horarios y ventanillas, permitiendo que las citas se asignen a combinaciones específicas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer información completa de asignaciones horario-ventanilla con todas sus navegaciones.\nSe utiliza para mostrar la relación completa entre horarios, ventanillas y las citas asociadas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.HorarioVentanillaDTOs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.HorarioVentanillaDTOs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.HorarioVentanillaDTOs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.VendedorDTOs.VendedorReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer y mostrar información completa de vendedores del sistema.\nSe utiliza para consultas y navegaciones donde se necesita mostrar datos del vendedor asignado a ventanillas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.VendedorDTOs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.VendedorDTOs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.VendedorDTOs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml\" sourcestartlinenumber=\"1\">DTO para leer información básica de ventanillas sin navegaciones complejas.\nSe utiliza como navegación en otros DTOs donde se necesita información esencial de la ventanilla sin sobrecarga de datos.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.DTOs.VentanillaDTOs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.DTOs.VentanillaDTOs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.DTOs.VentanillaDTOs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Hubs.DisponibilidadHub.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Hubs.DisponibilidadHub.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Hubs.DisponibilidadHub",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.Hubs.DisponibilidadHub.yml\" sourcestartlinenumber=\"1\">Hub de SignalR para comunicación en tiempo real sobre cambios de disponibilidad de horarios y ventanillas.\nPermite notificar instantáneamente a todos los clientes conectados cuando cambia la disponibilidad del sistema.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Hubs.IDisponibilidadClient.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Hubs.IDisponibilidadClient.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Hubs.IDisponibilidadClient",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Hubs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Hubs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Hubs",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Mapper.VendedorReadDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Mapper.VendedorReadDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Mapper.VendedorReadDto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Mapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Mapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Mapper",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.Cita.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.Cita.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.Cita",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.CitasCoperexContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.CitasCoperexContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.CitasCoperexContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.Cliente.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.Cliente.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.Cliente",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.FormulariosGenerado.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.FormulariosGenerado.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.FormulariosGenerado",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.Horario.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.Horario.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.Horario",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.HorarioVentanilla.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.HorarioVentanilla.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.HorarioVentanilla",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.Vendedor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.Vendedor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.Vendedor",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.Ventanilla.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.Ventanilla.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models.Ventanilla",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Models.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Models.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Models",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.CitaServices.CitaCompletaService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.CitaServices.CitaCompletaService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.CitaServices.CitaCompletaService",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.Services.CitaServices.CitaCompletaService.yml\" sourcestartlinenumber=\"1\">Servicio que gestiona la creación completa de citas en el sistema, encapsulando todo el flujo\ndesde la validación inicial hasta la notificación final.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.CitaServices.ICitaCompletaService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.CitaServices.ICitaCompletaService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.CitaServices.ICitaCompletaService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.CitaServices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.CitaServices.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.CitaServices",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.EmailService.EmailService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.EmailService.EmailService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.EmailService.EmailService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.EmailService.IEmailService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.EmailService.IEmailService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.EmailService.IEmailService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.EmailService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.EmailService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.EmailService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.FormularioServices.FormularioGeneradoService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.FormularioServices.FormularioGeneradoService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.FormularioServices.FormularioGeneradoService",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.Services.FormularioServices.FormularioGeneradoService.yml\" sourcestartlinenumber=\"1\">Servicio para la gestión de formularios generados con tokens únicos asociados a citas.\nProporciona funcionalidades para crear formularios con tokens seguros y recuperar información de citas mediante tokens.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.FormularioServices.IFormularioGeneradoService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.FormularioServices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.FormularioServices.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.FormularioServices",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.HorarioServices.DisponibilidadHorarioService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.HorarioServices.IDisponibilidadHorarioService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.HorarioServices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.HorarioServices.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.HorarioServices",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.NotificationServices.DisponibilidadNotificationService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.NotificationServices.IDisponibilidadNotificationService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.NotificationServices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.NotificationServices.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.NotificationServices",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.ValidationCuiServices.CuiValidationService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.ValidationCuiServices.CuiValidationService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.ValidationCuiServices.CuiValidationService",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Services.ValidationCuiServices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Services.ValidationCuiServices.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Services.ValidationCuiServices",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.CuiFormatoAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.CuiFormatoAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.CuiFormatoAttribute",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.CuiRequeridoAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.CuiRequeridoAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.CuiRequeridoAttribute",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.CuiSinGuionesAttribute",
+      "Summary": "<p sourcefile=\"api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml\" sourcestartlinenumber=\"1\">Atributo de validación para CUI que verifica:</p>\n<ul sourcefile=\"api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml\" sourcestartlinenumber=\"2\">\n<li sourcefile=\"api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml\" sourcestartlinenumber=\"2\">Formato correcto (13 dígitos)</li>\n<li sourcefile=\"api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml\" sourcestartlinenumber=\"3\">Dígito verificador válido</li>\n<li sourcefile=\"api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml\" sourcestartlinenumber=\"4\">Códigos de departamento y municipio válidos</li>\n<li sourcefile=\"api/CitasCoperex.Utilidades.CuiSinGuionesAttribute.yml\" sourcestartlinenumber=\"5\">Limpia automáticamente guiones y espacios</li>\n</ul>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Extensions.CuiExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Extensions.CuiExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Extensions.CuiExtensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Validators.CuiInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Validators.CuiInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Validators.CuiInfo",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Validators.CuiValidator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Validators.CuiValidator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Validators.CuiValidator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Validators.ICuiValidator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Validators.ICuiValidator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Validators.ICuiValidator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Validators.IValidator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Validators.IValidator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Validators.IValidator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.Validators.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.Validators.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades.Validators",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CitasCoperex.Utilidades.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CitasCoperex.Utilidades.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CitasCoperex.Utilidades",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/architecture/dto-relationships.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/architecture/dto-relationships.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/citas/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/citas/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/clientes/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/clientes/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dtos/horario-dtos.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dtos/horario-dtos.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dtos/horario-ventanilla-dtos.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dtos/horario-ventanilla-dtos.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dtos/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dtos/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dtos/vendedor-ventanilla-dtos.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dtos/vendedor-ventanilla-dtos.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/guides/creating-appointments.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/guides/creating-appointments.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/hubs/disponibilidad-hub.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/hubs/disponibilidad-hub.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/services/cita-completa-service.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/services/cita-completa-service.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/services/email-service.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/services/email-service.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/services/formulario-generado-service.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/services/formulario-generado-service.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/services/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/services/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

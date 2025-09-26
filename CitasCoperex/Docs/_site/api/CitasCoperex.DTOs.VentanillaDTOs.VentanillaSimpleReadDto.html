@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class VentanillaSimpleReadDto | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class VentanillaSimpleReadDto | Documentacion ">
+      
+      <meta name="description" content="DTO para leer informaci&#243;n b&#225;sica de ventanillas sin navegaciones complejas. Se utiliza como navegaci&#243;n en otros DTOs donde se necesita informaci&#243;n esencial de la ventanilla sin sobrecarga de datos.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/new/master/apiSpec/new?filename=CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto.md&amp;value=---%0Auid%3A%20CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto">
+
+
+
+  <h1 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto" class="text-break">
+Class VentanillaSimpleReadDto  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CitasCoperex.html">CitasCoperex</a>.<a class="xref" href="CitasCoperex.DTOs.html">DTOs</a>.<a class="xref" href="CitasCoperex.DTOs.VentanillaDTOs.html">VentanillaDTOs</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>DTO para leer información básica de ventanillas sin navegaciones complejas.
+Se utiliza como navegación en otros DTOs donde se necesita información esencial de la ventanilla sin sobrecarga de datos.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class VentanillaSimpleReadDto</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">VentanillaSimpleReadDto</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Este DTO se utiliza para:</p>
+<ul>
+<li>Navegaciones en HorarioVentanillaReadDto para mostrar datos básicos de la ventanilla</li>
+<li>Consultas donde solo se requiere información identificativa de la ventanilla</li>
+<li>Optimizar rendimiento evitando cargar navegaciones innecesarias como vendedor completo</li>
+<li>Proporcionar información suficiente para identificación física de la ventanilla</li>
+</ul>
+<p>Diferencias con otros DTOs de ventanilla:</p>
+<ul>
+<li>VentanillaReadDto: Incluye navegación completa hacia VendedorReadDto</li>
+<li>VentanillaSimpleReadDto: Solo información básica con IdVendedor en lugar de navegación</li>
+<li>Enfoque: Optimización de rendimiento vs completitud de información</li>
+</ul>
+<p>Casos de uso principales:</p>
+<ul>
+<li>Navegación desde HorarioVentanilla para mostrar datos básicos de la ventanilla</li>
+<li>Listados simples donde no se necesita información completa del vendedor</li>
+<li>Componentes de UI que solo requieren identificación de ventanilla</li>
+<li>Optimización de queries donde las navegaciones complejas son innecesarias</li>
+</ul>
+<p>Mapeo en AutoMapper:</p>
+<ul>
+<li>Se mapea directamente desde la entidad Ventanilla</li>
+<li>CreateMap&lt;Ventanilla, VentanillaSimpleReadDto&gt;() sin configuraciones especiales</li>
+<li>Mapeo automático de propiedades por convención de nombres</li>
+<li>IdVendedor se mapea directamente sin cargar navegación</li>
+</ul>
+<p>Ventajas de simplicidad:</p>
+<ul>
+<li>Reduce transferencia de datos innecesarios</li>
+<li>Mejora rendimiento al evitar joins complejos hacia vendedor</li>
+<li>Facilita caching por su estructura simple</li>
+<li>Apropiado para navegaciones donde el contexto del vendedor no es crítico</li>
+</ul>
+<p>Relación con HorarioVentanillaReadDto:</p>
+<ul>
+<li>Se usa como propiedad de navegación Ventanilla</li>
+<li>Proporciona identificación física suficiente sin sobrecarga</li>
+<li>Permite identificar número de ventanilla y estado operativo</li>
+<li>IdVendedor disponible para consultas adicionales si se requiere</li>
+</ul>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Estado_" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.Estado*"></a>
+
+  <h3 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Estado" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.Estado">
+  Estado
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Estado operativo actual de la ventanilla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? Estado { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd><p>true si está activa, false si está inactiva, null para estados indefinidos</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Estado_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este campo controla la disponibilidad operativa de la ventanilla.</p>
+<p>Estados operativos:</p>
+<ul>
+<li>true (Activa): La ventanilla está operativa y puede recibir asignaciones de horarios</li>
+<li>false (Inactiva): Ventanilla deshabilitada temporalmente por mantenimiento u otras razones</li>
+<li>null: Estado indefinido o en transición (poco común en operación normal)</li>
+</ul>
+<p>Impacto en disponibilidad:</p>
+<ul>
+<li>Solo ventanillas con Estado = true se consideran en cálculos de disponibilidad</li>
+<li>DisponibilidadHorarioService filtra por Estado activo al calcular ventanillas libres</li>
+<li>CitaCompletaService valida estado antes de asignar ventanillas a horarios</li>
+<li>Cambios de estado afectan inmediatamente la capacidad calculada del sistema</li>
+</ul>
+<p>Casos de uso para control de estado:</p>
+<ul>
+<li>Mantenimiento: Deshabilitar ventanillas específicas sin eliminar configuración</li>
+<li>Gestión de recursos: Ajustar capacidad según disponibilidad de personal o equipamiento</li>
+<li>Operaciones especiales: Reservar ventanillas para eventos o situaciones especiales</li>
+<li>Auditoría: Mantener historial de ventanillas sin afectar operación actual</li>
+</ul>
+<p>En navegaciones simples:</p>
+<ul>
+<li>Permite verificar rápidamente si la ventanilla está operativa</li>
+<li>Información crítica para validaciones sin cargar datos adicionales</li>
+<li>Base para filtrado de ventanillas disponibles</li>
+<li>Contexto operativo inmediato para toma de decisiones</li>
+</ul>
+<p>Consideraciones administrativas:</p>
+<ul>
+<li>Estado false preserva configuración pero impide nuevas asignaciones</li>
+<li>Cambios de estado requieren coordinación con personal operativo</li>
+<li>Estados temporales permiten flexibilidad operativa sin reestructuración</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Id_" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.Id*"></a>
+
+  <h3 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Id" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.Id">
+  Id
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador único de la ventanilla en el sistema.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Id { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>ID auto-generado por la base de datos al crear la ventanilla</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Id_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este ID se utiliza para:</p>
+<ul>
+<li>Identificar de manera única cada ventanilla en el sistema</li>
+<li>Establecer relaciones con HorarioVentanilla</li>
+<li>Referencias en operaciones CRUD cuando se necesita la ventanilla completa</li>
+<li>Clave para navegación hacia información más detallada si es necesario</li>
+</ul>
+<p>Características:</p>
+<ul>
+<li>Auto-generado por la base de datos (Identity)</li>
+<li>Único e inmutable después de la creación</li>
+<li>Usado como foreign key en tablas relacionadas como HorarioVentanilla</li>
+<li>Facilita operaciones de auditoría y trazabilidad</li>
+</ul>
+<p>En el contexto de navegaciones:</p>
+<ul>
+<li>Permite identificar específicamente la ventanilla asociada</li>
+<li>Facilita consultas adicionales si se requiere más información</li>
+<li>Clave para operaciones de actualización o mantenimiento</li>
+<li>Referencia para localizar la ventanilla física en el sistema</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_IdVendedor_" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.IdVendedor*"></a>
+
+  <h3 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_IdVendedor" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.IdVendedor">
+  IdVendedor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L176"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador del vendedor asignado a esta ventanilla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? IdVendedor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd><p>ID del vendedor responsable de la ventanilla, o null si no hay asignación</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_IdVendedor_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este campo establece qué vendedor es responsable de atender en esta ventanilla.</p>
+<p>Propósitos de la asignación:</p>
+<ul>
+<li>Identificar quién será responsable de la atención en la ventanilla</li>
+<li>Permitir consultas adicionales del vendedor si se requiere información completa</li>
+<li>Facilitar coordinación operativa con personal específico</li>
+<li>Base para reportes de productividad por vendedor</li>
+</ul>
+<p>Diferencia con VentanillaReadDto:</p>
+<ul>
+<li>VentanillaSimpleReadDto: Solo incluye IdVendedor (foreign key)</li>
+<li>VentanillaReadDto: Incluye navegación completa hacia VendedorReadDto</li>
+<li>Optimización: Evita cargar datos del vendedor cuando no son necesarios</li>
+<li>Flexibilidad: Permite consulta posterior del vendedor si se requiere</li>
+</ul>
+<p>Uso en navegaciones optimizadas:</p>
+<ul>
+<li>HorarioVentanillaReadDto puede mostrar ventanilla sin cargar datos del vendedor</li>
+<li>Permite identificación básica de responsabilidad sin sobrecarga</li>
+<li>IdVendedor disponible para consultas adicionales si se necesita</li>
+<li>Reducción significativa de datos transferidos y joins ejecutados</li>
+</ul>
+<p>Validaciones y consideraciones:</p>
+<ul>
+<li>Puede ser null si la ventanilla no tiene vendedor asignado (temporal)</li>
+<li>Debe referenciar un vendedor válido y activo cuando tiene valor</li>
+<li>Se valida integridad referencial en la base de datos</li>
+<li>Cambios requieren coordinación con gestión de personal</li>
+</ul>
+<p>Casos de uso:</p>
+<ul>
+<li>Mostrar &quot;Ventanilla 3&quot; sin necesidad de &quot;Atendido por Juan Pérez&quot;</li>
+<li>Listados donde solo importa la ventanilla, no el vendedor específico</li>
+<li>Optimización de consultas frecuentes que no requieren datos del vendedor</li>
+<li>Base para consultas posteriores del vendedor cuando sea necesario</li>
+</ul>
+</div>
+
+
+
+
+  <a id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Numero_" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.Numero*"></a>
+
+  <h3 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Numero" data-uid="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.Numero">
+  Numero
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Número identificativo de la ventanilla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Numero { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Número único que identifica físicamente la ventanilla</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Numero_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este número representa la identificación física de la ventanilla.</p>
+<p>Propósitos de identificación:</p>
+<ul>
+<li>Identificar físicamente la ubicación de atención</li>
+<li>Número visible para clientes y personal operativo</li>
+<li>Referencia clara para coordinación y comunicación</li>
+<li>Base para instrucciones de ubicación a clientes</li>
+</ul>
+<p>Características del número:</p>
+<ul>
+<li>Único en todo el sistema de ventanillas</li>
+<li>Corresponde a la numeración física del local</li>
+<li>Usado para mostrar &quot;Ventanilla #X&quot; en interfaces</li>
+<li>Inmutable para mantener consistencia operativa</li>
+</ul>
+<p>Uso operativo:</p>
+<ul>
+<li>Mostrado en confirmaciones de citas (&quot;Su cita es en Ventanilla 3&quot;)</li>
+<li>Usado por personal para dirigir clientes</li>
+<li>Referencia en comunicaciones internas</li>
+<li>Base para instrucciones de ubicación física</li>
+</ul>
+<p>En navegaciones:</p>
+<ul>
+<li>HorarioVentanillaReadDto usa este número para mostrar dónde ocurrirá la atención</li>
+<li>Facilita identificación rápida sin necesidad de cargar más datos</li>
+<li>Información esencial para presentación al usuario</li>
+</ul>
+</div>
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L43" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

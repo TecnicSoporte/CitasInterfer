@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Services.EmailService
+  commentId: N:CitasCoperex.Services.EmailService
+  id: CitasCoperex.Services.EmailService
+  children:
+  - CitasCoperex.Services.EmailService.EmailService
+  - CitasCoperex.Services.EmailService.IEmailService
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Services.EmailService
+  nameWithType: CitasCoperex.Services.EmailService
+  fullName: CitasCoperex.Services.EmailService
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Services.EmailService.EmailService
+  commentId: T:CitasCoperex.Services.EmailService.EmailService
+  href: CitasCoperex.Services.EmailService.EmailService.html
+  name: EmailService
+  nameWithType: EmailService
+  fullName: CitasCoperex.Services.EmailService.EmailService
+- uid: CitasCoperex.Services.EmailService.IEmailService
+  commentId: T:CitasCoperex.Services.EmailService.IEmailService
+  parent: CitasCoperex.Services.EmailService
+  href: CitasCoperex.Services.EmailService.IEmailService.html
+  name: IEmailService
+  nameWithType: IEmailService
+  fullName: CitasCoperex.Services.EmailService.IEmailService
+- uid: CitasCoperex.Services.EmailService
+  commentId: N:CitasCoperex.Services.EmailService
+  href: CitasCoperex.html
+  name: CitasCoperex.Services.EmailService
+  nameWithType: CitasCoperex.Services.EmailService
+  fullName: CitasCoperex.Services.EmailService
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Services
+    name: Services
+    href: CitasCoperex.Services.html
+  - name: .
+  - uid: CitasCoperex.Services.EmailService
+    name: EmailService
+    href: CitasCoperex.Services.EmailService.html

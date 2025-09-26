@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class FormularioGeneradoService | Documentacion </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class FormularioGeneradoService | Documentacion ">
+      
+      <meta name="description" content="Servicio para la gesti&#243;n de formularios generados con tokens &#250;nicos asociados a citas. Proporciona funcionalidades para crear formularios con tokens seguros y recuperar informaci&#243;n de citas mediante tokens.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bprogramador/CitasCoperex/new/master/apiSpec/new?filename=CitasCoperex_Services_FormularioServices_FormularioGeneradoService.md&amp;value=---%0Auid%3A%20CitasCoperex.Services.FormularioServices.FormularioGeneradoService%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Documentacion">
+            Documentacion
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService">
+
+
+
+  <h1 id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService" class="text-break">
+Class FormularioGeneradoService  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CitasCoperex.html">CitasCoperex</a>.<a class="xref" href="CitasCoperex.Services.html">Services</a>.<a class="xref" href="CitasCoperex.Services.FormularioServices.html">FormularioServices</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Servicio para la gestión de formularios generados con tokens únicos asociados a citas.
+Proporciona funcionalidades para crear formularios con tokens seguros y recuperar información de citas mediante tokens.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class FormularioGeneradoService : IFormularioGeneradoService</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">FormularioGeneradoService</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="CitasCoperex.Services.FormularioServices.IFormularioGeneradoService.html">IFormularioGeneradoService</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Este servicio implementa la funcionalidad core del sistema de acceso mediante tokens:</p>
+<ul>
+<li>Creación de formularios con tokens únicos generados automáticamente</li>
+<li>Recuperación de información completa de citas usando tokens como identificador</li>
+<li>Validación automática de vigencia de tokens basada en fechas de expiración</li>
+<li>Carga optimizada de navegaciones para proporcionar contexto completo</li>
+</ul>
+<p>Propósito del sistema de tokens:</p>
+<ul>
+<li>Permitir acceso a información de citas sin requerir autenticación tradicional</li>
+<li>Proporcionar enlaces seguros que pueden enviarse por correo electrónico</li>
+<li>Controlar el acceso temporal mediante fechas de expiración</li>
+<li>Facilitar consulta de información de citas por parte de clientes</li>
+</ul>
+<p>Integración con el flujo de citas:</p>
+<ul>
+<li>CitaCompletaService crea formularios después de generar citas exitosamente</li>
+<li>EmailService incluye tokens en correos de confirmación enviados a clientes</li>
+<li>Interfaces públicas usan tokens para mostrar información sin login</li>
+<li>Sistema de expiración previene uso indefinido de enlaces antiguos</li>
+</ul>
+<p>Seguridad implementada:</p>
+<ul>
+<li>Tokens GUID únicos con probabilidad de duplicación prácticamente nula</li>
+<li>Validación automática de expiración en cada consulta</li>
+<li>No almacenamiento de información sensible en el token mismo</li>
+<li>Acceso limitado solo a información de la cita específica asociada</li>
+</ul>
+<p>Dependencias del servicio:</p>
+<ul>
+<li>CitasCoperexContext: Acceso a base de datos para operaciones CRUD</li>
+<li>IMapper (AutoMapper): Mapeo entre entidades y DTOs con configuraciones especializadas</li>
+<li>Configuraciones de mapeo específicas para generación automática de tokens y fechas</li>
+</ul>
+<p>Optimizaciones de rendimiento:</p>
+<ul>
+<li>Uso de Include/ThenInclude para eager loading de navegaciones complejas</li>
+<li>Consultas específicas que cargan solo la información necesaria</li>
+<li>Mapeo automático con AutoMapper para conversión eficiente</li>
+<li>Creación manual de DTOs de respuesta para garantizar inclusión de datos críticos</li>
+</ul>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService__ctor_" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor*"></a>
+
+  <h3 id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService__ctor_CitasCoperex_Models_CitasCoperexContext_AutoMapper_IMapper_" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService.#ctor(CitasCoperex.Models.CitasCoperexContext,AutoMapper.IMapper)">
+  FormularioGeneradoService(CitasCoperexContext, IMapper)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inicializa una nueva instancia del servicio con las dependencias requeridas.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FormularioGeneradoService(CitasCoperexContext context, IMapper mapper)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="CitasCoperex.Models.CitasCoperexContext.html">CitasCoperexContext</a></dt>
+    <dd><p>Contexto de base de datos para operaciones de persistencia</p>
+</dd>
+    <dt><code>mapper</code> <span class="xref">IMapper</span></dt>
+    <dd><p>AutoMapper para conversión entre entidades y DTOs</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_CrearFormularioAsync_" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync*"></a>
+
+  <h3 id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_CrearFormularioAsync_CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoCreateDto_" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService.CrearFormularioAsync(CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto)">
+  CrearFormularioAsync(FormularioGeneradoCreateDto)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea un nuevo formulario generado con token único asociado a una cita específica.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>formularioDto</code> <a class="xref" href="CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoCreateDto.html">FormularioGeneradoCreateDto</a></dt>
+    <dd><p>DTO con información para crear el formulario (IdCita y FechaExpiracion)</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoReadDto.html">FormularioGeneradoReadDto</a>&gt;</dt>
+    <dd><p>DTO con información completa del formulario creado incluyendo el token generado</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_CrearFormularioAsync_CitasCoperex_DTOs_FormulariosDTO_FormularioGeneradoCreateDto__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este método implementa la creación de formularios con las siguientes características:</p>
+<p>Proceso de creación:</p>
+<ol>
+<li>AutoMapper convierte FormularioGeneradoCreateDto a entidad FormulariosGenerado</li>
+<li>Se genera automáticamente un token único (Guid.NewGuid())</li>
+<li>Se establece automáticamente FechaCreacion como DateTime.Now</li>
+<li>Se persiste en base de datos y se obtiene ID auto-generado</li>
+<li>Se retorna DTO con toda la información incluyendo token generado</li>
+</ol>
+<p>Configuración automática por AutoMapper:</p>
+<ul>
+<li>Id: Se ignora en mapeo (auto-generado por base de datos)</li>
+<li>Token: Se genera automáticamente como Guid.NewGuid()</li>
+<li>FechaCreacion: Se establece automáticamente como DateTime.Now</li>
+<li>FechaExpiracion: Se toma del DTO de entrada o puede ser null</li>
+<li>IdCita: Se mapea directamente desde el DTO de entrada</li>
+</ul>
+<p>Validaciones implícitas:</p>
+<ul>
+<li>IdCita debe referenciar una cita válida existente (integridad referencial)</li>
+<li>FechaExpiracion puede ser null (token sin expiración) o fecha futura</li>
+<li>Token generado es único con probabilidad prácticamente nula de duplicación</li>
+</ul>
+<p>Construcción manual del DTO de respuesta:</p>
+<ul>
+<li>Se crea manualmente para garantizar que incluya el token generado</li>
+<li>Evita problemas de mapeo automático que podrían omitir el token</li>
+<li>Proporciona control total sobre qué información se retorna</li>
+<li>Asegura que el cliente reciba el token para inclusión en correos</li>
+</ul>
+<p>Uso típico en CitaCompletaService:</p>
+<ul>
+<li>Se llama después de crear exitosamente una cita completa</li>
+<li>FechaExpiracion típicamente se establece como DateTime.Now.AddDays(30)</li>
+<li>El token retornado se incluye en el correo de confirmación</li>
+<li>Permite al cliente acceder a información de la cita usando solo el token</li>
+</ul>
+<p>Consideraciones de seguridad:</p>
+<ul>
+<li>El token no contiene información sensible en su estructura</li>
+<li>Su conocimiento permite acceso solo a información de la cita asociada</li>
+<li>La expiración limita la ventana temporal de acceso</li>
+<li>No se requiere almacenamiento adicional de credenciales por parte del cliente</li>
+</ul>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbupdateexception">DbUpdateException</a></dt>
+    <dd><p>Si hay problemas de integridad referencial o persistencia</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>Si el IdCita no existe o es inválido</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_ObtenerPorTokenAsync_" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync*"></a>
+
+  <h3 id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_ObtenerPorTokenAsync_System_Guid_" data-uid="CitasCoperex.Services.FormularioServices.FormularioGeneradoService.ObtenerPorTokenAsync(System.Guid)">
+  ObtenerPorTokenAsync(Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs/#L189"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recupera información completa de una cita usando su token único asociado.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenAsync(Guid token)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Token GUID único que identifica el formulario generado</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="CitasCoperex.DTOs.FormulariosDTO.FormularioGeneradoByTokenDto.html">FormularioGeneradoByTokenDto</a>&gt;</dt>
+    <dd><p>DTO con información completa de la cita y validación de vigencia, o null si no existe</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CitasCoperex_Services_FormularioServices_FormularioGeneradoService_ObtenerPorTokenAsync_System_Guid__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Este método implementa la funcionalidad principal de acceso público mediante tokens:</p>
+<p>Proceso de consulta:</p>
+<ol>
+<li>Busca formulario por token exacto en base de datos</li>
+<li>Carga eager loading de toda la información relacionada de la cita</li>
+<li>AutoMapper convierte a FormularioGeneradoByTokenDto con validación automática</li>
+<li>EsValido se calcula automáticamente comparando fechas de expiración</li>
+<li>Se incluye información completa de cita, cliente, horario y ventanilla</li>
+</ol>
+<p>Navegaciones cargadas mediante Include/ThenInclude:</p>
+<ul>
+<li>IdCitaNavigation: Información básica de la cita</li>
+<li>IdClienteNavigation: Datos del cliente (nombre, teléfono, email, CUI)</li>
+<li>IdHorarioVentanillaNavigation: Asignación de horario y ventanilla</li>
+<li>IdHorarioNavigation: Información temporal (fecha, hora inicio, hora fin)</li>
+<li>IdVentanillaNavigation: Información de ventanilla y vendedor asignado</li>
+</ul>
+<p>Validación automática de vigencia:</p>
+<ul>
+<li>AutoMapper calcula EsValido: FechaExpiracion == null || FechaExpiracion &gt; DateTime.Now</li>
+<li>Tokens sin FechaExpiracion se consideran válidos indefinidamente</li>
+<li>Tokens expirados se marcan como inválidos pero se retorna la información</li>
+<li>El cliente puede decidir cómo manejar tokens expirados</li>
+</ul>
+<p>Información incluida en la respuesta:</p>
+<ul>
+<li>Token: GUID original para referencia</li>
+<li>EsValido: Booleano indicando vigencia actual del token</li>
+<li>Cita: CitaReadDto con información completa incluyendo:
+<ul>
+<li>Datos del cliente completos</li>
+<li>Información de horario con fecha y horas</li>
+<li>Datos de ventanilla y vendedor asignado</li>
+<li>Estado de la cita y observaciones</li>
+</ul>
+</li>
+</ul>
+<p>Casos de uso del método:</p>
+<ul>
+<li>Acceso público a información de citas desde correos electrónicos</li>
+<li>Validación de tokens en interfaces web sin autenticación</li>
+<li>Consulta de información completa para confirmación o modificación</li>
+<li>Verificación de vigencia antes de mostrar información sensible</li>
+</ul>
+<p>Optimizaciones de rendimiento:</p>
+<ul>
+<li>Single query con múltiples Include para cargar toda la información necesaria</li>
+<li>Uso de FirstOrDefaultAsync para búsqueda eficiente por índice de token</li>
+<li>Eager loading previene N+1 queries al acceder a navegaciones</li>
+<li>AutoMapper optimizado para conversión rápida de entidades complejas</li>
+</ul>
+<p>Consideraciones de seguridad:</p>
+<ul>
+<li>Solo se puede acceder a información de la cita específica asociada al token</li>
+<li>No se exponen tokens de otras citas o información de otros clientes</li>
+<li>La validación de vigencia previene uso de tokens antiguos</li>
+<li>Información sensible limitada a lo necesario para el propósito de la cita</li>
+</ul>
+<p>Manejo de errores:</p>
+<ul>
+<li>Retorna null si el token no existe (no se encontró formulario)</li>
+<li>No lanza excepciones por tokens inválidos o expirados</li>
+<li>Permite al cliente manejar graciosamente casos de tokens no encontrados</li>
+<li>Include anidados están protegidos contra navegaciones null</li>
+</ul>
+</div>
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Services/FormularioServices/FormularioGeneradoService.cs/#L48" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

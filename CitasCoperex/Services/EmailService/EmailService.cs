@@ -41,63 +41,63 @@ namespace CitasCoperex.Services.EmailService
 
                 var builder = new BodyBuilder();
                 builder.HtmlBody = $@"
-        <html>
-        <head>
-            <style>
-                body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
-                .container {{ width: 100%; max-width: 600px; margin: 0 auto; padding: 20px; }}
-                h1 {{ color: #007bff; text-align: center; }}
-                .cita-details {{ background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #007bff; }}
-                .btn {{ display: inline-block; padding: 12px 30px; background-color: #007bff; color: #ffffff !important; text-decoration: none; border-radius: 5px; font-weight: bold; }}
-                .btn:hover {{ background-color: #0056b3; color: #ffffff !important; }}
-                .important-info {{ background-color: #fff3cd; padding: 15px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #ffc107; }}
-                .footer {{ margin-top: 30px; font-size: 0.8em; color: #666; text-align: center; }}
-                .text-center {{ text-align: center; }}
-            </style>
-        </head>
-        <body>
-            <div class='container'>
-                <h1>✅ ¡su cita ha sido confirmada!</h1>
+                <html>
+                <head>
+                    <style>
+                        body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
+                        .container {{ width: 100%; max-width: 600px; margin: 0 auto; padding: 20px; }}
+                        h1 {{ color: #007bff; text-align: center; }}
+                        .cita-details {{ background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #007bff; }}
+                        .btn {{ display: inline-block; padding: 12px 30px; background-color: #007bff; color: #ffffff !important; text-decoration: none; border-radius: 5px; font-weight: bold; }}
+                        .btn:hover {{ background-color: #0056b3; color: #ffffff !important; }}
+                        .important-info {{ background-color: #fff3cd; padding: 15px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #ffc107; }}
+                        .footer {{ margin-top: 30px; font-size: 0.8em; color: #666; text-align: center; }}
+                        .text-center {{ text-align: center; }}
+                    </style>
+                </head>
+                <body>
+                    <div class='container'>
+                        <h1>✅ ¡su cita ha sido confirmada!</h1>
                 
-                <p>Estimado/a <strong>{nombreCliente}</strong>,</p>
+                        <p>Estimado/a <strong>{nombreCliente}</strong>,</p>
                 
-                <p>Su cita ha sido programada exitosamente. A continuación, encontrará los detalles:</p>
+                        <p>Su cita ha sido programada exitosamente. A continuación, encontrará los detalles:</p>
                 
-                <div class='cita-details'>
-                    <h3>📋 Detalles de su Cita</h3>
-                    <p><strong>📅 Fecha:</strong> {fechaCita:dddd, dd 'de' MMMM 'de' yyyy}</p>
-                    <p><strong>🕐 Horario:</strong> {horaInicioStr} - {horaFinStr}</p>
-                    <p><strong>🏢 Ventanilla:</strong> Número {numeroVentanilla}</p>
-                </div>
+                        <div class='cita-details'>
+                            <h3>📋 Detalles de su Cita</h3>
+                            <p><strong>📅 Fecha:</strong> {fechaCita:dddd, dd 'de' MMMM 'de' yyyy}</p>
+                            <p><strong>🕐 Horario:</strong> {horaInicioStr} - {horaFinStr}</p>
+                            <p><strong>🏢 Ventanilla:</strong> Número {numeroVentanilla}</p>
+                        </div>
                 
-                <div style='margin: 25px 0; padding: 15px; background-color: #d1ecf1; border-radius: 5px; border-left: 4px solid #17a2b8;'>
-                    <h3>ℹ️ Información Importante</h3>
-                    <ul>
-                        <strong>Por favor ingrese al enlace para imprimir el formulario que deberá presentar el día de su cita.</strong>
-                        <li>Una vez ingresado al enlace encontrará el botón de <strong>imprimir.</strong></li>
-                        <li>imprima el formulario según sus preferencias de impresión y presentelo el día de su cita.</li>
-                        <li>Le recomendamos presentarse <strong>15 minutos antes</strong> de su hora programada.</li>
-                    </ul>
-                </div>
+                        <div style='margin: 25px 0; padding: 15px; background-color: #d1ecf1; border-radius: 5px; border-left: 4px solid #17a2b8;'>
+                            <h3>ℹ️ Información Importante</h3>
+                            <ul>
+                                <strong>Por favor ingrese al enlace para imprimir el formulario que deberá presentar el día de su cita.</strong>
+                                <li>Una vez ingresado al enlace encontrará el botón de <strong>imprimir.</strong></li>
+                                <li>imprima el formulario según sus preferencias de impresión y presentelo el día de su cita.</li>
+                                <li>Le recomendamos presentarse <strong>15 minutos antes</strong> de su hora programada.</li>
+                            </ul>
+                        </div>
 
-                <div class='text-center'>
-                    <a href='{urlFormulario}' class='btn' style='color: #ffffff !important; text-decoration: none;'>🔗 Acceder para imprimir</a>
-                </div>
+                        <div class='text-center'>
+                            <a href='{urlFormulario}' class='btn' style='color: #ffffff !important; text-decoration: none;'>🔗 Acceder para imprimir</a>
+                        </div>
                  
-                <div style='text-align: center; margin-top: 40px;'>
-                    <p style='font-size: 16px; color: #007bff;'>
-                        <strong>¡Lo esperamos!</strong>
-                    </p>
-                </div>
+                        <div style='text-align: center; margin-top: 40px;'>
+                            <p style='font-size: 16px; color: #007bff;'>
+                                <strong>¡Lo esperamos!</strong>
+                            </p>
+                        </div>
                 
-                <div class='footer'>
-                    <hr style='border: none; border-top: 1px solid #ddd; margin: 20px 0;'>
-                    <p>Este es un correo automático, por favor no responda a este mensaje.</p>
-                    <p>© 2025 Coperex - Todos los derechos reservados.</p>
-                </div>
-            </div>
-        </body>
-        </html>";
+                        <div class='footer'>
+                            <hr style='border: none; border-top: 1px solid #ddd; margin: 20px 0;'>
+                            <p>Este es un correo automático, por favor no responda a este mensaje.</p>
+                            <p>© 2025 Coperex - Todos los derechos reservados.</p>
+                        </div>
+                    </div>
+                </body>
+                </html>";
 
                 email.Body = builder.ToMessageBody();
 
@@ -117,7 +117,7 @@ namespace CitasCoperex.Services.EmailService
             }
         }
 
-        public async Task<bool> EnviarCorreoNotificacionVendedorAsync(string emailVendedor, string nombreVendedor, string nombreCliente, string telefonoCliente, string emailCliente, string cui, DateTime fechaCita, TimeSpan horaInicio, TimeSpan horaFin, int numeroVentanilla, string observaciones)
+        public async Task<bool> EnviarCorreoNotificacionVendedorAsync(string emailVendedor, string nombreVendedor, string nombreCliente, string telefonoCliente, string emailCliente, string cui, DateTime fechaCita, TimeSpan horaInicio, TimeSpan horaFin, int numeroVentanilla, string observaciones, int numeroCita)
         {
             if (string.IsNullOrEmpty(emailVendedor) || string.IsNullOrEmpty(nombreVendedor))
             {
@@ -129,7 +129,7 @@ namespace CitasCoperex.Services.EmailService
                 var email = new MimeMessage();
                 email.From.Add(MailboxAddress.Parse(_configuration["EmailSettings:From"]));
                 email.To.Add(MailboxAddress.Parse(emailVendedor));
-                email.Subject = $"Nueva Cita Programada - Ventanilla {numeroVentanilla}";
+                email.Subject = $"Nueva Cita #{numeroCita} - Ventanilla {numeroVentanilla}";
 
                 // Formatear las horas de manera simple
                 var horaInicioStr = $"{horaInicio.Hours:D2}:{horaInicio.Minutes:D2}";
@@ -160,6 +160,7 @@ namespace CitasCoperex.Services.EmailService
                 
                 <div class='cita-details'>
                     <h3>🏢 Información de la Cita</h3>
+                    <p><strong>🎫 Número de Cita:</strong> {numeroCita}</p>
                     <p><strong>📅 Fecha:</strong> {fechaCita:dddd, dd 'de' MMMM 'de' yyyy}</p>
                     <p><strong>🕐 Horario:</strong> {horaInicioStr} - {horaFinStr}</p>
                     <p><strong>🏢 Ventanilla:</strong> Número {numeroVentanilla}</p>

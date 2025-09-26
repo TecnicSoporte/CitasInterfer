@@ -1,0 +1,101 @@
+### YamlMime:ManagedReference
+items:
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  id: CitasCoperex.Models
+  children:
+  - CitasCoperex.Models.Cita
+  - CitasCoperex.Models.CitasCoperexContext
+  - CitasCoperex.Models.Cliente
+  - CitasCoperex.Models.FormulariosGenerado
+  - CitasCoperex.Models.Horario
+  - CitasCoperex.Models.HorarioVentanilla
+  - CitasCoperex.Models.Vendedor
+  - CitasCoperex.Models.Ventanilla
+  langs:
+  - csharp
+  - vb
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  type: Namespace
+  assemblies:
+  - CitasCoperex
+references:
+- uid: CitasCoperex.Models.Cita
+  commentId: T:CitasCoperex.Models.Cita
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Cita.html
+  name: Cita
+  nameWithType: Cita
+  fullName: CitasCoperex.Models.Cita
+- uid: CitasCoperex.Models.CitasCoperexContext
+  commentId: T:CitasCoperex.Models.CitasCoperexContext
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.CitasCoperexContext.html
+  name: CitasCoperexContext
+  nameWithType: CitasCoperexContext
+  fullName: CitasCoperex.Models.CitasCoperexContext
+- uid: CitasCoperex.Models.Cliente
+  commentId: T:CitasCoperex.Models.Cliente
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Cliente.html
+  name: Cliente
+  nameWithType: Cliente
+  fullName: CitasCoperex.Models.Cliente
+- uid: CitasCoperex.Models.FormulariosGenerado
+  commentId: T:CitasCoperex.Models.FormulariosGenerado
+  href: CitasCoperex.Models.FormulariosGenerado.html
+  name: FormulariosGenerado
+  nameWithType: FormulariosGenerado
+  fullName: CitasCoperex.Models.FormulariosGenerado
+- uid: CitasCoperex.Models.Horario
+  commentId: T:CitasCoperex.Models.Horario
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Horario.html
+  name: Horario
+  nameWithType: Horario
+  fullName: CitasCoperex.Models.Horario
+- uid: CitasCoperex.Models.HorarioVentanilla
+  commentId: T:CitasCoperex.Models.HorarioVentanilla
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.HorarioVentanilla.html
+  name: HorarioVentanilla
+  nameWithType: HorarioVentanilla
+  fullName: CitasCoperex.Models.HorarioVentanilla
+- uid: CitasCoperex.Models.Vendedor
+  commentId: T:CitasCoperex.Models.Vendedor
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Vendedor.html
+  name: Vendedor
+  nameWithType: Vendedor
+  fullName: CitasCoperex.Models.Vendedor
+- uid: CitasCoperex.Models.Ventanilla
+  commentId: T:CitasCoperex.Models.Ventanilla
+  parent: CitasCoperex.Models
+  href: CitasCoperex.Models.Ventanilla.html
+  name: Ventanilla
+  nameWithType: Ventanilla
+  fullName: CitasCoperex.Models.Ventanilla
+- uid: CitasCoperex.Models
+  commentId: N:CitasCoperex.Models
+  href: CitasCoperex.html
+  name: CitasCoperex.Models
+  nameWithType: CitasCoperex.Models
+  fullName: CitasCoperex.Models
+  spec.csharp:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
+  spec.vb:
+  - uid: CitasCoperex
+    name: CitasCoperex
+    href: CitasCoperex.html
+  - name: .
+  - uid: CitasCoperex.Models
+    name: Models
+    href: CitasCoperex.Models.html
