@@ -85,23 +85,23 @@
         </div>
 
         <article data-uid="">
-<h1 id="disponibilidadhub---signalr-en-tiempo-real">DisponibilidadHub - SignalR en Tiempo Real</h1>
+<h1 id="disponibilidadhub---signalr-en-tiempo-real" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="1">DisponibilidadHub - SignalR en Tiempo Real</h1>
 
-<p>El <code>DisponibilidadHub</code> es el centro de comunicación en tiempo real del sistema, notificando instantáneamente cambios de disponibilidad a todos los clientes conectados.</p>
-<h2 id="información-general">Información General</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.Hubs.DisponibilidadHub</code>
-<strong>Hereda de</strong>: <code>Hub&lt;IDisponibilidadClient&gt;</code>
-<strong>Propósito</strong>: Comunicación bidireccional en tiempo real sobre cambios de disponibilidad</p>
-<h3 id="características-principales">Características Principales</h3>
-<ul>
-<li><strong>Comunicación type-safe</strong> mediante <code>IDisponibilidadClient</code></li>
-<li><strong>Gestión de grupos</strong> para notificaciones dirigidas</li>
-<li><strong>Limpieza automática</strong> de conexiones al desconectar</li>
-<li><strong>Escalabilidad</strong> compatible con backplane de Redis</li>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="3">El <code sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="3">DisponibilidadHub</code> es el centro de comunicación en tiempo real del sistema, notificando instantáneamente cambios de disponibilidad a todos los clientes conectados.</p>
+<h2 id="información-general" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="5">Información General</h2>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="7"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="7">Ubicación</strong>: <code sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="7">CitasCoperex.Hubs.DisponibilidadHub</code>
+<strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="8">Hereda de</strong>: <code sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="8">Hub&lt;IDisponibilidadClient&gt;</code>
+<strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="9">Propósito</strong>: Comunicación bidireccional en tiempo real sobre cambios de disponibilidad</p>
+<h3 id="características-principales" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="11">Características Principales</h3>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="13">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="13"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="13">Comunicación type-safe</strong> mediante <code sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="13">IDisponibilidadClient</code></li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="14"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="14">Gestión de grupos</strong> para notificaciones dirigidas</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="15"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="15">Limpieza automática</strong> de conexiones al desconectar</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="16"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="16">Escalabilidad</strong> compatible con backplane de Redis</li>
 </ul>
-<h2 id="arquitectura-signalr">Arquitectura SignalR</h2>
-<h3 id="patrón-hub-client">Patrón Hub-Client</h3>
-<pre><code class="lang-mermaid">graph TB
+<h2 id="arquitectura-signalr" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="18">Arquitectura SignalR</h2>
+<h3 id="patrón-hub-client" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="20">Patrón Hub-Client</h3>
+<pre><code class="lang-mermaid" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="22">graph TB
     A[Clientes Web] --&gt; B[DisponibilidadHub]
     B --&gt; C[IDisponibilidadClient Interface]
     C --&gt; D[Métodos del Cliente]
@@ -113,24 +113,24 @@
     D --&gt; H[HorarioNoDisponible]
     D --&gt; I[ActualizarVentanillasDisponibles]
 </code></pre>
-<h3 id="interfaz-idisponibilidadclient">Interfaz IDisponibilidadClient</h3>
-<p>Define los métodos que pueden invocarse en los clientes:</p>
-<pre><code class="lang-csharp">public interface IDisponibilidadClient
+<h3 id="interfaz-idisponibilidadclient" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="36">Interfaz IDisponibilidadClient</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="38">Define los métodos que pueden invocarse en los clientes:</p>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="40">public interface IDisponibilidadClient
 {
     Task FechaNoDisponible(string fecha);
     Task HorarioNoDisponible(int idHorario);
     Task ActualizarVentanillasDisponibles(int idHorario, int ventanillas);
 }
 </code></pre>
-<h2 id="métodos-del-hub">Métodos del Hub</h2>
-<h3 id="joingroupstring-groupname">JoinGroup(string groupName)</h3>
-<p>Añade la conexión actual a un grupo específico para recibir notificaciones dirigidas.</p>
-<h4 id="parámetros">Parámetros</h4>
-<ul>
-<li><code>groupName</code>: Nombre del grupo al cual unirse</li>
+<h2 id="métodos-del-hub" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="49">Métodos del Hub</h2>
+<h3 id="joingroupstring-groupname" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="51">JoinGroup(string groupName)</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="53">Añade la conexión actual a un grupo específico para recibir notificaciones dirigidas.</p>
+<h4 id="parámetros" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="55">Parámetros</h4>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="56">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="56"><code sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="56">groupName</code>: Nombre del grupo al cual unirse</li>
 </ul>
-<h4 id="ejemplos-de-grupos">Ejemplos de Grupos</h4>
-<pre><code class="lang-javascript">// Usuarios viendo una fecha específica
+<h4 id="ejemplos-de-grupos" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="58">Ejemplos de Grupos</h4>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="59">// Usuarios viendo una fecha específica
 await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;);
 
 // Usuarios consultando un horario específico
@@ -142,17 +142,17 @@ await connection.invoke(&quot;JoinGroup&quot;, &quot;calendarioGeneral&quot;);
 // Personal administrativo
 await connection.invoke(&quot;JoinGroup&quot;, &quot;admin&quot;);
 </code></pre>
-<h4 id="ventajas-de-la-agrupación">Ventajas de la Agrupación</h4>
-<ul>
-<li><strong>Reduce tráfico</strong> enviando solo notificaciones relevantes</li>
-<li><strong>Mejora rendimiento</strong> del servidor</li>
-<li><strong>Experiencias personalizadas</strong> según contexto del usuario</li>
-<li><strong>Facilita debugging</strong> y monitoreo</li>
+<h4 id="ventajas-de-la-agrupación" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="73">Ventajas de la Agrupación</h4>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="74">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="74"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="74">Reduce tráfico</strong> enviando solo notificaciones relevantes</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="75"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="75">Mejora rendimiento</strong> del servidor</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="76"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="76">Experiencias personalizadas</strong> según contexto del usuario</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="77"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="77">Facilita debugging</strong> y monitoreo</li>
 </ul>
-<h3 id="leavegroupstring-groupname">LeaveGroup(string groupName)</h3>
-<p>Remueve la conexión actual de un grupo específico.</p>
-<h4 id="casos-de-uso">Casos de Uso</h4>
-<pre><code class="lang-javascript">// Usuario navega de una fecha a otra
+<h3 id="leavegroupstring-groupname" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="79">LeaveGroup(string groupName)</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="81">Remueve la conexión actual de un grupo específico.</p>
+<h4 id="casos-de-uso" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="83">Casos de Uso</h4>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="84">// Usuario navega de una fecha a otra
 await connection.invoke(&quot;LeaveGroup&quot;, &quot;fecha-2024-03-15&quot;);
 await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-16&quot;);
 
@@ -160,31 +160,31 @@ await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-16&quot;);
 await connection.invoke(&quot;LeaveGroup&quot;, &quot;horario-123&quot;);
 await connection.invoke(&quot;JoinGroup&quot;, &quot;calendarioGeneral&quot;);
 </code></pre>
-<h4 id="beneficios">Beneficios</h4>
-<ul>
-<li><strong>Optimización de recursos</strong> del servidor</li>
-<li><strong>Mejor experiencia</strong> sin notificaciones irrelevantes</li>
-<li><strong>Debugging más preciso</strong> con grupos específicos</li>
+<h4 id="beneficios" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="94">Beneficios</h4>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="95">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="95"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="95">Optimización de recursos</strong> del servidor</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="96"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="96">Mejor experiencia</strong> sin notificaciones irrelevantes</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="97"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="97">Debugging más preciso</strong> con grupos específicos</li>
 </ul>
-<h3 id="ondisconnectedasyncexception-exception">OnDisconnectedAsync(Exception? exception)</h3>
-<p>Maneja la desconexión automática de clientes.</p>
-<h4 id="funcionalidades">Funcionalidades</h4>
-<ul>
-<li><strong>Limpieza automática</strong> de todos los grupos</li>
-<li><strong>Liberación de recursos</strong> asociados</li>
-<li><strong>Logging opcional</strong> para monitoreo</li>
+<h3 id="ondisconnectedasyncexception-exception" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="99">OnDisconnectedAsync(Exception? exception)</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="101">Maneja la desconexión automática de clientes.</p>
+<h4 id="funcionalidades" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="103">Funcionalidades</h4>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="104">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="104"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="104">Limpieza automática</strong> de todos los grupos</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="105"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="105">Liberación de recursos</strong> asociados</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="106"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="106">Logging opcional</strong> para monitoreo</li>
 </ul>
-<h4 id="tipos-de-desconexión">Tipos de Desconexión</h4>
-<ul>
-<li><strong>Normal</strong>: Usuario cierra navegador o navega fuera</li>
-<li><strong>Por timeout</strong>: Problemas de red o inactividad</li>
-<li><strong>Por error</strong>: Problemas del servidor o excepciones</li>
-<li><strong>Programática</strong>: Aplicación llama explícitamente a disconnect()</li>
+<h4 id="tipos-de-desconexión" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="108">Tipos de Desconexión</h4>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="109">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="109"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="109">Normal</strong>: Usuario cierra navegador o navega fuera</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="110"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="110">Por timeout</strong>: Problemas de red o inactividad</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="111"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="111">Por error</strong>: Problemas del servidor o excepciones</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="112"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="112">Programática</strong>: Aplicación llama explícitamente a disconnect()</li>
 </ul>
-<h2 id="integración-con-el-sistema">Integración con el Sistema</h2>
-<h3 id="disponibilidadnotificationservice">DisponibilidadNotificationService</h3>
-<p>Servicio que utiliza el Hub para enviar notificaciones:</p>
-<pre><code class="lang-csharp">public class DisponibilidadNotificationService
+<h2 id="integración-con-el-sistema" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="114">Integración con el Sistema</h2>
+<h3 id="disponibilidadnotificationservice" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="116">DisponibilidadNotificationService</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="118">Servicio que utiliza el Hub para enviar notificaciones:</p>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="120">public class DisponibilidadNotificationService
 {
     private readonly IHubContext&lt;DisponibilidadHub, IDisponibilidadClient&gt; _hubContext;
 
@@ -207,9 +207,9 @@ await connection.invoke(&quot;JoinGroup&quot;, &quot;calendarioGeneral&quot;);
     }
 }
 </code></pre>
-<h3 id="citacompletaservice">CitaCompletaService</h3>
-<p>Disparador principal de notificaciones:</p>
-<pre><code class="lang-csharp">public async Task&lt;CitaReadDto&gt; CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
+<h3 id="citacompletaservice" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="145">CitaCompletaService</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="147">Disparador principal de notificaciones:</p>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="149">public async Task&lt;CitaReadDto&gt; CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
 {
     // ... creación de cita ...
 
@@ -226,9 +226,9 @@ await connection.invoke(&quot;JoinGroup&quot;, &quot;calendarioGeneral&quot;);
     return citaCreada;
 }
 </code></pre>
-<h2 id="configuración-del-sistema">Configuración del Sistema</h2>
-<h3 id="programcs">Program.cs</h3>
-<pre><code class="lang-csharp">// Registrar SignalR
+<h2 id="configuración-del-sistema" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="168">Configuración del Sistema</h2>
+<h3 id="programcs" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="170">Program.cs</h3>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="172">// Registrar SignalR
 builder.Services.AddSignalR();
 
 // Registrar servicios relacionados
@@ -239,8 +239,8 @@ var app = builder.Build();
 // Configurar endpoint del hub
 app.MapHub&lt;DisponibilidadHub&gt;(&quot;/DisponibilidadHub&quot;);
 </code></pre>
-<h3 id="cliente-javascriptblazor">Cliente JavaScript/Blazor</h3>
-<pre><code class="lang-javascript">// Establecer conexión
+<h3 id="cliente-javascriptblazor" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="185">Cliente JavaScript/Blazor</h3>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="187">// Establecer conexión
 const connection = new signalR.HubConnectionBuilder()
     .withUrl(&quot;/DisponibilidadHub&quot;)
     .build();
@@ -270,11 +270,11 @@ await connection.start();
 // Unirse a grupos relevantes
 await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;);
 </code></pre>
-<h2 id="casos-de-uso-en-tiempo-real">Casos de Uso en Tiempo Real</h2>
-<h3 id="1-sistema-de-citas-concurrentes">1. Sistema de Citas Concurrentes</h3>
-<p><strong>Problema</strong>: Múltiples usuarios consultando disponibilidad simultáneamente</p>
-<p><strong>Solución</strong>:</p>
-<pre><code class="lang-javascript">// Usuario A está viendo horarios del 15 de marzo
+<h2 id="casos-de-uso-en-tiempo-real" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="219">Casos de Uso en Tiempo Real</h2>
+<h3 id="1-sistema-de-citas-concurrentes" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="221">1. Sistema de Citas Concurrentes</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="223"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="223">Problema</strong>: Múltiples usuarios consultando disponibilidad simultáneamente</p>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="225"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="225">Solución</strong>:</p>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="226">// Usuario A está viendo horarios del 15 de marzo
 await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;);
 
 // Usuario B crea una cita, agotando un horario
@@ -284,10 +284,10 @@ connection.on(&quot;HorarioNoDisponible&quot;, function(idHorario) {
     $(&quot;#horario-&quot; + idHorario).addClass(&quot;no-disponible&quot;);
 });
 </code></pre>
-<h3 id="2-actualizaciones-de-capacidad">2. Actualizaciones de Capacidad</h3>
-<p><strong>Problema</strong>: Mostrar información precisa de ventanillas disponibles</p>
-<p><strong>Solución</strong>:</p>
-<pre><code class="lang-javascript">// Usuario viendo horario específico
+<h3 id="2-actualizaciones-de-capacidad" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="238">2. Actualizaciones de Capacidad</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="240"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="240">Problema</strong>: Mostrar información precisa de ventanillas disponibles</p>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="242"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="242">Solución</strong>:</p>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="243">// Usuario viendo horario específico
 await connection.invoke(&quot;JoinGroup&quot;, &quot;horario-123&quot;);
 
 // Recibir actualizaciones de capacidad en tiempo real
@@ -299,10 +299,10 @@ connection.on(&quot;ActualizarVentanillasDisponibles&quot;, function(idHorario, 
     }
 });
 </code></pre>
-<h3 id="3-administración-en-tiempo-real">3. Administración en Tiempo Real</h3>
-<p><strong>Problema</strong>: Personal administrativo necesita visibilidad completa</p>
-<p><strong>Solución</strong>:</p>
-<pre><code class="lang-javascript">// Administradores reciben todas las notificaciones
+<h3 id="3-administración-en-tiempo-real" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="257">3. Administración en Tiempo Real</h3>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="259"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="259">Problema</strong>: Personal administrativo necesita visibilidad completa</p>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="261"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="261">Solución</strong>:</p>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="262">// Administradores reciben todas las notificaciones
 await connection.invoke(&quot;JoinGroup&quot;, &quot;admin&quot;);
 
 connection.on(&quot;FechaNoDisponible&quot;, function(fecha) {
@@ -315,27 +315,27 @@ connection.on(&quot;HorarioNoDisponible&quot;, function(idHorario) {
     actualizarMetricasUtilizacion(idHorario);
 });
 </code></pre>
-<h2 id="consideraciones-de-rendimiento">Consideraciones de Rendimiento</h2>
-<h3 id="gestión-de-conexiones">Gestión de Conexiones</h3>
-<ul>
-<li><strong>Limpieza automática</strong> al desconectar previene memory leaks</li>
-<li><strong>Grupos específicos</strong> reducen tráfico innecesario</li>
-<li><strong>Operaciones idempotentes</strong> evitan errores de estado</li>
+<h2 id="consideraciones-de-rendimiento" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="277">Consideraciones de Rendimiento</h2>
+<h3 id="gestión-de-conexiones" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="279">Gestión de Conexiones</h3>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="281">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="281"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="281">Limpieza automática</strong> al desconectar previene memory leaks</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="282"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="282">Grupos específicos</strong> reducen tráfico innecesario</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="283"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="283">Operaciones idempotentes</strong> evitan errores de estado</li>
 </ul>
-<h3 id="escalabilidad">Escalabilidad</h3>
-<pre><code class="lang-csharp">// Para escalamiento horizontal con Redis
+<h3 id="escalabilidad" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="285">Escalabilidad</h3>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="287">// Para escalamiento horizontal con Redis
 builder.Services.AddSignalR()
     .AddStackExchangeRedis(connectionString);
 </code></pre>
-<h3 id="optimizaciones">Optimizaciones</h3>
-<ul>
-<li><strong>Notificaciones dirigidas</strong> usando grupos en lugar de broadcast masivo</li>
-<li><strong>Batching de notificaciones</strong> cuando sea apropiado</li>
-<li><strong>Validación de disponibilidad</strong> antes de enviar notificaciones</li>
+<h3 id="optimizaciones" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="293">Optimizaciones</h3>
+<ul sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="295">
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="295"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="295">Notificaciones dirigidas</strong> usando grupos en lugar de broadcast masivo</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="296"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="296">Batching de notificaciones</strong> cuando sea apropiado</li>
+<li sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="297"><strong sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="297">Validación de disponibilidad</strong> antes de enviar notificaciones</li>
 </ul>
-<h2 id="patrones-de-manejo-de-errores">Patrones de Manejo de Errores</h2>
-<h3 id="reconexión-automática">Reconexión Automática</h3>
-<pre><code class="lang-javascript">connection.onclose(async () =&gt; {
+<h2 id="patrones-de-manejo-de-errores" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="299">Patrones de Manejo de Errores</h2>
+<h3 id="reconexión-automática" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="301">Reconexión Automática</h3>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="303">connection.onclose(async () =&gt; {
     // Intentar reconectar automáticamente
     await start();
 
@@ -353,8 +353,8 @@ async function start() {
     }
 }
 </code></pre>
-<h3 id="manejo-de-grupos-perdidos">Manejo de Grupos Perdidos</h3>
-<pre><code class="lang-javascript">// Verificar estado de grupos después de reconectar
+<h3 id="manejo-de-grupos-perdidos" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="323">Manejo de Grupos Perdidos</h3>
+<pre><code class="lang-javascript" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="325">// Verificar estado de grupos después de reconectar
 connection.onreconnected(async () =&gt; {
     // Re-unirse a grupos según estado actual de la aplicación
     const currentDate = getCurrentSelectedDate();
@@ -368,9 +368,9 @@ connection.onreconnected(async () =&gt; {
     }
 });
 </code></pre>
-<h2 id="monitoreo-y-debugging">Monitoreo y Debugging</h2>
-<h3 id="logging-de-conexiones">Logging de Conexiones</h3>
-<pre><code class="lang-csharp">public override async Task OnConnectedAsync()
+<h2 id="monitoreo-y-debugging" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="341">Monitoreo y Debugging</h2>
+<h3 id="logging-de-conexiones" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="343">Logging de Conexiones</h3>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="345">public override async Task OnConnectedAsync()
 {
     var connectionId = Context.ConnectionId;
     var user = Context.User?.Identity?.Name ?? &quot;Anonymous&quot;;
@@ -380,15 +380,15 @@ connection.onreconnected(async () =&gt; {
     await base.OnConnectedAsync();
 }
 </code></pre>
-<h3 id="métricas-de-grupos">Métricas de Grupos</h3>
-<pre><code class="lang-csharp">// Extensión para monitorear grupos activos
+<h3 id="métricas-de-grupos" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="357">Métricas de Grupos</h3>
+<pre><code class="lang-csharp" sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="359">// Extensión para monitorear grupos activos
 public async Task&lt;int&gt; GetGroupMemberCount(string groupName)
 {
     // Implementación específica según backplane utilizado
     // Redis, SQL Server, etc.
 }
 </code></pre>
-<p>El <code>DisponibilidadHub</code> es fundamental para proporcionar una experiencia de usuario fluida y actualizada en tiempo real, eliminando la necesidad de polling y garantizando que todos los usuarios tengan información precisa sobre la disponibilidad del sistema.</p>
+<p sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="368">El <code sourcefile="articles/hubs/disponibilidad-hub.md" sourcestartlinenumber="368">DisponibilidadHub</code> es fundamental para proporcionar una experiencia de usuario fluida y actualizada en tiempo real, eliminando la necesidad de polling y garantizando que todos los usuarios tengan información precisa sobre la disponibilidad del sistema.</p>
 
 </article>
 

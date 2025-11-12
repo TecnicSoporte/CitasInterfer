@@ -85,112 +85,112 @@
         </div>
 
         <article data-uid="">
-<h1 id="servicios-de-negocio---citascoperex">Servicios de Negocio - CitasCoperex</h1>
+<h1 id="servicios-de-negocio---citascoperex" sourcefile="articles/services/index.md" sourcestartlinenumber="1">Servicios de Negocio - CitasCoperex</h1>
 
-<p>Los servicios del sistema encapsulan la lógica de negocio compleja, coordinando operaciones entre múltiples entidades y proporcionando funcionalidades de alto nivel.</p>
-<h2 id="-arquitectura-de-servicios">🏗️ Arquitectura de Servicios</h2>
-<h3 id="principios-de-diseño">Principios de Diseño</h3>
-<ul>
-<li><strong>Single Responsibility</strong>: Cada servicio tiene una responsabilidad específica</li>
-<li><strong>Dependency Injection</strong>: Todas las dependencias inyectadas vía constructor</li>
-<li><strong>Separation of Concerns</strong>: Lógica de negocio separada de acceso a datos</li>
-<li><strong>Transaction Management</strong>: Operaciones atómicas con rollback automático</li>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="3">Los servicios del sistema encapsulan la lógica de negocio compleja, coordinando operaciones entre múltiples entidades y proporcionando funcionalidades de alto nivel.</p>
+<h2 id="-arquitectura-de-servicios" sourcefile="articles/services/index.md" sourcestartlinenumber="5">🏗️ Arquitectura de Servicios</h2>
+<h3 id="principios-de-diseño" sourcefile="articles/services/index.md" sourcestartlinenumber="7">Principios de Diseño</h3>
+<ul sourcefile="articles/services/index.md" sourcestartlinenumber="9">
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="9"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="9">Single Responsibility</strong>: Cada servicio tiene una responsabilidad específica</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="10"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="10">Dependency Injection</strong>: Todas las dependencias inyectadas vía constructor</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="11"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="11">Separation of Concerns</strong>: Lógica de negocio separada de acceso a datos</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="12"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="12">Transaction Management</strong>: Operaciones atómicas con rollback automático</li>
 </ul>
-<h3 id="patrones-implementados">Patrones Implementados</h3>
-<table>
+<h3 id="patrones-implementados" sourcefile="articles/services/index.md" sourcestartlinenumber="14">Patrones Implementados</h3>
+<table sourcefile="articles/services/index.md" sourcestartlinenumber="16">
 <thead>
-<tr>
-<th>Patrón</th>
-<th>Descripción</th>
-<th>Ejemplos</th>
+<tr sourcefile="articles/services/index.md" sourcestartlinenumber="16">
+<th sourcefile="articles/services/index.md" sourcestartlinenumber="16">Patrón</th>
+<th sourcefile="articles/services/index.md" sourcestartlinenumber="16">Descripción</th>
+<th sourcefile="articles/services/index.md" sourcestartlinenumber="16">Ejemplos</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>Service Layer</strong></td>
-<td>Encapsulación de lógica de negocio</td>
-<td>Todos los servicios</td>
+<tr sourcefile="articles/services/index.md" sourcestartlinenumber="18">
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="18"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="18">Service Layer</strong></td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="18">Encapsulación de lógica de negocio</td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="18">Todos los servicios</td>
 </tr>
-<tr>
-<td><strong>Unit of Work</strong></td>
-<td>Transacciones atómicas</td>
-<td><code>CitaCompletaService</code></td>
+<tr sourcefile="articles/services/index.md" sourcestartlinenumber="19">
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="19"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="19">Unit of Work</strong></td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="19">Transacciones atómicas</td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="19"><code sourcefile="articles/services/index.md" sourcestartlinenumber="19">CitaCompletaService</code></td>
 </tr>
-<tr>
-<td><strong>Factory Pattern</strong></td>
-<td>Creación de objetos complejos</td>
-<td>Generación de formularios</td>
+<tr sourcefile="articles/services/index.md" sourcestartlinenumber="20">
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="20"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="20">Factory Pattern</strong></td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="20">Creación de objetos complejos</td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="20">Generación de formularios</td>
 </tr>
-<tr>
-<td><strong>Observer Pattern</strong></td>
-<td>Notificaciones asíncronas</td>
-<td>Sistema SignalR</td>
+<tr sourcefile="articles/services/index.md" sourcestartlinenumber="21">
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="21"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="21">Observer Pattern</strong></td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="21">Notificaciones asíncronas</td>
+<td sourcefile="articles/services/index.md" sourcestartlinenumber="21">Sistema SignalR</td>
 </tr>
 </tbody>
 </table>
-<h2 id="-servicios-principales">🔧 Servicios Principales</h2>
-<h3 id="citacompletaservice"><a href="cita-completa-service.html">CitaCompletaService</a></h3>
-<p><strong>Propósito</strong>: Gestión completa del proceso de creación de citas</p>
-<ul>
-<li><strong>Validaciones de negocio</strong>: Restricción temporal de 24 horas</li>
-<li><strong>Asignación inteligente</strong>: Ventanillas aleatorias para distribución equitativa</li>
-<li><strong>Transacciones complejas</strong>: Cliente + Cita + HorarioVentanilla + Formulario</li>
-<li><strong>Notificaciones automáticas</strong>: Correos y actualizaciones en tiempo real</li>
+<h2 id="-servicios-principales" sourcefile="articles/services/index.md" sourcestartlinenumber="23">🔧 Servicios Principales</h2>
+<h3 id="citacompletaservice" sourcefile="articles/services/index.md" sourcestartlinenumber="25"><a href="cita-completa-service.html" sourcefile="articles/services/index.md" sourcestartlinenumber="25">CitaCompletaService</a></h3>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="26"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="26">Propósito</strong>: Gestión completa del proceso de creación de citas</p>
+<ul sourcefile="articles/services/index.md" sourcestartlinenumber="28">
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="28"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="28">Validaciones de negocio</strong>: Restricción temporal de 24 horas</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="29"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="29">Asignación inteligente</strong>: Ventanillas aleatorias para distribución equitativa</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="30"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="30">Transacciones complejas</strong>: Cliente + Cita + HorarioVentanilla + Formulario</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="31"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="31">Notificaciones automáticas</strong>: Correos y actualizaciones en tiempo real</li>
 </ul>
-<pre><code class="lang-csharp">// Creación transaccional completa
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="33">// Creación transaccional completa
 var citaCreada = await _citaCompletaService.CrearCitaCompletaAsync(citaDto);
 </code></pre>
-<h3 id="emailservice"><a href="email-service.html">EmailService</a></h3>
-<p><strong>Propósito</strong>: Comunicación automatizada por correo electrónico</p>
-<ul>
-<li><strong>Templates HTML responsivos</strong>: Diseño profesional y adaptable</li>
-<li><strong>Tipos de notificación</strong>: Cliente (confirmación) y Vendedor (nueva cita)</li>
-<li><strong>Configuración SMTP segura</strong>: Soporte para múltiples proveedores</li>
-<li><strong>Manejo robusto de errores</strong>: Sin fallar operaciones críticas</li>
+<h3 id="emailservice" sourcefile="articles/services/index.md" sourcestartlinenumber="38"><a href="email-service.html" sourcefile="articles/services/index.md" sourcestartlinenumber="38">EmailService</a></h3>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="39"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="39">Propósito</strong>: Comunicación automatizada por correo electrónico</p>
+<ul sourcefile="articles/services/index.md" sourcestartlinenumber="41">
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="41"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="41">Templates HTML responsivos</strong>: Diseño profesional y adaptable</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="42"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="42">Tipos de notificación</strong>: Cliente (confirmación) y Vendedor (nueva cita)</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="43"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="43">Configuración SMTP segura</strong>: Soporte para múltiples proveedores</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="44"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="44">Manejo robusto de errores</strong>: Sin fallar operaciones críticas</li>
 </ul>
-<pre><code class="lang-csharp">// Notificación al cliente con enlace de formulario
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="46">// Notificación al cliente con enlace de formulario
 await _emailService.EnviarCorreoCitaGeneradaAsync(
     email, nombre, token, fecha, horaInicio, horaFin, ventanilla
 );
 </code></pre>
-<h3 id="formulariogeneradoservice"><a href="formulario-generado-service.html">FormularioGeneradoService</a></h3>
-<p><strong>Propósito</strong>: Sistema de acceso mediante tokens únicos</p>
-<ul>
-<li><strong>Tokens seguros</strong>: GUIDs únicos con expiración controlada</li>
-<li><strong>Acceso público</strong>: Sin autenticación tradicional</li>
-<li><strong>Carga optimizada</strong>: Eager loading de navegaciones complejas</li>
-<li><strong>Validación automática</strong>: Verificación de vigencia temporal</li>
+<h3 id="formulariogeneradoservice" sourcefile="articles/services/index.md" sourcestartlinenumber="53"><a href="formulario-generado-service.html" sourcefile="articles/services/index.md" sourcestartlinenumber="53">FormularioGeneradoService</a></h3>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="54"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="54">Propósito</strong>: Sistema de acceso mediante tokens únicos</p>
+<ul sourcefile="articles/services/index.md" sourcestartlinenumber="56">
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="56"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="56">Tokens seguros</strong>: GUIDs únicos con expiración controlada</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="57"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="57">Acceso público</strong>: Sin autenticación tradicional</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="58"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="58">Carga optimizada</strong>: Eager loading de navegaciones complejas</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="59"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="59">Validación automática</strong>: Verificación de vigencia temporal</li>
 </ul>
-<pre><code class="lang-csharp">// Consulta completa por token con validación
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="61">// Consulta completa por token con validación
 var formulario = await _formularioService.ObtenerPorTokenAsync(token);
 if (formulario?.EsValido == true) { /* mostrar información */ }
 </code></pre>
-<h3 id="disponibilidadhorarioservice">DisponibilidadHorarioService</h3>
-<p><strong>Propósito</strong>: Gestión de disponibilidad de horarios y ventanillas</p>
-<ul>
-<li><strong>Cálculos dinámicos</strong>: Disponibilidad en tiempo real</li>
-<li><strong>Optimización de consultas</strong>: Filtrado eficiente por estado</li>
-<li><strong>Algoritmos inteligentes</strong>: Asignación equitativa de recursos</li>
-<li><strong>Integración temporal</strong>: Fechas futuras y horarios válidos</li>
+<h3 id="disponibilidadhorarioservice" sourcefile="articles/services/index.md" sourcestartlinenumber="67">DisponibilidadHorarioService</h3>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="68"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="68">Propósito</strong>: Gestión de disponibilidad de horarios y ventanillas</p>
+<ul sourcefile="articles/services/index.md" sourcestartlinenumber="70">
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="70"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="70">Cálculos dinámicos</strong>: Disponibilidad en tiempo real</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="71"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="71">Optimización de consultas</strong>: Filtrado eficiente por estado</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="72"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="72">Algoritmos inteligentes</strong>: Asignación equitativa de recursos</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="73"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="73">Integración temporal</strong>: Fechas futuras y horarios válidos</li>
 </ul>
-<pre><code class="lang-csharp">// Obtener horarios con ventanillas disponibles
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="75">// Obtener horarios con ventanillas disponibles
 var horariosDisponibles = await _disponibilidadService
     .GetHorariosDisponiblesPorFechaAsync(fecha);
 </code></pre>
-<h3 id="disponibilidadnotificationservice">DisponibilidadNotificationService</h3>
-<p><strong>Propósito</strong>: Notificaciones en tiempo real via SignalR</p>
-<ul>
-<li><strong>Eventos específicos</strong>: Cambios de disponibilidad dirigidos</li>
-<li><strong>Grupos dinámicos</strong>: Notificaciones por contexto</li>
-<li><strong>Integración automática</strong>: Disparada por cambios en el sistema</li>
-<li><strong>Experiencia fluida</strong>: Actualizaciones instantáneas en UI</li>
+<h3 id="disponibilidadnotificationservice" sourcefile="articles/services/index.md" sourcestartlinenumber="81">DisponibilidadNotificationService</h3>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="82"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="82">Propósito</strong>: Notificaciones en tiempo real via SignalR</p>
+<ul sourcefile="articles/services/index.md" sourcestartlinenumber="84">
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="84"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="84">Eventos específicos</strong>: Cambios de disponibilidad dirigidos</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="85"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="85">Grupos dinámicos</strong>: Notificaciones por contexto</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="86"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="86">Integración automática</strong>: Disparada por cambios en el sistema</li>
+<li sourcefile="articles/services/index.md" sourcestartlinenumber="87"><strong sourcefile="articles/services/index.md" sourcestartlinenumber="87">Experiencia fluida</strong>: Actualizaciones instantáneas en UI</li>
 </ul>
-<pre><code class="lang-csharp">// Notificar cambios después de crear cita
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="89">// Notificar cambios después de crear cita
 await _notificationService.VerificarYNotificarCambiosDisponibilidad(idHorario);
 </code></pre>
-<h2 id="-flujo-de-interacción-entre-servicios">🔄 Flujo de Interacción entre Servicios</h2>
-<h3 id="creación-de-cita-completa">Creación de Cita Completa</h3>
-<pre><code class="lang-mermaid">graph TD
+<h2 id="-flujo-de-interacción-entre-servicios" sourcefile="articles/services/index.md" sourcestartlinenumber="94">🔄 Flujo de Interacción entre Servicios</h2>
+<h3 id="creación-de-cita-completa" sourcefile="articles/services/index.md" sourcestartlinenumber="96">Creación de Cita Completa</h3>
+<pre><code class="lang-mermaid" sourcefile="articles/services/index.md" sourcestartlinenumber="98">graph TD
     A[CitaCompletaService] --&gt; B[DisponibilidadHorarioService]
     A --&gt; C[FormularioGeneradoService]
     A --&gt; D[EmailService]
@@ -217,8 +217,8 @@ await _notificationService.VerificarYNotificarCambiosDisponibilidad(idHorario);
     style L fill:#c8e6c9
     style H fill:#ffcdd2
 </code></pre>
-<h3 id="consulta-de-disponibilidad">Consulta de Disponibilidad</h3>
-<pre><code class="lang-mermaid">graph LR
+<h3 id="consulta-de-disponibilidad" sourcefile="articles/services/index.md" sourcestartlinenumber="127">Consulta de Disponibilidad</h3>
+<pre><code class="lang-mermaid" sourcefile="articles/services/index.md" sourcestartlinenumber="129">graph LR
     A[Cliente] --&gt; B[DisponibilidadHorarioService]
     B --&gt; C[Calcular Ventanillas Libres]
     C --&gt; D[HorarioDisponibleDto]
@@ -232,9 +232,9 @@ await _notificationService.VerificarYNotificarCambiosDisponibilidad(idHorario);
     style D fill:#e8f5e8
     style J fill:#fff3cd
 </code></pre>
-<h2 id="-inyección-de-dependencias">🎯 Inyección de Dependencias</h2>
-<h3 id="configuración-en-programcs">Configuración en Program.cs</h3>
-<pre><code class="lang-csharp">// Servicios de negocio
+<h2 id="-inyección-de-dependencias" sourcefile="articles/services/index.md" sourcestartlinenumber="145">🎯 Inyección de Dependencias</h2>
+<h3 id="configuración-en-programcs" sourcefile="articles/services/index.md" sourcestartlinenumber="147">Configuración en Program.cs</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="149">// Servicios de negocio
 builder.Services.AddScoped&lt;ICitaCompletaService, CitaCompletaService&gt;();
 builder.Services.AddScoped&lt;IEmailService, EmailService&gt;();
 builder.Services.AddScoped&lt;IFormularioGeneradoService, FormularioGeneradoService&gt;();
@@ -247,8 +247,8 @@ builder.Services.AddDbContext&lt;CitasCoperexContext&gt;(options =&gt;
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 builder.Services.AddSignalR();
 </code></pre>
-<h3 id="patrón-de-construcción">Patrón de Construcción</h3>
-<pre><code class="lang-csharp">public class CitaCompletaService : ICitaCompletaService
+<h3 id="patrón-de-construcción" sourcefile="articles/services/index.md" sourcestartlinenumber="164">Patrón de Construcción</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="166">public class CitaCompletaService : ICitaCompletaService
 {
     private readonly CitasCoperexContext _context;
     private readonly IMapper _mapper;
@@ -272,9 +272,9 @@ builder.Services.AddSignalR();
     }
 }
 </code></pre>
-<h2 id="-manejo-de-transacciones">🔒 Manejo de Transacciones</h2>
-<h3 id="patrón-unit-of-work">Patrón Unit of Work</h3>
-<pre><code class="lang-csharp">public async Task&lt;CitaReadDto&gt; CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
+<h2 id="-manejo-de-transacciones" sourcefile="articles/services/index.md" sourcestartlinenumber="192">🔒 Manejo de Transacciones</h2>
+<h3 id="patrón-unit-of-work" sourcefile="articles/services/index.md" sourcestartlinenumber="194">Patrón Unit of Work</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="196">public async Task&lt;CitaReadDto&gt; CrearCitaCompletaAsync(CitaCompletaCreateDto citaDto)
 {
     using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
 
@@ -303,8 +303,8 @@ builder.Services.AddSignalR();
     }
 }
 </code></pre>
-<h3 id="operaciones-no-críticas">Operaciones No Críticas</h3>
-<pre><code class="lang-csharp">// Después del commit, operaciones que no deben fallar la transacción
+<h3 id="operaciones-no-críticas" sourcefile="articles/services/index.md" sourcestartlinenumber="227">Operaciones No Críticas</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="229">// Después del commit, operaciones que no deben fallar la transacción
 try
 {
     await _emailService.EnviarCorreoCitaGeneradaAsync(/* parámetros */);
@@ -315,9 +315,9 @@ catch (Exception ex)
     // No relanzar la excepción - la cita ya se creó exitosamente
 }
 </code></pre>
-<h2 id="-validaciones-de-negocio">📊 Validaciones de Negocio</h2>
-<h3 id="restricciones-temporales">Restricciones Temporales</h3>
-<pre><code class="lang-csharp">public async Task&lt;bool&gt; PuedeCrearNuevaCitaAsync(string cui)
+<h2 id="-validaciones-de-negocio" sourcefile="articles/services/index.md" sourcestartlinenumber="242">📊 Validaciones de Negocio</h2>
+<h3 id="restricciones-temporales" sourcefile="articles/services/index.md" sourcestartlinenumber="244">Restricciones Temporales</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="246">public async Task&lt;bool&gt; PuedeCrearNuevaCitaAsync(string cui)
 {
     var ultimaCita = await _context.Citas
         .Include(c =&gt; c.IdClienteNavigation)
@@ -331,8 +331,8 @@ catch (Exception ex)
     return diferenciaTiempo.TotalHours &gt;= 24;
 }
 </code></pre>
-<h3 id="validación-de-disponibilidad">Validación de Disponibilidad</h3>
-<pre><code class="lang-csharp">public async Task&lt;bool&gt; TieneVentanillasDisponiblesAsync(int idHorario)
+<h3 id="validación-de-disponibilidad" sourcefile="articles/services/index.md" sourcestartlinenumber="262">Validación de Disponibilidad</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="264">public async Task&lt;bool&gt; TieneVentanillasDisponiblesAsync(int idHorario)
 {
     var horario = await _context.Horarios.FindAsync(idHorario);
     if (horario == null || horario.Fecha &lt; DateOnly.FromDateTime(DateTime.Today))
@@ -342,9 +342,9 @@ catch (Exception ex)
     return horariosDisponibles.Any(h =&gt; h.IdHorario == idHorario &amp;&amp; h.VentanillasDisponibles &gt; 0);
 }
 </code></pre>
-<h2 id="-optimizaciones-de-rendimiento">🚀 Optimizaciones de Rendimiento</h2>
-<h3 id="consultas-eficientes">Consultas Eficientes</h3>
-<pre><code class="lang-csharp">// Single query con múltiples navegaciones
+<h2 id="-optimizaciones-de-rendimiento" sourcefile="articles/services/index.md" sourcestartlinenumber="276">🚀 Optimizaciones de Rendimiento</h2>
+<h3 id="consultas-eficientes" sourcefile="articles/services/index.md" sourcestartlinenumber="278">Consultas Eficientes</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="280">// Single query con múltiples navegaciones
 var citaCompleta = await _context.Citas
     .Include(c =&gt; c.IdHorarioVentanillaNavigation)
         .ThenInclude(hv =&gt; hv.IdHorarioNavigation)
@@ -354,16 +354,16 @@ var citaCompleta = await _context.Citas
     .Include(c =&gt; c.IdClienteNavigation)
     .FirstAsync(c =&gt; c.Id == citaId);
 </code></pre>
-<h3 id="operaciones-asíncronas">Operaciones Asíncronas</h3>
-<pre><code class="lang-csharp">// Envío paralelo de correos
+<h3 id="operaciones-asíncronas" sourcefile="articles/services/index.md" sourcestartlinenumber="292">Operaciones Asíncronas</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="294">// Envío paralelo de correos
 var tareaCorreoCliente = _emailService.EnviarCorreoCitaGeneradaAsync(/* parámetros cliente */);
 var tareaCorreoVendedor = _emailService.EnviarCorreoNotificacionVendedorAsync(/* parámetros vendedor */);
 
 // Esperar ambos correos en paralelo
 await Task.WhenAll(tareaCorreoCliente, tareaCorreoVendedor);
 </code></pre>
-<h3 id="caching-estratégico">Caching Estratégico</h3>
-<pre><code class="lang-csharp">// Cache de horarios disponibles por fecha
+<h3 id="caching-estratégico" sourcefile="articles/services/index.md" sourcestartlinenumber="303">Caching Estratégico</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="305">// Cache de horarios disponibles por fecha
 public async Task&lt;List&lt;HorarioDisponibleDto&gt;&gt; GetHorariosDisponiblesConCacheAsync(DateOnly fecha)
 {
     var cacheKey = $&quot;horarios_disponibles_{fecha:yyyy-MM-dd}&quot;;
@@ -377,9 +377,9 @@ public async Task&lt;List&lt;HorarioDisponibleDto&gt;&gt; GetHorariosDisponibles
     return horarios;
 }
 </code></pre>
-<h2 id="-logging-y-monitoreo">🔍 Logging y Monitoreo</h2>
-<h3 id="puntos-de-logging-críticos">Puntos de Logging Críticos</h3>
-<pre><code class="lang-csharp">// Inicio de operaciones importantes
+<h2 id="-logging-y-monitoreo" sourcefile="articles/services/index.md" sourcestartlinenumber="321">🔍 Logging y Monitoreo</h2>
+<h3 id="puntos-de-logging-críticos" sourcefile="articles/services/index.md" sourcestartlinenumber="323">Puntos de Logging Críticos</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="325">// Inicio de operaciones importantes
 _logger.LogInformation($&quot;Iniciando creación de cita para CUI: {citaDto.Cui}&quot;);
 
 // Después de validaciones críticas
@@ -394,8 +394,8 @@ _logger.LogWarning($&quot;No se pudo enviar correo a {email}, pero cita fue crea
 // Errores críticos
 _logger.LogError(ex, $&quot;Error crítico creando cita para {citaDto.Cui}&quot;);
 </code></pre>
-<h3 id="métricas-de-negocio">Métricas de Negocio</h3>
-<pre><code class="lang-csharp">// Contadores de operaciones
+<h3 id="métricas-de-negocio" sourcefile="articles/services/index.md" sourcestartlinenumber="342">Métricas de Negocio</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="344">// Contadores de operaciones
 _metrics.IncrementCounter(&quot;citas_creadas_total&quot;);
 _metrics.IncrementCounter(&quot;emails_enviados_total&quot;, new[] { &quot;type&quot;, &quot;cliente&quot; });
 _metrics.RecordValue(&quot;tiempo_creacion_cita&quot;, stopwatch.ElapsedMilliseconds);
@@ -403,9 +403,9 @@ _metrics.RecordValue(&quot;tiempo_creacion_cita&quot;, stopwatch.ElapsedMillisec
 // Distribución de ventanillas
 _metrics.IncrementCounter(&quot;ventanillas_asignadas&quot;, new[] { &quot;numero&quot;, ventanilla.ToString() });
 </code></pre>
-<h2 id="-testing-de-servicios">🧪 Testing de Servicios</h2>
-<h3 id="mocking-de-dependencias">Mocking de Dependencias</h3>
-<pre><code class="lang-csharp">[Test]
+<h2 id="-testing-de-servicios" sourcefile="articles/services/index.md" sourcestartlinenumber="354">🧪 Testing de Servicios</h2>
+<h3 id="mocking-de-dependencias" sourcefile="articles/services/index.md" sourcestartlinenumber="356">Mocking de Dependencias</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="358">[Test]
 public async Task CrearCitaCompleta_ConDatosValidos_DebeCrearExitosamente()
 {
     // Arrange
@@ -433,8 +433,8 @@ public async Task CrearCitaCompleta_ConDatosValidos_DebeCrearExitosamente()
                                                          It.IsAny&lt;int&gt;()), Times.Once);
 }
 </code></pre>
-<h3 id="testing-de-transacciones">Testing de Transacciones</h3>
-<pre><code class="lang-csharp">[Test]
+<h3 id="testing-de-transacciones" sourcefile="articles/services/index.md" sourcestartlinenumber="388">Testing de Transacciones</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/index.md" sourcestartlinenumber="390">[Test]
 public async Task CrearCitaCompleta_ConErrorEnFormulario_DebeHacerRollback()
 {
     // Arrange
@@ -451,7 +451,7 @@ public async Task CrearCitaCompleta_ConErrorEnFormulario_DebeHacerRollback()
     Assert.IsFalse(clienteCreado);
 }
 </code></pre>
-<p>Los servicios de CitasCoperex proporcionan una capa de negocio robusta y bien estructurada, coordinando operaciones complejas mientras mantienen la integridad de los datos y una experiencia de usuario fluida.</p>
+<p sourcefile="articles/services/index.md" sourcestartlinenumber="409">Los servicios de CitasCoperex proporcionan una capa de negocio robusta y bien estructurada, coordinando operaciones complejas mientras mantienen la integridad de los datos y una experiencia de usuario fluida.</p>
 
 </article>
 

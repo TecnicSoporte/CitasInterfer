@@ -85,91 +85,91 @@
         </div>
 
         <article data-uid="">
-<h1 id="dtos-del-sistema-citascoperex">DTOs del Sistema CitasCoperex</h1>
+<h1 id="dtos-del-sistema-citascoperex" sourcefile="articles/dtos/index.md" sourcestartlinenumber="1">DTOs del Sistema CitasCoperex</h1>
 
-<p>Los Data Transfer Objects (DTOs) son el mecanismo principal de comunicación entre las diferentes capas del sistema, proporcionando una abstracción limpia y validada de los datos.</p>
-<h2 id="-arquitectura-de-dtos">🏗️ Arquitectura de DTOs</h2>
-<h3 id="principios-de-diseño">Principios de Diseño</h3>
-<ul>
-<li><strong>Command-Query Separation</strong>: DTOs separados para lectura (<code>ReadDto</code>) y escritura (<code>CreateDto</code>)</li>
-<li><strong>Validación en la frontera</strong>: Validaciones aplicadas en los DTOs de entrada</li>
-<li><strong>Optimización de navegaciones</strong>: DTOs simples vs completos según el caso de uso</li>
-<li><strong>Mapeo automático</strong>: Integración con AutoMapper para conversiones eficientes</li>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="3">Los Data Transfer Objects (DTOs) son el mecanismo principal de comunicación entre las diferentes capas del sistema, proporcionando una abstracción limpia y validada de los datos.</p>
+<h2 id="-arquitectura-de-dtos" sourcefile="articles/dtos/index.md" sourcestartlinenumber="5">🏗️ Arquitectura de DTOs</h2>
+<h3 id="principios-de-diseño" sourcefile="articles/dtos/index.md" sourcestartlinenumber="7">Principios de Diseño</h3>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="9">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="9"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="9">Command-Query Separation</strong>: DTOs separados para lectura (<code sourcefile="articles/dtos/index.md" sourcestartlinenumber="9">ReadDto</code>) y escritura (<code sourcefile="articles/dtos/index.md" sourcestartlinenumber="9">CreateDto</code>)</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="10"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="10">Validación en la frontera</strong>: Validaciones aplicadas en los DTOs de entrada</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="11"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="11">Optimización de navegaciones</strong>: DTOs simples vs completos según el caso de uso</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="12"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="12">Mapeo automático</strong>: Integración con AutoMapper para conversiones eficientes</li>
 </ul>
-<h3 id="convenciones-de-nomenclatura">Convenciones de Nomenclatura</h3>
-<table>
+<h3 id="convenciones-de-nomenclatura" sourcefile="articles/dtos/index.md" sourcestartlinenumber="14">Convenciones de Nomenclatura</h3>
+<table sourcefile="articles/dtos/index.md" sourcestartlinenumber="16">
 <thead>
-<tr>
-<th>Sufijo</th>
-<th>Propósito</th>
-<th>Ejemplo</th>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="16">
+<th sourcefile="articles/dtos/index.md" sourcestartlinenumber="16">Sufijo</th>
+<th sourcefile="articles/dtos/index.md" sourcestartlinenumber="16">Propósito</th>
+<th sourcefile="articles/dtos/index.md" sourcestartlinenumber="16">Ejemplo</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>CreateDto</code></td>
-<td>Crear nuevas entidades</td>
-<td><code>ClienteCreateDto</code></td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="18">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="18"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="18">CreateDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="18">Crear nuevas entidades</td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="18"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="18">ClienteCreateDto</code></td>
 </tr>
-<tr>
-<td><code>ReadDto</code></td>
-<td>Leer información completa</td>
-<td><code>CitaReadDto</code></td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="19">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="19"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="19">ReadDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="19">Leer información completa</td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="19"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="19">CitaReadDto</code></td>
 </tr>
-<tr>
-<td><code>SimpleReadDto</code></td>
-<td>Leer información básica</td>
-<td><code>HorarioSimpleReadDto</code></td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="20">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="20"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="20">SimpleReadDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="20">Leer información básica</td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="20"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="20">HorarioSimpleReadDto</code></td>
 </tr>
-<tr>
-<td><code>UpdateDto</code></td>
-<td>Actualizar entidades existentes</td>
-<td><code>ClienteUpdateDto</code></td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="21">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="21"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="21">UpdateDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="21">Actualizar entidades existentes</td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="21"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="21">ClienteUpdateDto</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="-categorías-de-dtos">📋 Categorías de DTOs</h2>
-<h3 id="dtos-de-horario"><a href="horario-dtos.html">DTOs de Horario</a></h3>
-<p>Gestión de información temporal y disponibilidad de ventanillas.</p>
-<ul>
-<li><strong>HorarioDisponibleDto</strong>: Consulta de disponibilidad con ventanillas libres</li>
-<li><strong>HorarioSimpleReadDto</strong>: Información básica para navegaciones optimizadas</li>
+<h2 id="-categorías-de-dtos" sourcefile="articles/dtos/index.md" sourcestartlinenumber="23">📋 Categorías de DTOs</h2>
+<h3 id="dtos-de-horario" sourcefile="articles/dtos/index.md" sourcestartlinenumber="25"><a href="horario-dtos.html" sourcefile="articles/dtos/index.md" sourcestartlinenumber="25">DTOs de Horario</a></h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="26">Gestión de información temporal y disponibilidad de ventanillas.</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="28">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="28"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="28">HorarioDisponibleDto</strong>: Consulta de disponibilidad con ventanillas libres</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="29"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="29">HorarioSimpleReadDto</strong>: Información básica para navegaciones optimizadas</li>
 </ul>
-<h3 id="dtos-de-horarioventanilla"><a href="horario-ventanilla-dtos.html">DTOs de HorarioVentanilla</a></h3>
-<p>Relación entre horarios y ventanillas para asignación de citas.</p>
-<ul>
-<li><strong>HorarioVentanillaCreateDto</strong>: Crear asignaciones horario-ventanilla</li>
-<li><strong>HorarioVentanillaReadDto</strong>: Información completa con navegaciones</li>
+<h3 id="dtos-de-horarioventanilla" sourcefile="articles/dtos/index.md" sourcestartlinenumber="31"><a href="horario-ventanilla-dtos.html" sourcefile="articles/dtos/index.md" sourcestartlinenumber="31">DTOs de HorarioVentanilla</a></h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="32">Relación entre horarios y ventanillas para asignación de citas.</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="34">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="34"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="34">HorarioVentanillaCreateDto</strong>: Crear asignaciones horario-ventanilla</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="35"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="35">HorarioVentanillaReadDto</strong>: Información completa con navegaciones</li>
 </ul>
-<h3 id="dtos-de-vendedor-y-ventanilla"><a href="vendedor-ventanilla-dtos.html">DTOs de Vendedor y Ventanilla</a></h3>
-<p>Personal de atención y recursos físicos del sistema.</p>
-<ul>
-<li><strong>VendedorReadDto</strong>: Información completa del personal con nombre calculado</li>
-<li><strong>VentanillaSimpleReadDto</strong>: Datos básicos de ventanillas para navegaciones</li>
+<h3 id="dtos-de-vendedor-y-ventanilla" sourcefile="articles/dtos/index.md" sourcestartlinenumber="37"><a href="vendedor-ventanilla-dtos.html" sourcefile="articles/dtos/index.md" sourcestartlinenumber="37">DTOs de Vendedor y Ventanilla</a></h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="38">Personal de atención y recursos físicos del sistema.</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="40">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="40"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="40">VendedorReadDto</strong>: Información completa del personal con nombre calculado</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="41"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="41">VentanillaSimpleReadDto</strong>: Datos básicos de ventanillas para navegaciones</li>
 </ul>
-<h3 id="dtos-de-cliente">DTOs de Cliente</h3>
-<p>Gestión de información de clientes con validación de CUI guatemalteco.</p>
-<ul>
-<li><strong>ClienteCreateDto</strong>: Registro de nuevos clientes</li>
-<li><strong>ClienteReadDto</strong>: Información completa para mostrar</li>
+<h3 id="dtos-de-cliente" sourcefile="articles/dtos/index.md" sourcestartlinenumber="43">DTOs de Cliente</h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="44">Gestión de información de clientes con validación de CUI guatemalteco.</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="46">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="46"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="46">ClienteCreateDto</strong>: Registro de nuevos clientes</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="47"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="47">ClienteReadDto</strong>: Información completa para mostrar</li>
 </ul>
-<h3 id="dtos-de-cita">DTOs de Cita</h3>
-<p>Gestión del proceso completo de citas.</p>
-<ul>
-<li><strong>CitaCompletaCreateDto</strong>: Creación transaccional cliente + cita</li>
-<li><strong>CitaCreateDto</strong>: Crear cita con cliente existente</li>
-<li><strong>CitaReadDto</strong>: Información completa con navegaciones</li>
+<h3 id="dtos-de-cita" sourcefile="articles/dtos/index.md" sourcestartlinenumber="49">DTOs de Cita</h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="50">Gestión del proceso completo de citas.</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="52">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="52"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="52">CitaCompletaCreateDto</strong>: Creación transaccional cliente + cita</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="53"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="53">CitaCreateDto</strong>: Crear cita con cliente existente</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="54"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="54">CitaReadDto</strong>: Información completa con navegaciones</li>
 </ul>
-<h3 id="dtos-de-formularios">DTOs de Formularios</h3>
-<p>Sistema de acceso mediante tokens únicos.</p>
-<ul>
-<li><strong>FormularioGeneradoCreateDto</strong>: Crear formularios con tokens</li>
-<li><strong>FormularioGeneradoReadDto</strong>: Información del formulario creado</li>
-<li><strong>FormularioGeneradoByTokenDto</strong>: Consulta completa por token con validación</li>
+<h3 id="dtos-de-formularios" sourcefile="articles/dtos/index.md" sourcestartlinenumber="56">DTOs de Formularios</h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="57">Sistema de acceso mediante tokens únicos.</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="59">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="59"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="59">FormularioGeneradoCreateDto</strong>: Crear formularios con tokens</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="60"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="60">FormularioGeneradoReadDto</strong>: Información del formulario creado</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="61"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="61">FormularioGeneradoByTokenDto</strong>: Consulta completa por token con validación</li>
 </ul>
-<h2 id="-flujos-de-transformación">🔄 Flujos de Transformación</h2>
-<h3 id="creación-de-cita-completa">Creación de Cita Completa</h3>
-<pre><code class="lang-mermaid">graph TD
+<h2 id="-flujos-de-transformación" sourcefile="articles/dtos/index.md" sourcestartlinenumber="63">🔄 Flujos de Transformación</h2>
+<h3 id="creación-de-cita-completa" sourcefile="articles/dtos/index.md" sourcestartlinenumber="65">Creación de Cita Completa</h3>
+<pre><code class="lang-mermaid" sourcefile="articles/dtos/index.md" sourcestartlinenumber="67">graph TD
     A[CitaCompletaCreateDto] --&gt; B[Validaciones]
     B --&gt; C[ClienteCreateDto]
     B --&gt; D[HorarioVentanillaCreateDto]
@@ -186,8 +186,8 @@
     I --&gt; K
     J --&gt; K
 </code></pre>
-<h3 id="navegaciones-optimizadas">Navegaciones Optimizadas</h3>
-<pre><code class="lang-mermaid">graph LR
+<h3 id="navegaciones-optimizadas" sourcefile="articles/dtos/index.md" sourcestartlinenumber="86">Navegaciones Optimizadas</h3>
+<pre><code class="lang-mermaid" sourcefile="articles/dtos/index.md" sourcestartlinenumber="88">graph LR
     A[CitaReadDto] --&gt; B[ClienteReadDto]
     A --&gt; C[HorarioVentanillaReadDto]
 
@@ -200,41 +200,41 @@
     style E fill:#e8f5e8
     style F fill:#fff3cd
 </code></pre>
-<h2 id="-patrones-de-optimización">🎯 Patrones de Optimización</h2>
-<h3 id="dtos-simples-vs-completos">DTOs Simples vs Completos</h3>
-<table>
+<h2 id="-patrones-de-optimización" sourcefile="articles/dtos/index.md" sourcestartlinenumber="103">🎯 Patrones de Optimización</h2>
+<h3 id="dtos-simples-vs-completos" sourcefile="articles/dtos/index.md" sourcestartlinenumber="105">DTOs Simples vs Completos</h3>
+<table sourcefile="articles/dtos/index.md" sourcestartlinenumber="107">
 <thead>
-<tr>
-<th>Escenario</th>
-<th>DTO Recomendado</th>
-<th>Ventaja</th>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="107">
+<th sourcefile="articles/dtos/index.md" sourcestartlinenumber="107">Escenario</th>
+<th sourcefile="articles/dtos/index.md" sourcestartlinenumber="107">DTO Recomendado</th>
+<th sourcefile="articles/dtos/index.md" sourcestartlinenumber="107">Ventaja</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>Navegación anidada</strong></td>
-<td><code>SimpleReadDto</code></td>
-<td>Reduce joins y transferencia</td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="109">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="109"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="109">Navegación anidada</strong></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="109"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="109">SimpleReadDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="109">Reduce joins y transferencia</td>
 </tr>
-<tr>
-<td><strong>Administración completa</strong></td>
-<td><code>ReadDto</code></td>
-<td>Información contextual completa</td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="110">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="110"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="110">Administración completa</strong></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="110"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="110">ReadDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="110">Información contextual completa</td>
 </tr>
-<tr>
-<td><strong>Listados básicos</strong></td>
-<td><code>SimpleReadDto</code></td>
-<td>Mejor rendimiento</td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="111">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="111"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="111">Listados básicos</strong></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="111"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="111">SimpleReadDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="111">Mejor rendimiento</td>
 </tr>
-<tr>
-<td><strong>Detalles específicos</strong></td>
-<td><code>ReadDto</code></td>
-<td>Experiencia de usuario rica</td>
+<tr sourcefile="articles/dtos/index.md" sourcestartlinenumber="112">
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="112"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="112">Detalles específicos</strong></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="112"><code sourcefile="articles/dtos/index.md" sourcestartlinenumber="112">ReadDto</code></td>
+<td sourcefile="articles/dtos/index.md" sourcestartlinenumber="112">Experiencia de usuario rica</td>
 </tr>
 </tbody>
 </table>
-<h3 id="estrategias-de-carga">Estrategias de Carga</h3>
-<pre><code class="lang-csharp">// Lazy Loading - Solo cuando se necesite
+<h3 id="estrategias-de-carga" sourcefile="articles/dtos/index.md" sourcestartlinenumber="114">Estrategias de Carga</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/index.md" sourcestartlinenumber="116">// Lazy Loading - Solo cuando se necesite
 public VentanillaSimpleReadDto? Ventanilla { get; set; }
 
 // Eager Loading - Información completa
@@ -246,17 +246,17 @@ var cita = await _context.Citas
     .Include(c =&gt; c.IdClienteNavigation)
     .FirstAsync(c =&gt; c.Id == id);
 </code></pre>
-<h2 id="-diagramas-de-relaciones">📊 <a href="../architecture/dto-relationships.html">Diagramas de Relaciones</a></h2>
-<p>Visualización completa de las relaciones entre DTOs del sistema con:</p>
-<ul>
-<li><strong>Diagramas UML</strong> de clases y relaciones</li>
-<li><strong>Flujos de transformación</strong> paso a paso</li>
-<li><strong>Matriz de dependencias</strong> entre DTOs</li>
-<li><strong>Patrones de diseño</strong> identificados</li>
+<h2 id="-diagramas-de-relaciones" sourcefile="articles/dtos/index.md" sourcestartlinenumber="130">📊 <a href="../architecture/dto-relationships.html" sourcefile="articles/dtos/index.md" sourcestartlinenumber="130">Diagramas de Relaciones</a></h2>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="132">Visualización completa de las relaciones entre DTOs del sistema con:</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="134">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="134"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="134">Diagramas UML</strong> de clases y relaciones</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="135"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="135">Flujos de transformación</strong> paso a paso</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="136"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="136">Matriz de dependencias</strong> entre DTOs</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="137"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="137">Patrones de diseño</strong> identificados</li>
 </ul>
-<h2 id="-configuración-de-automapper">🔧 Configuración de AutoMapper</h2>
-<h3 id="configuraciones-especiales">Configuraciones Especiales</h3>
-<pre><code class="lang-csharp">// Generación automática de valores
+<h2 id="-configuración-de-automapper" sourcefile="articles/dtos/index.md" sourcestartlinenumber="139">🔧 Configuración de AutoMapper</h2>
+<h3 id="configuraciones-especiales" sourcefile="articles/dtos/index.md" sourcestartlinenumber="141">Configuraciones Especiales</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/index.md" sourcestartlinenumber="143">// Generación automática de valores
 CreateMap&lt;FormularioGeneradoCreateDto, FormulariosGenerado&gt;()
     .ForMember(dest =&gt; dest.Token, opt =&gt; opt.MapFrom(src =&gt; Guid.NewGuid()))
     .ForMember(dest =&gt; dest.FechaCreacion, opt =&gt; opt.MapFrom(src =&gt; DateTime.Now));
@@ -272,8 +272,8 @@ CreateMap&lt;Vendedor, VendedorReadDto&gt;()
         $&quot;{src.PrimerNombre} {src.SegundoNombre} {src.TercerNombre} {src.PrimerApellido} {src.SegundoApellido}&quot;
         .Trim().Replace(&quot;  &quot;, &quot; &quot;)));
 </code></pre>
-<h3 id="proyecciones-optimizadas">Proyecciones Optimizadas</h3>
-<pre><code class="lang-csharp">// Para consultas que solo necesitan datos específicos
+<h3 id="proyecciones-optimizadas" sourcefile="articles/dtos/index.md" sourcestartlinenumber="161">Proyecciones Optimizadas</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/index.md" sourcestartlinenumber="163">// Para consultas que solo necesitan datos específicos
 var ventanillasBasicas = await _context.Ventanillas
     .Select(v =&gt; new VentanillaSimpleReadDto
     {
@@ -284,9 +284,9 @@ var ventanillasBasicas = await _context.Ventanillas
     })
     .ToListAsync();
 </code></pre>
-<h2 id="-mejores-prácticas">🚀 Mejores Prácticas</h2>
-<h3 id="validaciones">Validaciones</h3>
-<pre><code class="lang-csharp">public class CitaCompletaCreateDto
+<h2 id="-mejores-prácticas" sourcefile="articles/dtos/index.md" sourcestartlinenumber="176">🚀 Mejores Prácticas</h2>
+<h3 id="validaciones" sourcefile="articles/dtos/index.md" sourcestartlinenumber="178">Validaciones</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/index.md" sourcestartlinenumber="180">public class CitaCompletaCreateDto
 {
     [Required(ErrorMessage = &quot;El nombre del cliente es requerido&quot;)]
     public string NombreCliente { get; set; } = string.Empty;
@@ -301,8 +301,8 @@ var ventanillasBasicas = await _context.Ventanillas
     public string ConfirmarEmailCliente { get; set; } = string.Empty;
 }
 </code></pre>
-<h3 id="inicialización-segura">Inicialización Segura</h3>
-<pre><code class="lang-csharp">public class HorarioVentanillaReadDto
+<h3 id="inicialización-segura" sourcefile="articles/dtos/index.md" sourcestartlinenumber="197">Inicialización Segura</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/index.md" sourcestartlinenumber="199">public class HorarioVentanillaReadDto
 {
     // Inicialización de colecciones para evitar null reference
     public List&lt;CitaReadDto&gt; Citas { get; set; } = new List&lt;CitaReadDto&gt;();
@@ -314,16 +314,16 @@ public class HorarioDisponibleDto
     public List&lt;int&gt; VentanillasLibres { get; set; } = new List&lt;int&gt;();
 }
 </code></pre>
-<h3 id="documentación-xml">Documentación XML</h3>
-<p>Todos los DTOs incluyen documentación XML completa que describe:</p>
-<ul>
-<li><strong>Propósito específico</strong> del DTO</li>
-<li><strong>Casos de uso principales</strong></li>
-<li><strong>Relaciones con otros DTOs</strong></li>
-<li><strong>Optimizaciones de rendimiento</strong></li>
-<li><strong>Consideraciones de seguridad</strong></li>
+<h3 id="documentación-xml" sourcefile="articles/dtos/index.md" sourcestartlinenumber="213">Documentación XML</h3>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="215">Todos los DTOs incluyen documentación XML completa que describe:</p>
+<ul sourcefile="articles/dtos/index.md" sourcestartlinenumber="217">
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="217"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="217">Propósito específico</strong> del DTO</li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="218"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="218">Casos de uso principales</strong></li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="219"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="219">Relaciones con otros DTOs</strong></li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="220"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="220">Optimizaciones de rendimiento</strong></li>
+<li sourcefile="articles/dtos/index.md" sourcestartlinenumber="221"><strong sourcefile="articles/dtos/index.md" sourcestartlinenumber="221">Consideraciones de seguridad</strong></li>
 </ul>
-<p>Los DTOs del sistema CitasCoperex proporcionan una base sólida para la comunicación entre capas, optimizando tanto el rendimiento como la mantenibilidad del código.</p>
+<p sourcefile="articles/dtos/index.md" sourcestartlinenumber="223">Los DTOs del sistema CitasCoperex proporcionan una base sólida para la comunicación entre capas, optimizando tanto el rendimiento como la mantenibilidad del código.</p>
 
 </article>
 

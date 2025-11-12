@@ -85,58 +85,58 @@
         </div>
 
         <article data-uid="">
-<h1 id="dtos-de-horarioventanilla">DTOs de HorarioVentanilla</h1>
+<h1 id="dtos-de-horarioventanilla" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="1">DTOs de HorarioVentanilla</h1>
 
-<p>Los DTOs de HorarioVentanilla gestionan la relación entre horarios y ventanillas, estableciendo qué ventanillas están disponibles en cada bloque temporal.</p>
-<h2 id="horarioventanillacreatedto">HorarioVentanillaCreateDto</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto</code></p>
-<p>DTO para crear asignaciones de ventanillas a horarios específicos. Se utiliza para establecer la relación entre horarios y ventanillas, permitiendo que las citas se asignen a combinaciones específicas.</p>
-<h3 id="propiedades">Propiedades</h3>
-<table>
+<p sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="3">Los DTOs de HorarioVentanilla gestionan la relación entre horarios y ventanillas, estableciendo qué ventanillas están disponibles en cada bloque temporal.</p>
+<h2 id="horarioventanillacreatedto" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="5">HorarioVentanillaCreateDto</h2>
+<p sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="7"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="7">Ubicación</strong>: <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="7">CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto</code></p>
+<p sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="9">DTO para crear asignaciones de ventanillas a horarios específicos. Se utiliza para establecer la relación entre horarios y ventanillas, permitiendo que las citas se asignen a combinaciones específicas.</p>
+<h3 id="propiedades" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="11">Propiedades</h3>
+<table sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="13">
 <thead>
-<tr>
-<th>Propiedad</th>
-<th>Tipo</th>
-<th>Descripción</th>
-<th>Validación</th>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="13">
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="13">Propiedad</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="13">Tipo</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="13">Descripción</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="13">Validación</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>IdHorario</code></td>
-<td><code>int</code></td>
-<td>ID del horario al cual se asignará la ventanilla</td>
-<td><code>[Required]</code></td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15">IdHorario</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15">int</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15">ID del horario al cual se asignará la ventanilla</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="15">[Required]</code></td>
 </tr>
-<tr>
-<td><code>IdVentanilla</code></td>
-<td><code>int</code></td>
-<td>ID de la ventanilla que se asignará al horario</td>
-<td><code>[Required]</code></td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16">IdVentanilla</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16">int</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16">ID de la ventanilla que se asignará al horario</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="16">[Required]</code></td>
 </tr>
-<tr>
-<td><code>Estado</code></td>
-<td><code>bool?</code></td>
-<td>Estado de la asignación (por defecto: <code>true</code>)</td>
-<td>Opcional</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17">Estado</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17">bool?</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17">Estado de la asignación (por defecto: <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17">true</code>)</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="17">Opcional</td>
 </tr>
 </tbody>
 </table>
-<h3 id="validaciones-y-reglas-de-negocio">Validaciones y Reglas de Negocio</h3>
-<ul>
-<li><strong>IdHorario</strong>: Debe referenciar un horario existente y válido</li>
-<li><strong>IdVentanilla</strong>: Debe referenciar una ventanilla existente y activa</li>
-<li><strong>Estado</strong>: Se convierte automáticamente a <code>true</code> si es <code>null</code></li>
-<li><strong>Unicidad</strong>: La combinación horario-ventanilla no debe existir previamente si está activa</li>
+<h3 id="validaciones-y-reglas-de-negocio" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="19">Validaciones y Reglas de Negocio</h3>
+<ul sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="21">
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="21"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="21">IdHorario</strong>: Debe referenciar un horario existente y válido</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="22"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="22">IdVentanilla</strong>: Debe referenciar una ventanilla existente y activa</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="23"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="23">Estado</strong>: Se convierte automáticamente a <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="23">true</code> si es <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="23">null</code></li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="24"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="24">Unicidad</strong>: La combinación horario-ventanilla no debe existir previamente si está activa</li>
 </ul>
-<h3 id="configuración-en-automapper">Configuración en AutoMapper</h3>
-<pre><code class="lang-csharp">CreateMap&lt;HorarioVentanillaCreateDto, HorarioVentanilla&gt;()
+<h3 id="configuración-en-automapper" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="26">Configuración en AutoMapper</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="28">CreateMap&lt;HorarioVentanillaCreateDto, HorarioVentanilla&gt;()
     .ForMember(dest =&gt; dest.Id, opt =&gt; opt.Ignore()) // Auto-generado
     .ForMember(dest =&gt; dest.FechaAsignacion, opt =&gt; opt.MapFrom(src =&gt; DateTime.Now))
     .ForMember(dest =&gt; dest.Estado, opt =&gt; opt.MapFrom(src =&gt; src.Estado ?? true));
 </code></pre>
-<h3 id="uso-en-citacompletaservice">Uso en CitaCompletaService</h3>
-<pre><code class="lang-csharp">// Crear asignación automática cuando no existe
+<h3 id="uso-en-citacompletaservice" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="35">Uso en CitaCompletaService</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="37">// Crear asignación automática cuando no existe
 if (horarioVentanilla == null)
 {
     var horarioVentanillaDto = new HorarioVentanillaCreateDto
@@ -151,97 +151,97 @@ if (horarioVentanilla == null)
     await _context.SaveChangesAsync();
 }
 </code></pre>
-<h2 id="horarioventanillareaddto">HorarioVentanillaReadDto</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto</code></p>
-<p>DTO para leer información completa de asignaciones horario-ventanilla con todas sus navegaciones. Se utiliza para mostrar la relación completa entre horarios, ventanillas y las citas asociadas.</p>
-<h3 id="propiedades-1">Propiedades</h3>
-<table>
+<h2 id="horarioventanillareaddto" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="54">HorarioVentanillaReadDto</h2>
+<p sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="56"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="56">Ubicación</strong>: <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="56">CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto</code></p>
+<p sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="58">DTO para leer información completa de asignaciones horario-ventanilla con todas sus navegaciones. Se utiliza para mostrar la relación completa entre horarios, ventanillas y las citas asociadas.</p>
+<h3 id="propiedades-1" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="60">Propiedades</h3>
+<table sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="62">
 <thead>
-<tr>
-<th>Propiedad</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="62">
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="62">Propiedad</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="62">Tipo</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="62">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>Id</code></td>
-<td><code>int</code></td>
-<td>Identificador único de la asignación</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="64">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="64"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="64">Id</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="64"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="64">int</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="64">Identificador único de la asignación</td>
 </tr>
-<tr>
-<td><code>IdHorario</code></td>
-<td><code>int</code></td>
-<td>ID del horario asociado</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="65">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="65"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="65">IdHorario</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="65"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="65">int</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="65">ID del horario asociado</td>
 </tr>
-<tr>
-<td><code>IdVentanilla</code></td>
-<td><code>int</code></td>
-<td>ID de la ventanilla asociada</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="66">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="66"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="66">IdVentanilla</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="66"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="66">int</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="66">ID de la ventanilla asociada</td>
 </tr>
-<tr>
-<td><code>Estado</code></td>
-<td><code>bool?</code></td>
-<td>Estado actual de la asignación</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="67">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="67"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="67">Estado</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="67"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="67">bool?</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="67">Estado actual de la asignación</td>
 </tr>
-<tr>
-<td><code>FechaAsignacion</code></td>
-<td><code>DateTime?</code></td>
-<td>Fecha de creación de la asignación</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="68">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="68"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="68">FechaAsignacion</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="68"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="68">DateTime?</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="68">Fecha de creación de la asignación</td>
 </tr>
 </tbody>
 </table>
-<h3 id="propiedades-de-navegación">Propiedades de Navegación</h3>
-<table>
+<h3 id="propiedades-de-navegación" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="70">Propiedades de Navegación</h3>
+<table sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="72">
 <thead>
-<tr>
-<th>Navegación</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="72">
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="72">Navegación</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="72">Tipo</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="72">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>Horario</code></td>
-<td><code>HorarioSimpleReadDto?</code></td>
-<td>Información básica del horario</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="74">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="74"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="74">Horario</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="74"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="74">HorarioSimpleReadDto?</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="74">Información básica del horario</td>
 </tr>
-<tr>
-<td><code>Ventanilla</code></td>
-<td><code>VentanillaSimpleReadDto?</code></td>
-<td>Información básica de la ventanilla</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="75">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="75"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="75">Ventanilla</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="75"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="75">VentanillaSimpleReadDto?</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="75">Información básica de la ventanilla</td>
 </tr>
-<tr>
-<td><code>Citas</code></td>
-<td><code>List&lt;CitaReadDto&gt;</code></td>
-<td>Lista de citas asignadas a esta combinación</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="76">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="76"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="76">Citas</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="76"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="76">List&lt;CitaReadDto&gt;</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="76">Lista de citas asignadas a esta combinación</td>
 </tr>
 </tbody>
 </table>
-<h3 id="navegaciones-incluidas">Navegaciones Incluidas</h3>
-<h4 id="horario-horariosimplereaddto">Horario (HorarioSimpleReadDto)</h4>
-<ul>
-<li><strong>Id</strong>: Identificador del horario</li>
-<li><strong>Fecha</strong>: Día específico del horario</li>
-<li><strong>HoraInicio</strong>: Hora de inicio del bloque</li>
-<li><strong>HoraFin</strong>: Hora de finalización del bloque</li>
+<h3 id="navegaciones-incluidas" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="78">Navegaciones Incluidas</h3>
+<h4 id="horario-horariosimplereaddto" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="80">Horario (HorarioSimpleReadDto)</h4>
+<ul sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="81">
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="81"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="81">Id</strong>: Identificador del horario</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="82"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="82">Fecha</strong>: Día específico del horario</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="83"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="83">HoraInicio</strong>: Hora de inicio del bloque</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="84"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="84">HoraFin</strong>: Hora de finalización del bloque</li>
 </ul>
-<h4 id="ventanilla-ventanillasimplereaddto">Ventanilla (VentanillaSimpleReadDto)</h4>
-<ul>
-<li><strong>Id</strong>: Identificador de la ventanilla</li>
-<li><strong>Numero</strong>: Número físico de la ventanilla</li>
-<li><strong>Estado</strong>: Estado operativo de la ventanilla</li>
-<li><strong>IdVendedor</strong>: ID del vendedor asignado</li>
+<h4 id="ventanilla-ventanillasimplereaddto" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="86">Ventanilla (VentanillaSimpleReadDto)</h4>
+<ul sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="87">
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="87"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="87">Id</strong>: Identificador de la ventanilla</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="88"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="88">Numero</strong>: Número físico de la ventanilla</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="89"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="89">Estado</strong>: Estado operativo de la ventanilla</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="90"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="90">IdVendedor</strong>: ID del vendedor asignado</li>
 </ul>
-<h4 id="citas-lista-de-citareaddto">Citas (Lista de CitaReadDto)</h4>
-<ul>
-<li>Lista completa de todas las citas programadas para esta combinación</li>
-<li>Incluye información del cliente, estado de la cita, observaciones</li>
-<li>Historial completo de utilización de la asignación</li>
+<h4 id="citas-lista-de-citareaddto" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="92">Citas (Lista de CitaReadDto)</h4>
+<ul sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="93">
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="93">Lista completa de todas las citas programadas para esta combinación</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="94">Incluye información del cliente, estado de la cita, observaciones</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="95">Historial completo de utilización de la asignación</li>
 </ul>
-<h3 id="casos-de-uso">Casos de Uso</h3>
-<h4 id="administración">Administración</h4>
-<pre><code class="lang-csharp">// Visualizar asignaciones completas con contexto
+<h3 id="casos-de-uso" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="97">Casos de Uso</h3>
+<h4 id="administración" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="99">Administración</h4>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="100">// Visualizar asignaciones completas con contexto
 var asignaciones = await _context.HorarioVentanillas
     .Include(hv =&gt; hv.IdHorarioNavigation)
     .Include(hv =&gt; hv.IdVentanillaNavigation)
@@ -250,59 +250,59 @@ var asignaciones = await _context.HorarioVentanillas
 
 var asignacionesDto = _mapper.Map&lt;List&lt;HorarioVentanillaReadDto&gt;&gt;(asignaciones);
 </code></pre>
-<h4 id="monitoreo-y-reportes">Monitoreo y Reportes</h4>
-<pre><code class="lang-csharp">// Analizar utilización por combinación horario-ventanilla
+<h4 id="monitoreo-y-reportes" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="111">Monitoreo y Reportes</h4>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="112">// Analizar utilización por combinación horario-ventanilla
 foreach (var asignacion in asignacionesDto)
 {
     var utilizacion = (double)asignacion.Citas.Count / capacidadMaxima * 100;
     Console.WriteLine($&quot;Ventanilla {asignacion.Ventanilla?.Numero}: {utilizacion:F1}%&quot;);
 }
 </code></pre>
-<h4 id="auditoría">Auditoría</h4>
-<pre><code class="lang-csharp">// Rastrear historial de asignaciones
+<h4 id="auditoría" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="121">Auditoría</h4>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="122">// Rastrear historial de asignaciones
 var historicoAsignaciones = asignacionesDto
     .OrderBy(a =&gt; a.FechaAsignacion)
     .ToList();
 </code></pre>
-<h2 id="control-de-estados">Control de Estados</h2>
-<h3 id="estados-de-asignación">Estados de Asignación</h3>
-<table>
+<h2 id="control-de-estados" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="129">Control de Estados</h2>
+<h3 id="estados-de-asignación" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="131">Estados de Asignación</h3>
+<table sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="133">
 <thead>
-<tr>
-<th>Estado</th>
-<th>Descripción</th>
-<th>Impacto</th>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="133">
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="133">Estado</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="133">Descripción</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="133">Impacto</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>true</code></td>
-<td><strong>Activa</strong> - Operativa para nuevas citas</td>
-<td>Se incluye en cálculos de disponibilidad</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="135">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="135"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="135">true</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="135"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="135">Activa</strong> - Operativa para nuevas citas</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="135">Se incluye en cálculos de disponibilidad</td>
 </tr>
-<tr>
-<td><code>false</code></td>
-<td><strong>Inactiva</strong> - Temporalmente deshabilitada</td>
-<td>Se excluye de disponibilidad pero preserva historial</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="136">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="136"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="136">false</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="136"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="136">Inactiva</strong> - Temporalmente deshabilitada</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="136">Se excluye de disponibilidad pero preserva historial</td>
 </tr>
-<tr>
-<td><code>null</code></td>
-<td><strong>Indefinido</strong> - Estado en transición</td>
-<td>Se convierte automáticamente a <code>true</code></td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137"><code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137">null</code></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137">Indefinido</strong> - Estado en transición</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137">Se convierte automáticamente a <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="137">true</code></td>
 </tr>
 </tbody>
 </table>
-<h3 id="casos-de-uso-para-estados">Casos de Uso para Estados</h3>
-<h4 id="mantenimiento">Mantenimiento</h4>
-<pre><code class="lang-csharp">// Deshabilitar ventanilla específica temporalmente
+<h3 id="casos-de-uso-para-estados" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="139">Casos de Uso para Estados</h3>
+<h4 id="mantenimiento" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="141">Mantenimiento</h4>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="142">// Deshabilitar ventanilla específica temporalmente
 var asignacion = await _context.HorarioVentanillas
     .FirstAsync(hv =&gt; hv.IdHorario == horarioId &amp;&amp; hv.IdVentanilla == ventanillaId);
 
 asignacion.Estado = false; // Deshabilitar sin eliminar
 await _context.SaveChangesAsync();
 </code></pre>
-<h4 id="gestión-de-recursos">Gestión de Recursos</h4>
-<pre><code class="lang-csharp">// Ajustar capacidad según disponibilidad de personal
+<h4 id="gestión-de-recursos" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="151">Gestión de Recursos</h4>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="152">// Ajustar capacidad según disponibilidad de personal
 var asignacionesVentanilla = await _context.HorarioVentanillas
     .Where(hv =&gt; hv.IdVentanilla == ventanillaEnMantenimiento)
     .ToListAsync();
@@ -312,25 +312,25 @@ foreach (var asignacion in asignacionesVentanilla)
     asignacion.Estado = false; // Suspender temporalmente
 }
 </code></pre>
-<h2 id="optimizaciones-de-rendimiento">Optimizaciones de Rendimiento</h2>
-<h3 id="eager-loading">Eager Loading</h3>
-<pre><code class="lang-csharp">var asignacionCompleta = await _context.HorarioVentanillas
+<h2 id="optimizaciones-de-rendimiento" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="164">Optimizaciones de Rendimiento</h2>
+<h3 id="eager-loading" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="166">Eager Loading</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="167">var asignacionCompleta = await _context.HorarioVentanillas
     .Include(hv =&gt; hv.IdHorarioNavigation)
     .Include(hv =&gt; hv.IdVentanillaNavigation)
     .Include(hv =&gt; hv.Citas)
         .ThenInclude(c =&gt; c.IdClienteNavigation)
     .FirstAsync(hv =&gt; hv.Id == id);
 </code></pre>
-<h3 id="paginación-para-listas-grandes">Paginación para Listas Grandes</h3>
-<pre><code class="lang-csharp">var asignacionesPaginadas = await _context.HorarioVentanillas
+<h3 id="paginación-para-listas-grandes" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="176">Paginación para Listas Grandes</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="177">var asignacionesPaginadas = await _context.HorarioVentanillas
     .Include(hv =&gt; hv.IdHorarioNavigation)
     .Include(hv =&gt; hv.IdVentanillaNavigation)
     .Skip(pageSize * pageIndex)
     .Take(pageSize)
     .ToListAsync();
 </code></pre>
-<h3 id="projection-para-estadísticas">Projection para Estadísticas</h3>
-<pre><code class="lang-csharp">var estadisticas = await _context.HorarioVentanillas
+<h3 id="projection-para-estadísticas" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="186">Projection para Estadísticas</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="187">var estadisticas = await _context.HorarioVentanillas
     .Select(hv =&gt; new
     {
         hv.Id,
@@ -340,58 +340,58 @@ foreach (var asignacion in asignacionesVentanilla)
     })
     .ToListAsync();
 </code></pre>
-<h2 id="diferencias-entre-dtos">Diferencias entre DTOs</h2>
-<table>
+<h2 id="diferencias-entre-dtos" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="199">Diferencias entre DTOs</h2>
+<table sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="201">
 <thead>
-<tr>
-<th>Aspecto</th>
-<th>HorarioVentanillaCreateDto</th>
-<th>HorarioVentanillaReadDto</th>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="201">
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="201">Aspecto</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="201">HorarioVentanillaCreateDto</th>
+<th sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="201">HorarioVentanillaReadDto</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>Propósito</strong></td>
-<td>Crear asignaciones</td>
-<td>Leer información completa</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="203">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="203"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="203">Propósito</strong></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="203">Crear asignaciones</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="203">Leer información completa</td>
 </tr>
-<tr>
-<td><strong>Navegaciones</strong></td>
-<td>Ninguna</td>
-<td>Horario, Ventanilla, Citas</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="204">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="204"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="204">Navegaciones</strong></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="204">Ninguna</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="204">Horario, Ventanilla, Citas</td>
 </tr>
-<tr>
-<td><strong>Validaciones</strong></td>
-<td>Required en IDs</td>
-<td>No aplica</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="205">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="205"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="205">Validaciones</strong></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="205">Required en IDs</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="205">No aplica</td>
 </tr>
-<tr>
-<td><strong>AutoMapper</strong></td>
-<td>Configuración especial</td>
-<td>Mapeo automático</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="206">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="206"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="206">AutoMapper</strong></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="206">Configuración especial</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="206">Mapeo automático</td>
 </tr>
-<tr>
-<td><strong>Uso principal</strong></td>
-<td>CitaCompletaService</td>
-<td>Administración y reportes</td>
+<tr sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="207">
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="207"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="207">Uso principal</strong></td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="207">CitaCompletaService</td>
+<td sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="207">Administración y reportes</td>
 </tr>
 </tbody>
 </table>
-<h2 id="integración-con-el-sistema-de-citas">Integración con el Sistema de Citas</h2>
-<h3 id="flujo-de-creación-de-asignaciones">Flujo de Creación de Asignaciones</h3>
-<ol>
-<li><strong>CitaCompletaService</strong> verifica si existe asignación horario-ventanilla</li>
-<li>Si no existe, crea <code>HorarioVentanillaCreateDto</code> con IDs correspondientes</li>
-<li>AutoMapper convierte a entidad con configuraciones automáticas</li>
-<li>Se persiste en base de datos con ID auto-generado</li>
-<li>Se usa la asignación para crear la cita asociada</li>
+<h2 id="integración-con-el-sistema-de-citas" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="209">Integración con el Sistema de Citas</h2>
+<h3 id="flujo-de-creación-de-asignaciones" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="211">Flujo de Creación de Asignaciones</h3>
+<ol sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="213">
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="213"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="213">CitaCompletaService</strong> verifica si existe asignación horario-ventanilla</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="214">Si no existe, crea <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="214">HorarioVentanillaCreateDto</code> con IDs correspondientes</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="215">AutoMapper convierte a entidad con configuraciones automáticas</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="216">Se persiste en base de datos con ID auto-generado</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="217">Se usa la asignación para crear la cita asociada</li>
 </ol>
-<h3 id="impacto-en-disponibilidad">Impacto en Disponibilidad</h3>
-<ul>
-<li><strong>DisponibilidadHorarioService</strong> filtra por <code>Estado = true</code></li>
-<li><strong>CitaCompletaService</strong> valida estado antes de usar asignaciones</li>
-<li>Cambios de estado afectan inmediatamente los cálculos de disponibilidad</li>
-<li>Solo asignaciones activas se consideran para nuevas citas</li>
+<h3 id="impacto-en-disponibilidad" sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="219">Impacto en Disponibilidad</h3>
+<ul sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="221">
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="221"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="221">DisponibilidadHorarioService</strong> filtra por <code sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="221">Estado = true</code></li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="222"><strong sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="222">CitaCompletaService</strong> valida estado antes de usar asignaciones</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="223">Cambios de estado afectan inmediatamente los cálculos de disponibilidad</li>
+<li sourcefile="articles/dtos/horario-ventanilla-dtos.md" sourcestartlinenumber="224">Solo asignaciones activas se consideran para nuevas citas</li>
 </ul>
 
 </article>

@@ -97,7 +97,7 @@ Class DisponibilidadHub  <a class="header-action link-secondary" title="View sou
   <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Hub de SignalR para comunicación en tiempo real sobre cambios de disponibilidad de horarios y ventanillas.
+  <div class="markdown summary"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Hub de SignalR para comunicación en tiempo real sobre cambios de disponibilidad de horarios y ventanillas.
 Permite notificar instantáneamente a todos los clientes conectados cuando cambia la disponibilidad del sistema.</p>
 </div>
   <div class="markdown conceptual"></div>
@@ -175,54 +175,54 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
 
 
   <h2 id="CitasCoperex_Hubs_DisponibilidadHub_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>Este Hub se utiliza para:</p>
-<ul>
-<li>Notificar en tiempo real cuando fechas completas se quedan sin disponibilidad</li>
-<li>Informar cuando horarios específicos agotan todas sus ventanillas</li>
-<li>Actualizar contadores de ventanillas disponibles en tiempo real</li>
-<li>Mantener sincronizadas las interfaces de usuario con el estado actual del sistema</li>
+  <div class="markdown level0 remarks"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Este Hub se utiliza para:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="2">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="2">Notificar en tiempo real cuando fechas completas se quedan sin disponibilidad</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="3">Informar cuando horarios específicos agotan todas sus ventanillas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">Actualizar contadores de ventanillas disponibles en tiempo real</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="5">Mantener sincronizadas las interfaces de usuario con el estado actual del sistema</li>
 </ul>
-<p>Arquitectura SignalR:</p>
-<ul>
-<li>Hereda de Hub&lt;IDisponibilidadClient&gt; para comunicación type-safe</li>
-<li>IDisponibilidadClient define los métodos que pueden invocarse en los clientes</li>
-<li>Permite agrupación de conexiones para notificaciones dirigidas</li>
-<li>Gestión automática de conexiones y desconexiones</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="7">Arquitectura SignalR:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="8">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="8">Hereda de Hub&lt;IDisponibilidadClient&gt; para comunicación type-safe</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="9">IDisponibilidadClient define los métodos que pueden invocarse en los clientes</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">Permite agrupación de conexiones para notificaciones dirigidas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="11">Gestión automática de conexiones y desconexiones</li>
 </ul>
-<p>Integración con el sistema:</p>
-<ul>
-<li>DisponibilidadNotificationService usa este Hub para enviar notificaciones</li>
-<li>CitaCompletaService dispara notificaciones después de crear citas exitosamente</li>
-<li>Se invoca automáticamente cuando cambia la disponibilidad del sistema</li>
-<li>Mantiene actualizadas las interfaces sin necesidad de polling</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="13">Integración con el sistema:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="14">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="14">DisponibilidadNotificationService usa este Hub para enviar notificaciones</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="15">CitaCompletaService dispara notificaciones después de crear citas exitosamente</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">Se invoca automáticamente cuando cambia la disponibilidad del sistema</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="17">Mantiene actualizadas las interfaces sin necesidad de polling</li>
 </ul>
-<p>Casos de uso principales:</p>
-<ul>
-<li>Sistema de citas en tiempo real donde múltiples usuarios consultan disponibilidad</li>
-<li>Prevenir conflictos cuando varios usuarios intentan reservar el mismo horario</li>
-<li>Actualizar automáticamente calendarios y listas de horarios disponibles</li>
-<li>Mejorar experiencia de usuario con información instantánea y precisa</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="19">Casos de uso principales:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="20">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="20">Sistema de citas en tiempo real donde múltiples usuarios consultan disponibilidad</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="21">Prevenir conflictos cuando varios usuarios intentan reservar el mismo horario</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="22">Actualizar automáticamente calendarios y listas de horarios disponibles</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="23">Mejorar experiencia de usuario con información instantánea y precisa</li>
 </ul>
-<p>Configuración requerida:</p>
-<ul>
-<li>Debe registrarse en Program.cs con builder.Services.AddSignalR()</li>
-<li>Endpoint configurado en app.MapHub&lt;DisponibilidadHub&gt;(&quot;/DisponibilidadHub&quot;)</li>
-<li>Clientes JavaScript/Blazor deben conectarse al endpoint para recibir notificaciones</li>
-<li>IDisponibilidadNotificationService inyectado donde se requieran notificaciones</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="25">Configuración requerida:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="26">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="26">Debe registrarse en Program.cs con builder.Services.AddSignalR()</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="27">Endpoint configurado en app.MapHub&lt;DisponibilidadHub&gt;(&quot;/DisponibilidadHub&quot;)</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="28">Clientes JavaScript/Blazor deben conectarse al endpoint para recibir notificaciones</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="29">IDisponibilidadNotificationService inyectado donde se requieran notificaciones</li>
 </ul>
-<p>Beneficios del tiempo real:</p>
-<ul>
-<li>Eliminación de información desactualizada en interfaces de usuario</li>
-<li>Reducción de intentos fallidos de creación de citas</li>
-<li>Mejor coordinación entre múltiples usuarios concurrentes</li>
-<li>Experiencia de usuario fluida y responsiva</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="31">Beneficios del tiempo real:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="32">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="32">Eliminación de información desactualizada en interfaces de usuario</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="33">Reducción de intentos fallidos de creación de citas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="34">Mejor coordinación entre múltiples usuarios concurrentes</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="35">Experiencia de usuario fluida y responsiva</li>
 </ul>
-<p>Consideraciones de rendimiento:</p>
-<ul>
-<li>Uso de grupos para notificaciones dirigidas cuando sea apropiado</li>
-<li>Limpieza automática de conexiones al desconectar</li>
-<li>Notificaciones eficientes solo cuando realmente cambia la disponibilidad</li>
-<li>Compatible con escalamiento horizontal usando backplane de Redis si es necesario</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="37">Consideraciones de rendimiento:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="38">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="38">Uso de grupos para notificaciones dirigidas cuando sea apropiado</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="39">Limpieza automática de conexiones al desconectar</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="40">Notificaciones eficientes solo cuando realmente cambia la disponibilidad</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="41">Compatible con escalamiento horizontal usando backplane de Redis si es necesario</li>
 </ul>
 </div>
 
@@ -238,7 +238,7 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Hubs/DisponibilidadHub.cs/#L91"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Añade la conexión actual a un grupo específico para recibir notificaciones dirigidas.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Añade la conexión actual a un grupo específico para recibir notificaciones dirigidas.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -249,14 +249,14 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>groupName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Nombre del grupo al cual unirse (ej: &quot;fecha-2024-03-15&quot; o &quot;horario-123&quot;)</p>
+    <dd><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Nombre del grupo al cual unirse (ej: &quot;fecha-2024-03-15&quot; o &quot;horario-123&quot;)</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
-    <dd><p>Task que representa la operación asíncrona de unirse al grupo</p>
+    <dd><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Task que representa la operación asíncrona de unirse al grupo</p>
 </dd>
   </dl>
 
@@ -267,40 +267,40 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
 
 
   <h4 class="section" id="CitasCoperex_Hubs_DisponibilidadHub_JoinGroup_System_String__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este método permite organizar las conexiones en grupos para enviar notificaciones específicas.</p>
-<p>Usos de agrupación:</p>
-<ul>
-<li>Agrupar por fecha: Solo notificar a usuarios viendo una fecha específica</li>
-<li>Agrupar por horario: Notificar cambios de ventanillas disponibles solo a interesados</li>
-<li>Agrupar por página: Diferentes notificaciones según la vista actual del usuario</li>
-<li>Optimización: Evitar enviar notificaciones irrelevantes a todos los clientes</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Este método permite organizar las conexiones en grupos para enviar notificaciones específicas.</p>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="3">Usos de agrupación:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">Agrupar por fecha: Solo notificar a usuarios viendo una fecha específica</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="5">Agrupar por horario: Notificar cambios de ventanillas disponibles solo a interesados</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="6">Agrupar por página: Diferentes notificaciones según la vista actual del usuario</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="7">Optimización: Evitar enviar notificaciones irrelevantes a todos los clientes</li>
 </ul>
-<p>Ejemplos de nombres de grupo:</p>
-<ul>
-<li>&quot;fecha-2024-03-15&quot;: Usuarios viendo disponibilidad del 15 de marzo</li>
-<li>&quot;horario-123&quot;: Usuarios consultando el horario específico con ID 123</li>
-<li>&quot;calendarioGeneral&quot;: Usuarios en la vista general de calendario</li>
-<li>&quot;admin&quot;: Personal administrativo que necesita todas las notificaciones</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="9">Ejemplos de nombres de grupo:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">&quot;fecha-2024-03-15&quot;: Usuarios viendo disponibilidad del 15 de marzo</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="11">&quot;horario-123&quot;: Usuarios consultando el horario específico con ID 123</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="12">&quot;calendarioGeneral&quot;: Usuarios en la vista general de calendario</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="13">&quot;admin&quot;: Personal administrativo que necesita todas las notificaciones</li>
 </ul>
-<p>Ventajas de la agrupación:</p>
-<ul>
-<li>Reduce tráfico de red enviando solo notificaciones relevantes</li>
-<li>Mejora rendimiento del servidor al no procesar conexiones innecesarias</li>
-<li>Permite experiencias personalizadas según el contexto del usuario</li>
-<li>Facilita debugging y monitoreo de notificaciones específicas</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="15">Ventajas de la agrupación:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">Reduce tráfico de red enviando solo notificaciones relevantes</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="17">Mejora rendimiento del servidor al no procesar conexiones innecesarias</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="18">Permite experiencias personalizadas según el contexto del usuario</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="19">Facilita debugging y monitoreo de notificaciones específicas</li>
 </ul>
-<p>Gestión automática:</p>
-<ul>
-<li>SignalR gestiona automáticamente la membresía de grupos</li>
-<li>Las conexiones se remueven automáticamente de todos los grupos al desconectar</li>
-<li>Es seguro llamar múltiples veces con el mismo grupo (no duplica membresía)</li>
-<li>Operación idempotente: no causa errores si ya está en el grupo</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="21">Gestión automática:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="22">SignalR gestiona automáticamente la membresía de grupos</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="23">Las conexiones se remueven automáticamente de todos los grupos al desconectar</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="24">Es seguro llamar múltiples veces con el mismo grupo (no duplica membresía)</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="25">Operación idempotente: no causa errores si ya está en el grupo</li>
 </ul>
-<p>Consideraciones de uso:</p>
-<ul>
-<li>Llamar desde el cliente JavaScript/Blazor: await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;)</li>
-<li>Útil para vistas específicas donde solo interesan ciertos cambios</li>
-<li>Puede combinarse con notificaciones globales usando Clients.All</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="27">Consideraciones de uso:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="28">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="28">Llamar desde el cliente JavaScript/Blazor: await connection.invoke(&quot;JoinGroup&quot;, &quot;fecha-2024-03-15&quot;)</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="29">Útil para vistas específicas donde solo interesan ciertos cambios</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="30">Puede combinarse con notificaciones globales usando Clients.All</li>
 </ul>
 </div>
 
@@ -314,7 +314,7 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Hubs/DisponibilidadHub.cs/#L132"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Remueve la conexión actual de un grupo específico para dejar de recibir sus notificaciones.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Remueve la conexión actual de un grupo específico para dejar de recibir sus notificaciones.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -325,14 +325,14 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>groupName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Nombre del grupo del cual salirse</p>
+    <dd><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Nombre del grupo del cual salirse</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
-    <dd><p>Task que representa la operación asíncrona de salir del grupo</p>
+    <dd><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Task que representa la operación asíncrona de salir del grupo</p>
 </dd>
   </dl>
 
@@ -343,39 +343,39 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
 
 
   <h4 class="section" id="CitasCoperex_Hubs_DisponibilidadHub_LeaveGroup_System_String__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este método permite que los clientes dejen de recibir notificaciones de grupos específicos.</p>
-<p>Casos de uso típicos:</p>
-<ul>
-<li>Usuario navega de una fecha a otra: Sale del grupo de la fecha anterior</li>
-<li>Usuario cambia de vista: Sale del grupo de horarios específicos</li>
-<li>Usuario cierra una sección específica de la aplicación</li>
-<li>Optimización: Reducir notificaciones innecesarias cuando cambia el contexto</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Este método permite que los clientes dejen de recibir notificaciones de grupos específicos.</p>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="3">Casos de uso típicos:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">Usuario navega de una fecha a otra: Sale del grupo de la fecha anterior</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="5">Usuario cambia de vista: Sale del grupo de horarios específicos</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="6">Usuario cierra una sección específica de la aplicación</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="7">Optimización: Reducir notificaciones innecesarias cuando cambia el contexto</li>
 </ul>
-<p>Gestión automática vs manual:</p>
-<ul>
-<li>Automática: SignalR remueve de todos los grupos al desconectar</li>
-<li>Manual: Usar este método para optimizar durante la sesión activa</li>
-<li>Recomendado: Salir de grupos cuando el usuario navega a contextos diferentes</li>
-<li>Opcional: Para aplicaciones simples, la limpieza automática puede ser suficiente</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="9">Gestión automática vs manual:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">Automática: SignalR remueve de todos los grupos al desconectar</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="11">Manual: Usar este método para optimizar durante la sesión activa</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="12">Recomendado: Salir de grupos cuando el usuario navega a contextos diferentes</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="13">Opcional: Para aplicaciones simples, la limpieza automática puede ser suficiente</li>
 </ul>
-<p>Ejemplos de uso desde el cliente:</p>
-<ul>
-<li>await connection.invoke(&quot;LeaveGroup&quot;, &quot;fecha-2024-03-15&quot;)</li>
-<li>Útil en navegación SPA donde las vistas cambian dinámicamente</li>
-<li>Importante en aplicaciones con múltiples secciones de disponibilidad</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="15">Ejemplos de uso desde el cliente:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">await connection.invoke(&quot;LeaveGroup&quot;, &quot;fecha-2024-03-15&quot;)</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="17">Útil en navegación SPA donde las vistas cambian dinámicamente</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="18">Importante en aplicaciones con múltiples secciones de disponibilidad</li>
 </ul>
-<p>Beneficios operativos:</p>
-<ul>
-<li>Reduce carga del servidor al no enviar notificaciones irrelevantes</li>
-<li>Mejora experiencia de usuario evitando notificaciones confusas</li>
-<li>Facilita debugging al tener grupos más precisos y relevantes</li>
-<li>Permite mejor monitoreo de patrones de uso por grupo</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="20">Beneficios operativos:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="21">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="21">Reduce carga del servidor al no enviar notificaciones irrelevantes</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="22">Mejora experiencia de usuario evitando notificaciones confusas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="23">Facilita debugging al tener grupos más precisos y relevantes</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="24">Permite mejor monitoreo de patrones de uso por grupo</li>
 </ul>
-<p>Operación segura:</p>
-<ul>
-<li>No causa errores si la conexión no estaba en el grupo</li>
-<li>Operación idempotente: puede llamarse múltiples veces sin efectos adversos</li>
-<li>No afecta otros grupos en los que pueda estar la conexión</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="26">Operación segura:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="27">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="27">No causa errores si la conexión no estaba en el grupo</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="28">Operación idempotente: puede llamarse múltiples veces sin efectos adversos</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="29">No afecta otros grupos en los que pueda estar la conexión</li>
 </ul>
 </div>
 
@@ -389,7 +389,7 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/Hubs/DisponibilidadHub.cs/#L178"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Maneja la desconexión de clientes, realizando limpieza automática de recursos.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Maneja la desconexión de clientes, realizando limpieza automática de recursos.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -400,14 +400,14 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>exception</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
-    <dd><p>Excepción que causó la desconexión, o null si fue desconexión normal</p>
+    <dd><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Excepción que causó la desconexión, o null si fue desconexión normal</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
-    <dd><p>Task que representa la operación asíncrona de limpieza</p>
+    <dd><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Task que representa la operación asíncrona de limpieza</p>
 </dd>
   </dl>
 
@@ -418,45 +418,45 @@ Permite notificar instantáneamente a todos los clientes conectados cuando cambi
 
 
   <h4 class="section" id="CitasCoperex_Hubs_DisponibilidadHub_OnDisconnectedAsync_System_Exception__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este método se invoca automáticamente cuando un cliente se desconecta del Hub.</p>
-<p>Limpieza automática realizada:</p>
-<ul>
-<li>SignalR remueve automáticamente la conexión de todos los grupos</li>
-<li>Se liberan recursos asociados con la conexión específica</li>
-<li>Se actualiza la lista interna de conexiones activas</li>
-<li>Se limpia cualquier estado temporal asociado con la conexión</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="1">Este método se invoca automáticamente cuando un cliente se desconecta del Hub.</p>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="3">Limpieza automática realizada:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="4">SignalR remueve automáticamente la conexión de todos los grupos</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="5">Se liberan recursos asociados con la conexión específica</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="6">Se actualiza la lista interna de conexiones activas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="7">Se limpia cualquier estado temporal asociado con la conexión</li>
 </ul>
-<p>Tipos de desconexión:</p>
-<ul>
-<li>Normal: Usuario cierra navegador, navega fuera de la página, o cierra aplicación</li>
-<li>Por timeout: Conexión perdida por problemas de red o inactividad prolongada</li>
-<li>Por error: Problemas del servidor, excepciones no manejadas, o fallos de conectividad</li>
-<li>Programática: Aplicación cliente llama explícitamente a disconnect()</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="9">Tipos de desconexión:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="10">Normal: Usuario cierra navegador, navega fuera de la página, o cierra aplicación</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="11">Por timeout: Conexión perdida por problemas de red o inactividad prolongada</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="12">Por error: Problemas del servidor, excepciones no manejadas, o fallos de conectividad</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="13">Programática: Aplicación cliente llama explícitamente a disconnect()</li>
 </ul>
-<p>Logging y monitoreo:</p>
-<ul>
-<li>Exception != null indica desconexión problemática que puede requerir atención</li>
-<li>Exception == null indica desconexión limpia y normal</li>
-<li>Útil para estadísticas de conexiones y diagnóstico de problemas</li>
-<li>Puede expandirse para logging detallado si se requiere</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="15">Logging y monitoreo:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="16">Exception != null indica desconexión problemática que puede requerir atención</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="17">Exception == null indica desconexión limpia y normal</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="18">Útil para estadísticas de conexiones y diagnóstico de problemas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="19">Puede expandirse para logging detallado si se requiere</li>
 </ul>
-<p>Comportamiento base:</p>
-<ul>
-<li>await base.OnDisconnectedAsync(exception) ejecuta la lógica base de SignalR</li>
-<li>Es crítico llamar el método base para limpieza apropiada</li>
-<li>La limpieza base incluye actualización de contadores internos y liberación de memoria</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="21">Comportamiento base:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="22">await base.OnDisconnectedAsync(exception) ejecuta la lógica base de SignalR</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="23">Es crítico llamar el método base para limpieza apropiada</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="24">La limpieza base incluye actualización de contadores internos y liberación de memoria</li>
 </ul>
-<p>Extensibilidad futura:</p>
-<ul>
-<li>Punto de extensión para agregar lógica personalizada de limpieza</li>
-<li>Lugar apropiado para logging, métricas, o notificaciones de administración</li>
-<li>Puede usarse para tracking de sesiones o análisis de patrones de uso</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="26">Extensibilidad futura:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="27">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="27">Punto de extensión para agregar lógica personalizada de limpieza</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="28">Lugar apropiado para logging, métricas, o notificaciones de administración</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="29">Puede usarse para tracking de sesiones o análisis de patrones de uso</li>
 </ul>
-<p>Consideraciones de rendimiento:</p>
-<ul>
-<li>Operación crítica para prevenir memory leaks</li>
-<li>Debe ser eficiente para no afectar otras conexiones activas</li>
-<li>La limpieza automática de grupos es especialmente importante para escalabilidad</li>
+<p sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="31">Consideraciones de rendimiento:</p>
+<ul sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="32">
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="32">Operación crítica para prevenir memory leaks</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="33">Debe ser eficiente para no afectar otras conexiones activas</li>
+<li sourcefile="api/CitasCoperex.Hubs.DisponibilidadHub.yml" sourcestartlinenumber="34">La limpieza automática de grupos es especialmente importante para escalabilidad</li>
 </ul>
 </div>
 

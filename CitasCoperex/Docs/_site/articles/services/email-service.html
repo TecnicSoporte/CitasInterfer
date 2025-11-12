@@ -85,47 +85,47 @@
         </div>
 
         <article data-uid="">
-<h1 id="emailservice---servicio-de-correo-electrónico">EmailService - Servicio de Correo Electrónico</h1>
+<h1 id="emailservice---servicio-de-correo-electrónico" sourcefile="articles/services/email-service.md" sourcestartlinenumber="1">EmailService - Servicio de Correo Electrónico</h1>
 
-<p>El <code>EmailService</code> gestiona el envío de correos electrónicos del sistema, proporcionando comunicación automatizada con clientes y vendedores mediante templates HTML responsivos.</p>
-<h2 id="información-general">Información General</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.Services.EmailService.EmailService</code>
-<strong>Interfaz</strong>: <code>IEmailService</code>
-<strong>Tecnología</strong>: MailKit con SMTP
-<strong>Propósito</strong>: Notificaciones automáticas por correo con diseño profesional</p>
-<h3 id="características-principales">Características Principales</h3>
-<ul>
-<li><strong>Templates HTML responsivos</strong> con estilos CSS embebidos</li>
-<li><strong>Configuración SMTP segura</strong> con StartTLS</li>
-<li><strong>Logging detallado</strong> de éxitos y errores</li>
-<li><strong>Manejo robusto de errores</strong> sin fallar operaciones críticas</li>
-<li><strong>Personalización dinámica</strong> de contenido por tipo de correo</li>
+<p sourcefile="articles/services/email-service.md" sourcestartlinenumber="3">El <code sourcefile="articles/services/email-service.md" sourcestartlinenumber="3">EmailService</code> gestiona el envío de correos electrónicos del sistema, proporcionando comunicación automatizada con clientes y vendedores mediante templates HTML responsivos.</p>
+<h2 id="información-general" sourcefile="articles/services/email-service.md" sourcestartlinenumber="5">Información General</h2>
+<p sourcefile="articles/services/email-service.md" sourcestartlinenumber="7"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="7">Ubicación</strong>: <code sourcefile="articles/services/email-service.md" sourcestartlinenumber="7">CitasCoperex.Services.EmailService.EmailService</code>
+<strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="8">Interfaz</strong>: <code sourcefile="articles/services/email-service.md" sourcestartlinenumber="8">IEmailService</code>
+<strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="9">Tecnología</strong>: MailKit con SMTP
+<strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="10">Propósito</strong>: Notificaciones automáticas por correo con diseño profesional</p>
+<h3 id="características-principales" sourcefile="articles/services/email-service.md" sourcestartlinenumber="12">Características Principales</h3>
+<ul sourcefile="articles/services/email-service.md" sourcestartlinenumber="14">
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="14"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="14">Templates HTML responsivos</strong> con estilos CSS embebidos</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="15"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="15">Configuración SMTP segura</strong> con StartTLS</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="16"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="16">Logging detallado</strong> de éxitos y errores</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="17"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="17">Manejo robusto de errores</strong> sin fallar operaciones críticas</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="18"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="18">Personalización dinámica</strong> de contenido por tipo de correo</li>
 </ul>
-<h2 id="dependencias">Dependencias</h2>
-<table>
+<h2 id="dependencias" sourcefile="articles/services/email-service.md" sourcestartlinenumber="20">Dependencias</h2>
+<table sourcefile="articles/services/email-service.md" sourcestartlinenumber="22">
 <thead>
-<tr>
-<th>Servicio</th>
-<th>Propósito</th>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="22">
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="22">Servicio</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="22">Propósito</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>IConfiguration</code></td>
-<td>Configuración SMTP y URLs base</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="24">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="24"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="24">IConfiguration</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="24">Configuración SMTP y URLs base</td>
 </tr>
-<tr>
-<td><code>IWebHostEnvironment</code></td>
-<td>Información del entorno de hosting</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="25">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="25"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="25">IWebHostEnvironment</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="25">Información del entorno de hosting</td>
 </tr>
-<tr>
-<td><code>ILogger&lt;EmailService&gt;</code></td>
-<td>Logging de operaciones y errores</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="26">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="26"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="26">ILogger&lt;EmailService&gt;</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="26">Logging de operaciones y errores</td>
 </tr>
 </tbody>
 </table>
-<h3 id="configuración-requerida">Configuración Requerida</h3>
-<pre><code class="lang-json">{
+<h3 id="configuración-requerida" sourcefile="articles/services/email-service.md" sourcestartlinenumber="28">Configuración Requerida</h3>
+<pre><code class="lang-json" sourcefile="articles/services/email-service.md" sourcestartlinenumber="30">{
   &quot;EmailSettings&quot;: {
     &quot;SmtpServer&quot;: &quot;smtp.gmail.com&quot;,
     &quot;Port&quot;: &quot;587&quot;,
@@ -138,58 +138,58 @@
   }
 }
 </code></pre>
-<h2 id="métodos-principales">Métodos Principales</h2>
-<h3 id="enviarcorreocitageneradaasync">EnviarCorreoCitaGeneradaAsync</h3>
-<p>Envía correo de confirmación al cliente con enlace al formulario imprimible.</p>
-<h4 id="parámetros">Parámetros</h4>
-<table>
+<h2 id="métodos-principales" sourcefile="articles/services/email-service.md" sourcestartlinenumber="45">Métodos Principales</h2>
+<h3 id="enviarcorreocitageneradaasync" sourcefile="articles/services/email-service.md" sourcestartlinenumber="47">EnviarCorreoCitaGeneradaAsync</h3>
+<p sourcefile="articles/services/email-service.md" sourcestartlinenumber="49">Envía correo de confirmación al cliente con enlace al formulario imprimible.</p>
+<h4 id="parámetros" sourcefile="articles/services/email-service.md" sourcestartlinenumber="51">Parámetros</h4>
+<table sourcefile="articles/services/email-service.md" sourcestartlinenumber="52">
 <thead>
-<tr>
-<th>Parámetro</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="52">
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="52">Parámetro</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="52">Tipo</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="52">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>emailCliente</code></td>
-<td><code>string</code></td>
-<td>Email de destino del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="54">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="54"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="54">emailCliente</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="54"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="54">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="54">Email de destino del cliente</td>
 </tr>
-<tr>
-<td><code>nombreCliente</code></td>
-<td><code>string</code></td>
-<td>Nombre completo del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="55">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="55"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="55">nombreCliente</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="55"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="55">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="55">Nombre completo del cliente</td>
 </tr>
-<tr>
-<td><code>tokenFormulario</code></td>
-<td><code>Guid</code></td>
-<td>Token único para acceder al formulario</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="56">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="56"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="56">tokenFormulario</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="56"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="56">Guid</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="56">Token único para acceder al formulario</td>
 </tr>
-<tr>
-<td><code>fechaCita</code></td>
-<td><code>DateTime</code></td>
-<td>Fecha de la cita programada</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="57">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="57"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="57">fechaCita</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="57"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="57">DateTime</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="57">Fecha de la cita programada</td>
 </tr>
-<tr>
-<td><code>horaInicio</code></td>
-<td><code>TimeSpan</code></td>
-<td>Hora de inicio de la cita</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="58">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="58"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="58">horaInicio</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="58"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="58">TimeSpan</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="58">Hora de inicio de la cita</td>
 </tr>
-<tr>
-<td><code>horaFin</code></td>
-<td><code>TimeSpan</code></td>
-<td>Hora de finalización de la cita</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="59">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="59"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="59">horaFin</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="59"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="59">TimeSpan</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="59">Hora de finalización de la cita</td>
 </tr>
-<tr>
-<td><code>numeroVentanilla</code></td>
-<td><code>int</code></td>
-<td>Número de ventanilla asignada</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="60">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="60"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="60">numeroVentanilla</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="60"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="60">int</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="60">Número de ventanilla asignada</td>
 </tr>
 </tbody>
 </table>
-<h4 id="template-del-correo">Template del Correo</h4>
-<pre><code class="lang-html">&lt;html&gt;
+<h4 id="template-del-correo" sourcefile="articles/services/email-service.md" sourcestartlinenumber="62">Template del Correo</h4>
+<pre><code class="lang-html" sourcefile="articles/services/email-service.md" sourcestartlinenumber="64">&lt;html&gt;
 &lt;head&gt;
     &lt;style&gt;
         body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
@@ -249,8 +249,8 @@
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-<h4 id="ejemplo-de-uso">Ejemplo de Uso</h4>
-<pre><code class="lang-csharp">var emailEnviado = await _emailService.EnviarCorreoCitaGeneradaAsync(
+<h4 id="ejemplo-de-uso" sourcefile="articles/services/email-service.md" sourcestartlinenumber="126">Ejemplo de Uso</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="128">var emailEnviado = await _emailService.EnviarCorreoCitaGeneradaAsync(
     &quot;cliente@email.com&quot;,
     &quot;Juan Pérez García&quot;,
     Guid.NewGuid(),
@@ -265,82 +265,82 @@ if (emailEnviado)
     Console.WriteLine(&quot;Correo enviado exitosamente&quot;);
 }
 </code></pre>
-<h3 id="enviarcorreonotificacionvendedorasync">EnviarCorreoNotificacionVendedorAsync</h3>
-<p>Envía notificación al vendedor sobre nueva cita asignada a su ventanilla.</p>
-<h4 id="parámetros-1">Parámetros</h4>
-<table>
+<h3 id="enviarcorreonotificacionvendedorasync" sourcefile="articles/services/email-service.md" sourcestartlinenumber="145">EnviarCorreoNotificacionVendedorAsync</h3>
+<p sourcefile="articles/services/email-service.md" sourcestartlinenumber="147">Envía notificación al vendedor sobre nueva cita asignada a su ventanilla.</p>
+<h4 id="parámetros-1" sourcefile="articles/services/email-service.md" sourcestartlinenumber="149">Parámetros</h4>
+<table sourcefile="articles/services/email-service.md" sourcestartlinenumber="150">
 <thead>
-<tr>
-<th>Parámetro</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="150">
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="150">Parámetro</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="150">Tipo</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="150">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>emailVendedor</code></td>
-<td><code>string</code></td>
-<td>Email del vendedor</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="152">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="152"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="152">emailVendedor</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="152"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="152">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="152">Email del vendedor</td>
 </tr>
-<tr>
-<td><code>nombreVendedor</code></td>
-<td><code>string</code></td>
-<td>Nombre completo del vendedor</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="153">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="153"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="153">nombreVendedor</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="153"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="153">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="153">Nombre completo del vendedor</td>
 </tr>
-<tr>
-<td><code>nombreCliente</code></td>
-<td><code>string</code></td>
-<td>Nombre del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="154">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="154"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="154">nombreCliente</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="154"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="154">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="154">Nombre del cliente</td>
 </tr>
-<tr>
-<td><code>telefonoCliente</code></td>
-<td><code>string</code></td>
-<td>Teléfono del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="155">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="155"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="155">telefonoCliente</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="155"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="155">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="155">Teléfono del cliente</td>
 </tr>
-<tr>
-<td><code>emailCliente</code></td>
-<td><code>string</code></td>
-<td>Email del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="156">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="156"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="156">emailCliente</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="156"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="156">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="156">Email del cliente</td>
 </tr>
-<tr>
-<td><code>cui</code></td>
-<td><code>string</code></td>
-<td>CUI del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="157">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="157"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="157">cui</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="157"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="157">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="157">CUI del cliente</td>
 </tr>
-<tr>
-<td><code>fechaCita</code></td>
-<td><code>DateTime</code></td>
-<td>Fecha de la cita</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="158">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="158"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="158">fechaCita</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="158"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="158">DateTime</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="158">Fecha de la cita</td>
 </tr>
-<tr>
-<td><code>horaInicio</code></td>
-<td><code>TimeSpan</code></td>
-<td>Hora de inicio</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="159">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="159"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="159">horaInicio</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="159"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="159">TimeSpan</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="159">Hora de inicio</td>
 </tr>
-<tr>
-<td><code>horaFin</code></td>
-<td><code>TimeSpan</code></td>
-<td>Hora de finalización</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="160">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="160"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="160">horaFin</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="160"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="160">TimeSpan</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="160">Hora de finalización</td>
 </tr>
-<tr>
-<td><code>numeroVentanilla</code></td>
-<td><code>int</code></td>
-<td>Número de ventanilla</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="161">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="161"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="161">numeroVentanilla</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="161"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="161">int</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="161">Número de ventanilla</td>
 </tr>
-<tr>
-<td><code>observaciones</code></td>
-<td><code>string</code></td>
-<td>Observaciones del cliente</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="162">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="162"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="162">observaciones</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="162"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="162">string</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="162">Observaciones del cliente</td>
 </tr>
-<tr>
-<td><code>numeroCita</code></td>
-<td><code>int</code></td>
-<td>Número de cita generado</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="163">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="163"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="163">numeroCita</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="163"><code sourcefile="articles/services/email-service.md" sourcestartlinenumber="163">int</code></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="163">Número de cita generado</td>
 </tr>
 </tbody>
 </table>
-<h4 id="contenido-del-correo">Contenido del Correo</h4>
-<pre><code class="lang-html">&lt;div class='container'&gt;
+<h4 id="contenido-del-correo" sourcefile="articles/services/email-service.md" sourcestartlinenumber="165">Contenido del Correo</h4>
+<pre><code class="lang-html" sourcefile="articles/services/email-service.md" sourcestartlinenumber="167">&lt;div class='container'&gt;
     &lt;h1&gt;📅 Nueva Cita Programada&lt;/h1&gt;
 
     &lt;p&gt;Estimado/a &lt;strong&gt;{nombreVendedor}&lt;/strong&gt;,&lt;/p&gt;
@@ -376,9 +376,9 @@ if (emailEnviado)
     &lt;/div&gt;
 &lt;/div&gt;
 </code></pre>
-<h2 id="configuración-smtp">Configuración SMTP</h2>
-<h3 id="conexión-segura">Conexión Segura</h3>
-<pre><code class="lang-csharp">using var smtp = new SmtpClient();
+<h2 id="configuración-smtp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="205">Configuración SMTP</h2>
+<h3 id="conexión-segura" sourcefile="articles/services/email-service.md" sourcestartlinenumber="207">Conexión Segura</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="209">using var smtp = new SmtpClient();
 await smtp.ConnectAsync(
     _configuration[&quot;EmailSettings:SmtpServer&quot;],
     Int32.Parse(_configuration[&quot;EmailSettings:Port&quot;]),
@@ -393,45 +393,45 @@ await smtp.AuthenticateAsync(
 await smtp.SendAsync(email);
 await smtp.DisconnectAsync(true);
 </code></pre>
-<h3 id="proveedores-soportados">Proveedores Soportados</h3>
-<table>
+<h3 id="proveedores-soportados" sourcefile="articles/services/email-service.md" sourcestartlinenumber="226">Proveedores Soportados</h3>
+<table sourcefile="articles/services/email-service.md" sourcestartlinenumber="228">
 <thead>
-<tr>
-<th>Proveedor</th>
-<th>SMTP Server</th>
-<th>Puerto</th>
-<th>Seguridad</th>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="228">
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="228">Proveedor</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="228">SMTP Server</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="228">Puerto</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="228">Seguridad</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>Gmail</strong></td>
-<td>smtp.gmail.com</td>
-<td>587</td>
-<td>StartTLS</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="230">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="230"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="230">Gmail</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="230">smtp.gmail.com</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="230">587</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="230">StartTLS</td>
 </tr>
-<tr>
-<td><strong>Outlook</strong></td>
-<td>smtp-mail.outlook.com</td>
-<td>587</td>
-<td>StartTLS</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="231">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="231"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="231">Outlook</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="231">smtp-mail.outlook.com</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="231">587</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="231">StartTLS</td>
 </tr>
-<tr>
-<td><strong>Yahoo</strong></td>
-<td>smtp.mail.yahoo.com</td>
-<td>587</td>
-<td>StartTLS</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="232">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="232"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="232">Yahoo</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="232">smtp.mail.yahoo.com</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="232">587</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="232">StartTLS</td>
 </tr>
-<tr>
-<td><strong>Custom</strong></td>
-<td>tu-servidor.com</td>
-<td>587/465</td>
-<td>StartTLS/SSL</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="233">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="233"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="233">Custom</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="233">tu-servidor.com</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="233">587/465</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="233">StartTLS/SSL</td>
 </tr>
 </tbody>
 </table>
-<h3 id="configuración-gmail">Configuración Gmail</h3>
-<pre><code class="lang-json">{
+<h3 id="configuración-gmail" sourcefile="articles/services/email-service.md" sourcestartlinenumber="235">Configuración Gmail</h3>
+<pre><code class="lang-json" sourcefile="articles/services/email-service.md" sourcestartlinenumber="237">{
   &quot;EmailSettings&quot;: {
     &quot;SmtpServer&quot;: &quot;smtp.gmail.com&quot;,
     &quot;Port&quot;: &quot;587&quot;,
@@ -441,10 +441,10 @@ await smtp.DisconnectAsync(true);
   }
 }
 </code></pre>
-<p><strong>Nota</strong>: Para Gmail, usar App Passwords en lugar de contraseña regular.</p>
-<h2 id="manejo-de-errores">Manejo de Errores</h2>
-<h3 id="logging-detallado">Logging Detallado</h3>
-<pre><code class="lang-csharp">try
+<p sourcefile="articles/services/email-service.md" sourcestartlinenumber="249"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="249">Nota</strong>: Para Gmail, usar App Passwords en lugar de contraseña regular.</p>
+<h2 id="manejo-de-errores" sourcefile="articles/services/email-service.md" sourcestartlinenumber="251">Manejo de Errores</h2>
+<h3 id="logging-detallado" sourcefile="articles/services/email-service.md" sourcestartlinenumber="253">Logging Detallado</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="255">try
 {
     // ... envío de correo ...
     _logger.LogInformation($&quot;Correo enviado exitosamente a {emailCliente} para cita con token {tokenFormulario}&quot;);
@@ -456,40 +456,40 @@ catch (Exception ex)
     return false;
 }
 </code></pre>
-<h3 id="tipos-de-errores-comunes">Tipos de Errores Comunes</h3>
-<table>
+<h3 id="tipos-de-errores-comunes" sourcefile="articles/services/email-service.md" sourcestartlinenumber="269">Tipos de Errores Comunes</h3>
+<table sourcefile="articles/services/email-service.md" sourcestartlinenumber="271">
 <thead>
-<tr>
-<th>Error</th>
-<th>Causa</th>
-<th>Solución</th>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="271">
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="271">Error</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="271">Causa</th>
+<th sourcefile="articles/services/email-service.md" sourcestartlinenumber="271">Solución</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>AuthenticationException</strong></td>
-<td>Credenciales incorrectas</td>
-<td>Verificar username/password</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="273">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="273"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="273">AuthenticationException</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="273">Credenciales incorrectas</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="273">Verificar username/password</td>
 </tr>
-<tr>
-<td><strong>SmtpException</strong></td>
-<td>Servidor SMTP no responde</td>
-<td>Verificar servidor y puerto</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="274">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="274"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="274">SmtpException</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="274">Servidor SMTP no responde</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="274">Verificar servidor y puerto</td>
 </tr>
-<tr>
-<td><strong>ArgumentException</strong></td>
-<td>Email malformado</td>
-<td>Validar formato de email</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="275">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="275"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="275">ArgumentException</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="275">Email malformado</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="275">Validar formato de email</td>
 </tr>
-<tr>
-<td><strong>TimeoutException</strong></td>
-<td>Conexión timeout</td>
-<td>Aumentar timeout o verificar red</td>
+<tr sourcefile="articles/services/email-service.md" sourcestartlinenumber="276">
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="276"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="276">TimeoutException</strong></td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="276">Conexión timeout</td>
+<td sourcefile="articles/services/email-service.md" sourcestartlinenumber="276">Aumentar timeout o verificar red</td>
 </tr>
 </tbody>
 </table>
-<h3 id="manejo-robusto">Manejo Robusto</h3>
-<pre><code class="lang-csharp">public async Task&lt;bool&gt; EnviarCorreoConReintentos(string email, string contenido, int maxReintentos = 3)
+<h3 id="manejo-robusto" sourcefile="articles/services/email-service.md" sourcestartlinenumber="278">Manejo Robusto</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="280">public async Task&lt;bool&gt; EnviarCorreoConReintentos(string email, string contenido, int maxReintentos = 3)
 {
     for (int intento = 1; intento &lt;= maxReintentos; intento++)
     {
@@ -515,16 +515,16 @@ catch (Exception ex)
     return false;
 }
 </code></pre>
-<h2 id="diseño-de-templates">Diseño de Templates</h2>
-<h3 id="principios-de-diseño">Principios de Diseño</h3>
-<ol>
-<li><strong>Responsivo</strong>: Funciona en móviles y desktop</li>
-<li><strong>Accesible</strong>: Colores con contraste adecuado</li>
-<li><strong>Profesional</strong>: Diseño limpio y consistente</li>
-<li><strong>Funcional</strong>: CTAs claros y enlaces prominentes</li>
+<h2 id="diseño-de-templates" sourcefile="articles/services/email-service.md" sourcestartlinenumber="308">Diseño de Templates</h2>
+<h3 id="principios-de-diseño" sourcefile="articles/services/email-service.md" sourcestartlinenumber="310">Principios de Diseño</h3>
+<ol sourcefile="articles/services/email-service.md" sourcestartlinenumber="312">
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="312"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="312">Responsivo</strong>: Funciona en móviles y desktop</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="313"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="313">Accesible</strong>: Colores con contraste adecuado</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="314"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="314">Profesional</strong>: Diseño limpio y consistente</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="315"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="315">Funcional</strong>: CTAs claros y enlaces prominentes</li>
 </ol>
-<h3 id="estilos-css-embebidos">Estilos CSS Embebidos</h3>
-<pre><code class="lang-css">/* Estilos base */
+<h3 id="estilos-css-embebidos" sourcefile="articles/services/email-service.md" sourcestartlinenumber="317">Estilos CSS Embebidos</h3>
+<pre><code class="lang-css" sourcefile="articles/services/email-service.md" sourcestartlinenumber="319">/* Estilos base */
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
@@ -558,8 +558,8 @@ body {
     border-left: 4px solid #007bff;
 }
 </code></pre>
-<h3 id="personalización-por-cliente">Personalización por Cliente</h3>
-<pre><code class="lang-csharp">// Variables dinámicas en templates
+<h3 id="personalización-por-cliente" sourcefile="articles/services/email-service.md" sourcestartlinenumber="355">Personalización por Cliente</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="357">// Variables dinámicas en templates
 var variables = new Dictionary&lt;string, string&gt;
 {
     [&quot;nombreCliente&quot;] = citaDto.NombreCliente,
@@ -576,9 +576,9 @@ foreach (var variable in variables)
     contenidoPersonalizado = contenidoPersonalizado.Replace($&quot;{{{variable.Key}}}&quot;, variable.Value);
 }
 </code></pre>
-<h2 id="integración-con-citacompletaservice">Integración con CitaCompletaService</h2>
-<h3 id="flujo-de-notificaciones">Flujo de Notificaciones</h3>
-<pre><code class="lang-csharp">// En CitaCompletaService después del commit
+<h2 id="integración-con-citacompletaservice" sourcefile="articles/services/email-service.md" sourcestartlinenumber="376">Integración con CitaCompletaService</h2>
+<h3 id="flujo-de-notificaciones" sourcefile="articles/services/email-service.md" sourcestartlinenumber="378">Flujo de Notificaciones</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="380">// En CitaCompletaService después del commit
 await transaction.CommitAsync();
 
 // 1. Correo al cliente
@@ -606,39 +606,39 @@ if (!emailClienteEnviado)
     Console.WriteLine($&quot;No se pudo enviar correo al cliente {citaDto.EmailCliente}&quot;);
 }
 </code></pre>
-<h3 id="manejo-de-fallos-no-críticos">Manejo de Fallos No Críticos</h3>
-<ul>
-<li><strong>Cita se crea</strong>: Independientemente del éxito del correo</li>
-<li><strong>Logging detallado</strong>: Para troubleshooting posterior</li>
-<li><strong>Reintentos opcionales</strong>: Para fallos temporales</li>
-<li><strong>Monitoreo</strong>: Métricas de tasa de entrega</li>
+<h3 id="manejo-de-fallos-no-críticos" sourcefile="articles/services/email-service.md" sourcestartlinenumber="410">Manejo de Fallos No Críticos</h3>
+<ul sourcefile="articles/services/email-service.md" sourcestartlinenumber="412">
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="412"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="412">Cita se crea</strong>: Independientemente del éxito del correo</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="413"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="413">Logging detallado</strong>: Para troubleshooting posterior</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="414"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="414">Reintentos opcionales</strong>: Para fallos temporales</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="415"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="415">Monitoreo</strong>: Métricas de tasa de entrega</li>
 </ul>
-<h2 id="optimizaciones-y-mejores-prácticas">Optimizaciones y Mejores Prácticas</h2>
-<h3 id="performance">Performance</h3>
-<pre><code class="lang-csharp">// Pool de conexiones SMTP reutilizables
+<h2 id="optimizaciones-y-mejores-prácticas" sourcefile="articles/services/email-service.md" sourcestartlinenumber="417">Optimizaciones y Mejores Prácticas</h2>
+<h3 id="performance" sourcefile="articles/services/email-service.md" sourcestartlinenumber="419">Performance</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="421">// Pool de conexiones SMTP reutilizables
 private static readonly ObjectPool&lt;SmtpClient&gt; _smtpPool =
     new DefaultObjectPool&lt;SmtpClient&gt;(new SmtpClientPooledObjectPolicy());
 
 // Envío en background para no bloquear respuesta
 _ = Task.Run(async () =&gt; await EnviarCorreoAsync(email, contenido));
 </code></pre>
-<h3 id="seguridad">Seguridad</h3>
-<ul>
-<li><strong>No logging de credenciales</strong> SMTP</li>
-<li><strong>Validación de emails</strong> antes de envío</li>
-<li><strong>Rate limiting</strong> para prevenir spam</li>
-<li><strong>Templates seguros</strong> sin injection de HTML</li>
+<h3 id="seguridad" sourcefile="articles/services/email-service.md" sourcestartlinenumber="430">Seguridad</h3>
+<ul sourcefile="articles/services/email-service.md" sourcestartlinenumber="432">
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="432"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="432">No logging de credenciales</strong> SMTP</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="433"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="433">Validación de emails</strong> antes de envío</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="434"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="434">Rate limiting</strong> para prevenir spam</li>
+<li sourcefile="articles/services/email-service.md" sourcestartlinenumber="435"><strong sourcefile="articles/services/email-service.md" sourcestartlinenumber="435">Templates seguros</strong> sin injection de HTML</li>
 </ul>
-<h3 id="monitoreo">Monitoreo</h3>
-<pre><code class="lang-csharp">// Métricas importantes
+<h3 id="monitoreo" sourcefile="articles/services/email-service.md" sourcestartlinenumber="437">Monitoreo</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="439">// Métricas importantes
 _logger.LogInformation($&quot;Email sent to {emailCliente} - Delivery time: {stopwatch.ElapsedMilliseconds}ms&quot;);
 
 // Contadores para dashboard
 _metrics.IncrementCounter(&quot;emails_sent_total&quot;, new[] { &quot;type&quot;, &quot;cliente&quot; });
 _metrics.IncrementCounter(&quot;emails_failed_total&quot;, new[] { &quot;type&quot;, &quot;cliente&quot; });
 </code></pre>
-<h3 id="testing">Testing</h3>
-<pre><code class="lang-csharp">// Mock para testing
+<h3 id="testing" sourcefile="articles/services/email-service.md" sourcestartlinenumber="448">Testing</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/email-service.md" sourcestartlinenumber="450">// Mock para testing
 public class MockEmailService : IEmailService
 {
     public Task&lt;bool&gt; EnviarCorreoCitaGeneradaAsync(...) =&gt; Task.FromResult(true);
@@ -657,7 +657,7 @@ public async Task EnviarCorreo_ConDatosValidos_DebeRetornarTrue()
     Assert.IsTrue(resultado);
 }
 </code></pre>
-<p>El <code>EmailService</code> es fundamental para la comunicación automatizada del sistema, proporcionando una experiencia profesional y confiable tanto para clientes como para el personal operativo.</p>
+<p sourcefile="articles/services/email-service.md" sourcestartlinenumber="471">El <code sourcefile="articles/services/email-service.md" sourcestartlinenumber="471">EmailService</code> es fundamental para la comunicación automatizada del sistema, proporcionando una experiencia profesional y confiable tanto para clientes como para el personal operativo.</p>
 
 </article>
 

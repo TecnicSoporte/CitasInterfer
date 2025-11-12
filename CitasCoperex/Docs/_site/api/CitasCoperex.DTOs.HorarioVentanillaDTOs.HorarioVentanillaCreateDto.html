@@ -97,7 +97,7 @@ Class HorarioVentanillaCreateDto  <a class="header-action link-secondary" title=
   <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>DTO para crear asignaciones de ventanillas a horarios específicos.
+  <div class="markdown summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">DTO para crear asignaciones de ventanillas a horarios específicos.
 Se utiliza para establecer la relación entre horarios y ventanillas, permitiendo que las citas se asignen a combinaciones específicas.</p>
 </div>
   <div class="markdown conceptual"></div>
@@ -149,47 +149,47 @@ Se utiliza para establecer la relación entre horarios y ventanillas, permitiend
 
 
   <h2 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>Este DTO se utiliza para:</p>
-<ul>
-<li>Asignar ventanillas específicas a horarios determinados en el sistema</li>
-<li>Crear la relación HorarioVentanilla necesaria para el funcionamiento de citas</li>
-<li>Establecer disponibilidad de ventanillas para horarios específicos</li>
-<li>Controlar qué ventanillas están activas en cada bloque horario</li>
+  <div class="markdown level0 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Este DTO se utiliza para:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="2">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="2">Asignar ventanillas específicas a horarios determinados en el sistema</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="3">Crear la relación HorarioVentanilla necesaria para el funcionamiento de citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">Establecer disponibilidad de ventanillas para horarios específicos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="5">Controlar qué ventanillas están activas en cada bloque horario</li>
 </ul>
-<p>Contexto en el flujo de citas:</p>
-<ul>
-<li>CitaCompletaService usa este DTO para asignar ventanillas automáticamente</li>
-<li>Se crea cuando una ventanilla seleccionada aleatoriamente no tiene asignación previa al horario</li>
-<li>Establece la base para que las citas puedan referenciar combinaciones horario-ventanilla</li>
-<li>Permite control granular de disponibilidad por horario y ventanilla</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="7">Contexto en el flujo de citas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="8">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="8">CitaCompletaService usa este DTO para asignar ventanillas automáticamente</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="9">Se crea cuando una ventanilla seleccionada aleatoriamente no tiene asignación previa al horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="10">Establece la base para que las citas puedan referenciar combinaciones horario-ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="11">Permite control granular de disponibilidad por horario y ventanilla</li>
 </ul>
-<p>Configuración automática en AutoMapper:</p>
-<ul>
-<li>Id: Se ignora (auto-generado por la base de datos)</li>
-<li>FechaAsignacion: Se establece automáticamente como DateTime.Now</li>
-<li>Estado: Se toma del DTO o se establece como true por defecto</li>
-<li>IdHorario e IdVentanilla: Se mapean directamente desde el DTO</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="13">Configuración automática en AutoMapper:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="14">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="14">Id: Se ignora (auto-generado por la base de datos)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="15">FechaAsignacion: Se establece automáticamente como DateTime.Now</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="16">Estado: Se toma del DTO o se establece como true por defecto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="17">IdHorario e IdVentanilla: Se mapean directamente desde el DTO</li>
 </ul>
-<p>Validaciones importantes:</p>
-<ul>
-<li>IdHorario debe referenciar un horario existente y válido</li>
-<li>IdVentanilla debe referenciar una ventanilla existente y activa</li>
-<li>La combinación horario-ventanilla no debe existir previamente si Estado es true</li>
-<li>Ambos IDs son obligatorios para garantizar integridad referencial</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="19">Validaciones importantes:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="20">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="20">IdHorario debe referenciar un horario existente y válido</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="21">IdVentanilla debe referenciar una ventanilla existente y activa</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="22">La combinación horario-ventanilla no debe existir previamente si Estado es true</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="23">Ambos IDs son obligatorios para garantizar integridad referencial</li>
 </ul>
-<p>Uso en CitaCompletaService:</p>
-<ol>
-<li>Se selecciona una ventanilla aleatoria de las disponibles</li>
-<li>Se verifica si ya existe asignación para esa ventanilla en el horario</li>
-<li>Si no existe, se crea este DTO con los IDs correspondientes</li>
-<li>Se persiste la asignación en la base de datos</li>
-<li>Se usa la nueva asignación para crear la cita</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="25">Uso en CitaCompletaService:</p>
+<ol sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="26">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="26">Se selecciona una ventanilla aleatoria de las disponibles</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="27">Se verifica si ya existe asignación para esa ventanilla en el horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="28">Si no existe, se crea este DTO con los IDs correspondientes</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="29">Se persiste la asignación en la base de datos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="30">Se usa la nueva asignación para crear la cita</li>
 </ol>
-<p>Estados de asignación:</p>
-<ul>
-<li>true (Activo): La ventanilla está disponible para citas en este horario</li>
-<li>false (Inactivo): La ventanilla está temporalmente deshabilitada para este horario</li>
-<li>null: Se convierte automáticamente a true en el mapeo</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="32">Estados de asignación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="33">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="33">true (Activo): La ventanilla está disponible para citas en este horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="34">false (Inactivo): La ventanilla está temporalmente deshabilitada para este horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="35">null: Se convierte automáticamente a true en el mapeo</li>
 </ul>
 </div>
 
@@ -205,7 +205,7 @@ Se utiliza para establecer la relación entre horarios y ventanillas, permitiend
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs/#L162"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Estado de la asignación horario-ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Estado de la asignación horario-ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -220,7 +220,7 @@ Se utiliza para establecer la relación entre horarios y ventanillas, permitiend
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
-    <dd><p>true si la asignación está activa, false si está inactiva, null se convierte automáticamente a true</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">true si la asignación está activa, false si está inactiva, null se convierte automáticamente a true</p>
 </dd>
   </dl>
 
@@ -228,47 +228,47 @@ Se utiliza para establecer la relación entre horarios y ventanillas, permitiend
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_Estado_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo controla la disponibilidad de la asignación para nuevas citas.</p>
-<p>Estados posibles:</p>
-<ul>
-<li>true (Activo): La ventanilla está disponible para citas en este horario</li>
-<li>false (Inactivo): La asignación existe pero está temporalmente deshabilitada</li>
-<li>null: Se convierte automáticamente a true en el mapeo de AutoMapper</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Este campo controla la disponibilidad de la asignación para nuevas citas.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="3">Estados posibles:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">true (Activo): La ventanilla está disponible para citas en este horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="5">false (Inactivo): La asignación existe pero está temporalmente deshabilitada</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="6">null: Se convierte automáticamente a true en el mapeo de AutoMapper</li>
 </ul>
-<p>Configuración automática:</p>
-<ul>
-<li>Valor por defecto: true (asignación activa)</li>
-<li>AutoMapper aplica: opt.MapFrom(src =&gt; src.Estado ?? true)</li>
-<li>Garantiza que las nuevas asignaciones estén activas por defecto</li>
-<li>Permite control explícito del estado si es necesario</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="8">Configuración automática:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="9">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="9">Valor por defecto: true (asignación activa)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="10">AutoMapper aplica: opt.MapFrom(src =&gt; src.Estado ?? true)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="11">Garantiza que las nuevas asignaciones estén activas por defecto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="12">Permite control explícito del estado si es necesario</li>
 </ul>
-<p>Propósitos del control de estado:</p>
-<ul>
-<li>Deshabilitar temporalmente ventanillas sin eliminar la asignación</li>
-<li>Mantenimiento de ventanillas sin afectar historiales</li>
-<li>Control de capacidad dinámico según necesidades operativas</li>
-<li>Auditoría de cambios en disponibilidad de recursos</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="14">Propósitos del control de estado:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="15">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="15">Deshabilitar temporalmente ventanillas sin eliminar la asignación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="16">Mantenimiento de ventanillas sin afectar historiales</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="17">Control de capacidad dinámico según necesidades operativas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="18">Auditoría de cambios en disponibilidad de recursos</li>
 </ul>
-<p>Uso en consultas de disponibilidad:</p>
-<ul>
-<li>DisponibilidadHorarioService filtra por Estado = true</li>
-<li>Solo asignaciones activas se consideran para cálculos de disponibilidad</li>
-<li>CitaCompletaService valida estado antes de usar asignaciones existentes</li>
-<li>Permite manejo granular de excepciones operativas</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="20">Uso en consultas de disponibilidad:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="21">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="21">DisponibilidadHorarioService filtra por Estado = true</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="22">Solo asignaciones activas se consideran para cálculos de disponibilidad</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="23">CitaCompletaService valida estado antes de usar asignaciones existentes</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="24">Permite manejo granular de excepciones operativas</li>
 </ul>
-<p>Casos de uso para estado inactivo:</p>
-<ul>
-<li>Mantenimiento programado de ventanillas específicas</li>
-<li>Problemas temporales de equipamiento o personal</li>
-<li>Ajustes de capacidad según demanda o recursos disponibles</li>
-<li>Suspensión temporal sin pérdida de configuración histórica</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="26">Casos de uso para estado inactivo:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="27">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="27">Mantenimiento programado de ventanillas específicas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="28">Problemas temporales de equipamiento o personal</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="29">Ajustes de capacidad según demanda o recursos disponibles</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="30">Suspensión temporal sin pérdida de configuración histórica</li>
 </ul>
-<p>Implicaciones operativas:</p>
-<ul>
-<li>Estado false: La ventanilla no acepta nuevas citas en ese horario</li>
-<li>Estado true: La ventanilla está disponible para asignación de citas</li>
-<li>Cambios de estado afectan inmediatamente la disponibilidad calculada</li>
-<li>Facilita gestión dinámica de recursos sin restructuración de datos</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="32">Implicaciones operativas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="33">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="33">Estado false: La ventanilla no acepta nuevas citas en ese horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="34">Estado true: La ventanilla está disponible para asignación de citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="35">Cambios de estado afectan inmediatamente la disponibilidad calculada</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="36">Facilita gestión dinámica de recursos sin restructuración de datos</li>
 </ul>
 </div>
 
@@ -282,7 +282,7 @@ Se utiliza para establecer la relación entre horarios y ventanillas, permitiend
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs/#L78"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador del horario al cual se asignará la ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Identificador del horario al cual se asignará la ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -298,7 +298,7 @@ public int IdHorario { get; set; }</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>ID del horario que debe existir en el sistema</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">ID del horario que debe existir en el sistema</p>
 </dd>
   </dl>
 
@@ -306,33 +306,33 @@ public int IdHorario { get; set; }</code></pre>
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_IdHorario_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo establece la relación con un horario específico del sistema.</p>
-<p>Propósitos principales:</p>
-<ul>
-<li>Vincular la asignación a un bloque temporal específico</li>
-<li>Permitir que las citas referencien la combinación horario-ventanilla</li>
-<li>Establecer el contexto temporal para la disponibilidad de la ventanilla</li>
-<li>Facilitar consultas de disponibilidad por horario</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Este campo establece la relación con un horario específico del sistema.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="3">Propósitos principales:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">Vincular la asignación a un bloque temporal específico</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="5">Permitir que las citas referencien la combinación horario-ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="6">Establecer el contexto temporal para la disponibilidad de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="7">Facilitar consultas de disponibilidad por horario</li>
 </ul>
-<p>Validaciones críticas:</p>
-<ul>
-<li>Campo obligatorio (Required) - no puede ser 0 o nulo</li>
-<li>Debe existir un horario con este ID en la tabla Horarios</li>
-<li>El horario debe tener fecha futura o actual para nuevas asignaciones</li>
-<li>Se valida integridad referencial en la base de datos</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="9">Validaciones críticas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="10">Campo obligatorio (Required) - no puede ser 0 o nulo</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="11">Debe existir un horario con este ID en la tabla Horarios</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="12">El horario debe tener fecha futura o actual para nuevas asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="13">Se valida integridad referencial en la base de datos</li>
 </ul>
-<p>Uso en CitaCompletaService:</p>
-<ul>
-<li>Se obtiene del citaDto.IdHorario al crear citas completas</li>
-<li>Se usa para verificar disponibilidad antes de asignar ventanillas</li>
-<li>Permite localizar ventanillas ya asignadas al horario específico</li>
-<li>Base para la creación de la entidad HorarioVentanilla</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="15">Uso en CitaCompletaService:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="16">Se obtiene del citaDto.IdHorario al crear citas completas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="17">Se usa para verificar disponibilidad antes de asignar ventanillas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="18">Permite localizar ventanillas ya asignadas al horario específico</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="19">Base para la creación de la entidad HorarioVentanilla</li>
 </ul>
-<p>Relación con disponibilidad:</p>
-<ul>
-<li>DisponibilidadHorarioService usa esta relación para calcular ventanillas libres</li>
-<li>Solo horarios con al menos una ventanilla asignada pueden tener citas</li>
-<li>La asignación determina la capacidad máxima de citas por horario</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="21">Relación con disponibilidad:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="22">DisponibilidadHorarioService usa esta relación para calcular ventanillas libres</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="23">Solo horarios con al menos una ventanilla asignada pueden tener citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="24">La asignación determina la capacidad máxima de citas por horario</li>
 </ul>
 </div>
 
@@ -346,7 +346,7 @@ public int IdHorario { get; set; }</code></pre>
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaCreateDto.cs/#L117"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador de la ventanilla que se asignará al horario.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Identificador de la ventanilla que se asignará al horario.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -362,7 +362,7 @@ public int IdVentanilla { get; set; }</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>ID de la ventanilla que debe existir y estar activa en el sistema</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">ID de la ventanilla que debe existir y estar activa en el sistema</p>
 </dd>
   </dl>
 
@@ -370,40 +370,40 @@ public int IdVentanilla { get; set; }</code></pre>
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaCreateDto_IdVentanilla_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo establece qué ventanilla específica estará disponible en el horario.</p>
-<p>Propósitos de la asignación:</p>
-<ul>
-<li>Determinar qué ventanilla física atenderá citas en el horario específico</li>
-<li>Permitir distribución de carga entre múltiples ventanillas</li>
-<li>Facilitar asignación determinística de recursos de atención</li>
-<li>Establecer la relación necesaria para el proceso de citas</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="1">Este campo establece qué ventanilla específica estará disponible en el horario.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="3">Propósitos de la asignación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="4">Determinar qué ventanilla física atenderá citas en el horario específico</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="5">Permitir distribución de carga entre múltiples ventanillas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="6">Facilitar asignación determinística de recursos de atención</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="7">Establecer la relación necesaria para el proceso de citas</li>
 </ul>
-<p>Validaciones esenciales:</p>
-<ul>
-<li>Campo obligatorio (Required) - no puede ser 0 o nulo</li>
-<li>Debe existir una ventanilla con este ID en la tabla Ventanillas</li>
-<li>La ventanilla debe estar activa (Estado = true) para nuevas asignaciones</li>
-<li>Se verifica que no exista asignación previa activa al mismo horario</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="9">Validaciones esenciales:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="10">Campo obligatorio (Required) - no puede ser 0 o nulo</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="11">Debe existir una ventanilla con este ID en la tabla Ventanillas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="12">La ventanilla debe estar activa (Estado = true) para nuevas asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="13">Se verifica que no exista asignación previa activa al mismo horario</li>
 </ul>
-<p>Selección en CitaCompletaService:</p>
-<ul>
-<li>Se obtiene aleatoriamente de la lista VentanillasLibres de HorarioDisponibleDto</li>
-<li>Garantiza que solo se asignen ventanillas realmente disponibles</li>
-<li>Evita conflictos al usar ventanillas ya ocupadas en el horario</li>
-<li>Proporciona distribución equitativa de carga entre ventanillas</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="15">Selección en CitaCompletaService:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="16">Se obtiene aleatoriamente de la lista VentanillasLibres de HorarioDisponibleDto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="17">Garantiza que solo se asignen ventanillas realmente disponibles</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="18">Evita conflictos al usar ventanillas ya ocupadas en el horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="19">Proporciona distribución equitativa de carga entre ventanillas</li>
 </ul>
-<p>Características de la ventanilla:</p>
-<ul>
-<li>Cada ventanilla tiene un vendedor asignado para atención</li>
-<li>El número de ventanilla es único y se usa para identificación</li>
-<li>Solo ventanillas activas pueden recibir nuevas asignaciones</li>
-<li>La asignación permite rastreo de utilización por ventanilla</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="21">Características de la ventanilla:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="22">Cada ventanilla tiene un vendedor asignado para atención</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="23">El número de ventanilla es único y se usa para identificación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="24">Solo ventanillas activas pueden recibir nuevas asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="25">La asignación permite rastreo de utilización por ventanilla</li>
 </ul>
-<p>Impacto en la capacidad:</p>
-<ul>
-<li>Cada asignación activa reduce la disponibilidad del horario en una unidad</li>
-<li>La combinación horario-ventanilla determina dónde se atenderá la cita</li>
-<li>Permite cálculos precisos de capacidad restante por horario</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="27">Impacto en la capacidad:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="28">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="28">Cada asignación activa reduce la disponibilidad del horario en una unidad</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="29">La combinación horario-ventanilla determina dónde se atenderá la cita</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaCreateDto.yml" sourcestartlinenumber="30">Permite cálculos precisos de capacidad restante por horario</li>
 </ul>
 </div>
 

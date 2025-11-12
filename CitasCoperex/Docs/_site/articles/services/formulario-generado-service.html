@@ -85,81 +85,81 @@
         </div>
 
         <article data-uid="">
-<h1 id="formulariogeneradoservice---gestión-de-formularios-con-tokens">FormularioGeneradoService - Gestión de Formularios con Tokens</h1>
+<h1 id="formulariogeneradoservice---gestión-de-formularios-con-tokens" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="1">FormularioGeneradoService - Gestión de Formularios con Tokens</h1>
 
-<p>El <code>FormularioGeneradoService</code> gestiona la creación y consulta de formularios con tokens únicos que permiten acceso seguro a información de citas sin autenticación tradicional.</p>
-<h2 id="información-general">Información General</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.Services.FormularioServices.FormularioGeneradoService</code>
-<strong>Interfaz</strong>: <code>IFormularioGeneradoService</code>
-<strong>Propósito</strong>: Sistema de acceso mediante tokens únicos para formularios de citas</p>
-<h3 id="características-principales">Características Principales</h3>
-<ul>
-<li><strong>Tokens únicos GUID</strong> con probabilidad prácticamente nula de duplicación</li>
-<li><strong>Validación automática de vigencia</strong> basada en fechas de expiración</li>
-<li><strong>Carga optimizada</strong> con eager loading de navegaciones complejas</li>
-<li><strong>Acceso público seguro</strong> sin requerir autenticación tradicional</li>
-<li><strong>Control temporal</strong> mediante fechas de expiración configurables</li>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="3">El <code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="3">FormularioGeneradoService</code> gestiona la creación y consulta de formularios con tokens únicos que permiten acceso seguro a información de citas sin autenticación tradicional.</p>
+<h2 id="información-general" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="5">Información General</h2>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="7"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="7">Ubicación</strong>: <code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="7">CitasCoperex.Services.FormularioServices.FormularioGeneradoService</code>
+<strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="8">Interfaz</strong>: <code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="8">IFormularioGeneradoService</code>
+<strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="9">Propósito</strong>: Sistema de acceso mediante tokens únicos para formularios de citas</p>
+<h3 id="características-principales" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="11">Características Principales</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="13">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="13"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="13">Tokens únicos GUID</strong> con probabilidad prácticamente nula de duplicación</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="14"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="14">Validación automática de vigencia</strong> basada en fechas de expiración</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="15"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="15">Carga optimizada</strong> con eager loading de navegaciones complejas</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="16"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="16">Acceso público seguro</strong> sin requerir autenticación tradicional</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="17"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="17">Control temporal</strong> mediante fechas de expiración configurables</li>
 </ul>
-<h2 id="dependencias">Dependencias</h2>
-<table>
+<h2 id="dependencias" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="19">Dependencias</h2>
+<table sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="21">
 <thead>
-<tr>
-<th>Servicio</th>
-<th>Propósito</th>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="21">
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="21">Servicio</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="21">Propósito</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>CitasCoperexContext</code></td>
-<td>Acceso a base de datos para operaciones CRUD</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="23">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="23"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="23">CitasCoperexContext</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="23">Acceso a base de datos para operaciones CRUD</td>
 </tr>
-<tr>
-<td><code>IMapper</code></td>
-<td>Mapeo entre entidades y DTOs con configuraciones especializadas</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="24">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="24"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="24">IMapper</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="24">Mapeo entre entidades y DTOs con configuraciones especializadas</td>
 </tr>
 </tbody>
 </table>
-<h2 id="sistema-de-tokens">Sistema de Tokens</h2>
-<h3 id="generación-de-tokens">Generación de Tokens</h3>
-<p>Los tokens se generan automáticamente mediante AutoMapper con la siguiente configuración:</p>
-<pre><code class="lang-csharp">CreateMap&lt;FormularioGeneradoCreateDto, FormulariosGenerado&gt;()
+<h2 id="sistema-de-tokens" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="26">Sistema de Tokens</h2>
+<h3 id="generación-de-tokens" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="28">Generación de Tokens</h3>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="30">Los tokens se generan automáticamente mediante AutoMapper con la siguiente configuración:</p>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="32">CreateMap&lt;FormularioGeneradoCreateDto, FormulariosGenerado&gt;()
     .ForMember(dest =&gt; dest.Id, opt =&gt; opt.Ignore()) // Auto-generado por BD
     .ForMember(dest =&gt; dest.Token, opt =&gt; opt.MapFrom(src =&gt; Guid.NewGuid()))
     .ForMember(dest =&gt; dest.FechaCreacion, opt =&gt; opt.MapFrom(src =&gt; DateTime.Now))
     .ForMember(dest =&gt; dest.FechaExpiracion, opt =&gt; opt.MapFrom(src =&gt; src.FechaExpiracion));
 </code></pre>
-<h3 id="características-de-seguridad">Características de Seguridad</h3>
-<ul>
-<li><strong>GUID únicos</strong>: 128 bits de entropía, prácticamente imposible de adivinar</li>
-<li><strong>No información sensible</strong>: El token no contiene datos de la cita</li>
-<li><strong>Acceso limitado</strong>: Solo permite acceso a la cita específica asociada</li>
-<li><strong>Expiración controlada</strong>: Ventana temporal limitada de acceso</li>
+<h3 id="características-de-seguridad" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="40">Características de Seguridad</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="42">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="42"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="42">GUID únicos</strong>: 128 bits de entropía, prácticamente imposible de adivinar</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="43"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="43">No información sensible</strong>: El token no contiene datos de la cita</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="44"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="44">Acceso limitado</strong>: Solo permite acceso a la cita específica asociada</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="45"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="45">Expiración controlada</strong>: Ventana temporal limitada de acceso</li>
 </ul>
-<h2 id="métodos-principales">Métodos Principales</h2>
-<h3 id="crearformularioasync">CrearFormularioAsync</h3>
-<p>Crea un nuevo formulario generado con token único asociado a una cita específica.</p>
-<h4 id="firma">Firma</h4>
-<pre><code class="lang-csharp">Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
+<h2 id="métodos-principales" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="47">Métodos Principales</h2>
+<h3 id="crearformularioasync" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="49">CrearFormularioAsync</h3>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="51">Crea un nuevo formulario generado con token único asociado a una cita específica.</p>
+<h4 id="firma" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="53">Firma</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="54">Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
 </code></pre>
-<h4 id="parámetros">Parámetros</h4>
-<table>
+<h4 id="parámetros" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="58">Parámetros</h4>
+<table sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="59">
 <thead>
-<tr>
-<th>Parámetro</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="59">
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="59">Parámetro</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="59">Tipo</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="59">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>formularioDto</code></td>
-<td><code>FormularioGeneradoCreateDto</code></td>
-<td>DTO con IdCita y FechaExpiracion</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="61">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="61"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="61">formularioDto</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="61"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="61">FormularioGeneradoCreateDto</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="61">DTO con IdCita y FechaExpiracion</td>
 </tr>
 </tbody>
 </table>
-<h4 id="proceso-de-creación">Proceso de Creación</h4>
-<pre><code class="lang-csharp">public async Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
+<h4 id="proceso-de-creación" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="63">Proceso de Creación</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="65">public async Task&lt;FormularioGeneradoReadDto&gt; CrearFormularioAsync(FormularioGeneradoCreateDto formularioDto)
 {
     // 1. AutoMapper convierte DTO a entidad con configuraciones automáticas
     var formulario = _mapper.Map&lt;FormulariosGenerado&gt;(formularioDto);
@@ -179,45 +179,45 @@
     };
 }
 </code></pre>
-<h4 id="configuración-automática-por-automapper">Configuración Automática por AutoMapper</h4>
-<table>
+<h4 id="configuración-automática-por-automapper" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="87">Configuración Automática por AutoMapper</h4>
+<table sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="89">
 <thead>
-<tr>
-<th>Campo</th>
-<th>Valor</th>
-<th>Descripción</th>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="89">
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="89">Campo</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="89">Valor</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="89">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>Id</code></td>
-<td>Auto-generado</td>
-<td>Primary key de base de datos</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="91">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="91"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="91">Id</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="91">Auto-generado</td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="91">Primary key de base de datos</td>
 </tr>
-<tr>
-<td><code>Token</code></td>
-<td><code>Guid.NewGuid()</code></td>
-<td>Token único generado automáticamente</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="92">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="92"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="92">Token</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="92"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="92">Guid.NewGuid()</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="92">Token único generado automáticamente</td>
 </tr>
-<tr>
-<td><code>FechaCreacion</code></td>
-<td><code>DateTime.Now</code></td>
-<td>Timestamp de creación</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="93">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="93"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="93">FechaCreacion</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="93"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="93">DateTime.Now</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="93">Timestamp de creación</td>
 </tr>
-<tr>
-<td><code>FechaExpiracion</code></td>
-<td>Del DTO</td>
-<td>Fecha límite de validez (puede ser null)</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="94">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="94"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="94">FechaExpiracion</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="94">Del DTO</td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="94">Fecha límite de validez (puede ser null)</td>
 </tr>
-<tr>
-<td><code>IdCita</code></td>
-<td>Del DTO</td>
-<td>Foreign key hacia la cita asociada</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="95">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="95"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="95">IdCita</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="95">Del DTO</td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="95">Foreign key hacia la cita asociada</td>
 </tr>
 </tbody>
 </table>
-<h4 id="ejemplo-de-uso">Ejemplo de Uso</h4>
-<pre><code class="lang-csharp">// En CitaCompletaService después de crear la cita
+<h4 id="ejemplo-de-uso" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="97">Ejemplo de Uso</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="99">// En CitaCompletaService después de crear la cita
 var formularioDto = new FormularioGeneradoCreateDto
 {
     IdCita = cita.Id,
@@ -229,31 +229,31 @@ var formulario = await _formularioService.CrearFormularioAsync(formularioDto);
 // El token se incluye en el correo al cliente
 var urlFormulario = $&quot;{baseUrl}/formulario/{formulario.Token}&quot;;
 </code></pre>
-<h3 id="obtenerportokenasync">ObtenerPorTokenAsync</h3>
-<p>Recupera información completa de una cita usando su token único asociado.</p>
-<h4 id="firma-1">Firma</h4>
-<pre><code class="lang-csharp">Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenAsync(Guid token)
+<h3 id="obtenerportokenasync" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="113">ObtenerPorTokenAsync</h3>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="115">Recupera información completa de una cita usando su token único asociado.</p>
+<h4 id="firma-1" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="117">Firma</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="118">Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenAsync(Guid token)
 </code></pre>
-<h4 id="parámetros-1">Parámetros</h4>
-<table>
+<h4 id="parámetros-1" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="122">Parámetros</h4>
+<table sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="123">
 <thead>
-<tr>
-<th>Parámetro</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="123">
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="123">Parámetro</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="123">Tipo</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="123">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>token</code></td>
-<td><code>Guid</code></td>
-<td>Token único que identifica el formulario</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="125">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="125"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="125">token</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="125"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="125">Guid</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="125">Token único que identifica el formulario</td>
 </tr>
 </tbody>
 </table>
-<h4 id="navegaciones-cargadas">Navegaciones Cargadas</h4>
-<p>La consulta utiliza eager loading para cargar toda la información relacionada:</p>
-<pre><code class="lang-csharp">var formulario = await _context.FormulariosGenerados
+<h4 id="navegaciones-cargadas" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="127">Navegaciones Cargadas</h4>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="129">La consulta utiliza eager loading para cargar toda la información relacionada:</p>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="131">var formulario = await _context.FormulariosGenerados
     .Include(f =&gt; f.IdCitaNavigation)                    // Información básica de la cita
         .ThenInclude(c =&gt; c.IdClienteNavigation)         // Datos del cliente
     .Include(f =&gt; f.IdCitaNavigation)                    // Asignación de horario y ventanilla
@@ -264,50 +264,50 @@ var urlFormulario = $&quot;{baseUrl}/formulario/{formulario.Token}&quot;;
             .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
     .FirstOrDefaultAsync(f =&gt; f.Token == token);
 </code></pre>
-<h4 id="información-incluida-en-la-respuesta">Información Incluida en la Respuesta</h4>
-<pre><code class="lang-csharp">public class FormularioGeneradoByTokenDto
+<h4 id="información-incluida-en-la-respuesta" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="144">Información Incluida en la Respuesta</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="146">public class FormularioGeneradoByTokenDto
 {
     public Guid Token { get; set; }              // Token original para referencia
     public bool EsValido { get; set; }           // Validación automática de vigencia
     public CitaReadDto? Cita { get; set; }       // Información completa de la cita
 }
 </code></pre>
-<h4 id="validación-automática-de-vigencia">Validación Automática de Vigencia</h4>
-<p>AutoMapper calcula automáticamente la validez del token:</p>
-<pre><code class="lang-csharp">CreateMap&lt;FormulariosGenerado, FormularioGeneradoByTokenDto&gt;()
+<h4 id="validación-automática-de-vigencia" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="155">Validación Automática de Vigencia</h4>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="157">AutoMapper calcula automáticamente la validez del token:</p>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="159">CreateMap&lt;FormulariosGenerado, FormularioGeneradoByTokenDto&gt;()
     .ForMember(dest =&gt; dest.EsValido, opt =&gt; opt.MapFrom(src =&gt;
         src.FechaExpiracion == null || src.FechaExpiracion &gt; DateTime.Now))
     .ForMember(dest =&gt; dest.Cita, opt =&gt; opt.MapFrom(src =&gt; src.IdCitaNavigation));
 </code></pre>
-<h4 id="lógica-de-validación">Lógica de Validación</h4>
-<table>
+<h4 id="lógica-de-validación" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="166">Lógica de Validación</h4>
+<table sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="168">
 <thead>
-<tr>
-<th>Condición</th>
-<th>Resultado</th>
-<th>Descripción</th>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="168">
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="168">Condición</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="168">Resultado</th>
+<th sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="168">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>FechaExpiracion == null</code></td>
-<td><code>EsValido = true</code></td>
-<td>Token sin expiración</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="170">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="170"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="170">FechaExpiracion == null</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="170"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="170">EsValido = true</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="170">Token sin expiración</td>
 </tr>
-<tr>
-<td><code>FechaExpiracion &gt; DateTime.Now</code></td>
-<td><code>EsValido = true</code></td>
-<td>Token dentro del período válido</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="171">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="171"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="171">FechaExpiracion &gt; DateTime.Now</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="171"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="171">EsValido = true</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="171">Token dentro del período válido</td>
 </tr>
-<tr>
-<td><code>FechaExpiracion &lt;= DateTime.Now</code></td>
-<td><code>EsValido = false</code></td>
-<td>Token expirado</td>
+<tr sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="172">
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="172"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="172">FechaExpiracion &lt;= DateTime.Now</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="172"><code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="172">EsValido = false</code></td>
+<td sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="172">Token expirado</td>
 </tr>
 </tbody>
 </table>
-<h4 id="ejemplo-de-uso-1">Ejemplo de Uso</h4>
-<pre><code class="lang-csharp">// En controlador público para acceso a formularios
+<h4 id="ejemplo-de-uso-1" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="174">Ejemplo de Uso</h4>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="176">// En controlador público para acceso a formularios
 [HttpGet(&quot;/formulario/{token}&quot;)]
 public async Task&lt;IActionResult&gt; MostrarFormulario(Guid token)
 {
@@ -327,19 +327,19 @@ public async Task&lt;IActionResult&gt; MostrarFormulario(Guid token)
     return View(formulario);
 }
 </code></pre>
-<h2 id="estructura-de-dtos">Estructura de DTOs</h2>
-<h3 id="formulariogeneradocreatedto">FormularioGeneradoCreateDto</h3>
-<p>DTO para crear nuevos formularios con tokens únicos.</p>
-<pre><code class="lang-csharp">public class FormularioGeneradoCreateDto
+<h2 id="estructura-de-dtos" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="198">Estructura de DTOs</h2>
+<h3 id="formulariogeneradocreatedto" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="200">FormularioGeneradoCreateDto</h3>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="202">DTO para crear nuevos formularios con tokens únicos.</p>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="204">public class FormularioGeneradoCreateDto
 {
     [Required]
     public int IdCita { get; set; }                    // Cita asociada (obligatorio)
     public DateTime? FechaExpiracion { get; set; }     // Fecha límite (opcional)
 }
 </code></pre>
-<h3 id="formulariogeneradoreaddto">FormularioGeneradoReadDto</h3>
-<p>DTO de respuesta con información del formulario creado.</p>
-<pre><code class="lang-csharp">public class FormularioGeneradoReadDto
+<h3 id="formulariogeneradoreaddto" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="213">FormularioGeneradoReadDto</h3>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="215">DTO de respuesta con información del formulario creado.</p>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="217">public class FormularioGeneradoReadDto
 {
     public int Id { get; set; }                        // ID en base de datos
     public int IdCita { get; set; }                    // ID de cita asociada
@@ -348,44 +348,44 @@ public async Task&lt;IActionResult&gt; MostrarFormulario(Guid token)
     public DateTime? FechaExpiracion { get; set; }     // Fecha de expiración
 }
 </code></pre>
-<h3 id="formulariogeneradobytokendto">FormularioGeneradoByTokenDto</h3>
-<p>DTO para consulta completa por token con validación de vigencia.</p>
-<pre><code class="lang-csharp">public class FormularioGeneradoByTokenDto
+<h3 id="formulariogeneradobytokendto" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="228">FormularioGeneradoByTokenDto</h3>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="230">DTO para consulta completa por token con validación de vigencia.</p>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="232">public class FormularioGeneradoByTokenDto
 {
     public Guid Token { get; set; }                    // Token de referencia
     public bool EsValido { get; set; }                 // Validación de vigencia
     public CitaReadDto? Cita { get; set; }             // Información completa de cita
 }
 </code></pre>
-<h2 id="información-completa-de-la-cita">Información Completa de la Cita</h2>
-<p>Cuando se consulta por token, se incluye toda la información relevante:</p>
-<h3 id="datos-del-cliente">Datos del Cliente</h3>
-<ul>
-<li>Nombre completo, teléfono, email, CUI</li>
-<li>Fecha de registro y estado</li>
+<h2 id="información-completa-de-la-cita" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="241">Información Completa de la Cita</h2>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="243">Cuando se consulta por token, se incluye toda la información relevante:</p>
+<h3 id="datos-del-cliente" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="245">Datos del Cliente</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="246">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="246">Nombre completo, teléfono, email, CUI</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="247">Fecha de registro y estado</li>
 </ul>
-<h3 id="información-temporal">Información Temporal</h3>
-<ul>
-<li>Fecha de la cita</li>
-<li>Hora de inicio y finalización</li>
-<li>Duración del bloque horario</li>
+<h3 id="información-temporal" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="249">Información Temporal</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="250">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="250">Fecha de la cita</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="251">Hora de inicio y finalización</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="252">Duración del bloque horario</li>
 </ul>
-<h3 id="detalles-de-atención">Detalles de Atención</h3>
-<ul>
-<li>Número de ventanilla asignada</li>
-<li>Información del vendedor responsable</li>
-<li>Estado operativo de la ventanilla</li>
+<h3 id="detalles-de-atención" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="254">Detalles de Atención</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="255">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="255">Número de ventanilla asignada</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="256">Información del vendedor responsable</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="257">Estado operativo de la ventanilla</li>
 </ul>
-<h3 id="datos-de-la-cita">Datos de la Cita</h3>
-<ul>
-<li>Número de cita único</li>
-<li>Fecha de creación</li>
-<li>Estado actual</li>
-<li>Observaciones del cliente</li>
+<h3 id="datos-de-la-cita" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="259">Datos de la Cita</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="260">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="260">Número de cita único</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="261">Fecha de creación</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="262">Estado actual</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="263">Observaciones del cliente</li>
 </ul>
-<h2 id="casos-de-uso">Casos de Uso</h2>
-<h3 id="1-acceso-público-a-formularios">1. Acceso Público a Formularios</h3>
-<pre><code class="lang-csharp">// Usuario hace clic en enlace del correo
+<h2 id="casos-de-uso" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="265">Casos de Uso</h2>
+<h3 id="1-acceso-público-a-formularios" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="267">1. Acceso Público a Formularios</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="269">// Usuario hace clic en enlace del correo
 var token = Guid.Parse(&quot;12345678-1234-1234-1234-123456789012&quot;);
 var formulario = await _formularioService.ObtenerPorTokenAsync(token);
 
@@ -396,15 +396,15 @@ if (formulario?.EsValido == true)
     return View(&quot;FormularioImprimible&quot;, datosCompletos);
 }
 </code></pre>
-<h3 id="2-validación-antes-de-mostrar-información">2. Validación Antes de Mostrar Información</h3>
-<pre><code class="lang-csharp">public async Task&lt;bool&gt; ValidarTokenAsync(Guid token)
+<h3 id="2-validación-antes-de-mostrar-información" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="282">2. Validación Antes de Mostrar Información</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="284">public async Task&lt;bool&gt; ValidarTokenAsync(Guid token)
 {
     var formulario = await _formularioService.ObtenerPorTokenAsync(token);
     return formulario?.EsValido == true;
 }
 </code></pre>
-<h3 id="3-información-para-impresión">3. Información para Impresión</h3>
-<pre><code class="lang-csharp">// Generar PDF o vista de impresión
+<h3 id="3-información-para-impresión" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="292">3. Información para Impresión</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="294">// Generar PDF o vista de impresión
 var formulario = await _formularioService.ObtenerPorTokenAsync(token);
 var datosImpresion = new
 {
@@ -416,9 +416,9 @@ var datosImpresion = new
     Vendedor = formulario.Cita.HorarioVentanilla.Ventanilla.Vendedor?.NombreCompleto
 };
 </code></pre>
-<h2 id="optimizaciones-de-rendimiento">Optimizaciones de Rendimiento</h2>
-<h3 id="single-query-con-múltiples-includes">Single Query con Múltiples Includes</h3>
-<pre><code class="lang-csharp">// Una sola consulta para toda la información necesaria
+<h2 id="optimizaciones-de-rendimiento" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="308">Optimizaciones de Rendimiento</h2>
+<h3 id="single-query-con-múltiples-includes" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="310">Single Query con Múltiples Includes</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="312">// Una sola consulta para toda la información necesaria
 var formulario = await _context.FormulariosGenerados
     .Include(f =&gt; f.IdCitaNavigation)
         .ThenInclude(c =&gt; c.IdClienteNavigation)
@@ -430,12 +430,12 @@ var formulario = await _context.FormulariosGenerados
             .ThenInclude(hv =&gt; hv.IdVentanillaNavigation)
     .FirstOrDefaultAsync(f =&gt; f.Token == token);
 </code></pre>
-<h3 id="búsqueda-eficiente-por-índice">Búsqueda Eficiente por Índice</h3>
-<pre><code class="lang-sql">-- Índice recomendado en la tabla FormulariosGenerados
+<h3 id="búsqueda-eficiente-por-índice" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="326">Búsqueda Eficiente por Índice</h3>
+<pre><code class="lang-sql" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="328">-- Índice recomendado en la tabla FormulariosGenerados
 CREATE INDEX IX_FormulariosGenerados_Token ON FormulariosGenerados (Token);
 </code></pre>
-<h3 id="caching-de-tokens-frecuentes">Caching de Tokens Frecuentes</h3>
-<pre><code class="lang-csharp">// Implementación con caché para tokens accedidos frecuentemente
+<h3 id="caching-de-tokens-frecuentes" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="333">Caching de Tokens Frecuentes</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="335">// Implementación con caché para tokens accedidos frecuentemente
 public async Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenConCacheAsync(Guid token)
 {
     var cacheKey = $&quot;formulario_token_{token}&quot;;
@@ -453,22 +453,22 @@ public async Task&lt;FormularioGeneradoByTokenDto?&gt; ObtenerPorTokenConCacheAs
     return resultado;
 }
 </code></pre>
-<h2 id="consideraciones-de-seguridad">Consideraciones de Seguridad</h2>
-<h3 id="tokens-no-adivinables">Tokens No Adivinables</h3>
-<ul>
-<li><strong>128 bits de entropía</strong> en cada GUID</li>
-<li><strong>Probabilidad de colisión</strong> prácticamente nula</li>
-<li><strong>No patrones predecibles</strong> en la generación</li>
+<h2 id="consideraciones-de-seguridad" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="355">Consideraciones de Seguridad</h2>
+<h3 id="tokens-no-adivinables" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="357">Tokens No Adivinables</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="359">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="359"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="359">128 bits de entropía</strong> en cada GUID</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="360"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="360">Probabilidad de colisión</strong> prácticamente nula</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="361"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="361">No patrones predecibles</strong> en la generación</li>
 </ul>
-<h3 id="acceso-controlado">Acceso Controlado</h3>
-<ul>
-<li><strong>Solo información de la cita asociada</strong> al token</li>
-<li><strong>No navegación hacia otras citas</strong> o datos de otros clientes</li>
-<li><strong>Validación de vigencia</strong> en cada acceso</li>
-<li><strong>No exposición</strong> de tokens de otras citas</li>
+<h3 id="acceso-controlado" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="363">Acceso Controlado</h3>
+<ul sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="365">
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="365"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="365">Solo información de la cita asociada</strong> al token</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="366"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="366">No navegación hacia otras citas</strong> o datos de otros clientes</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="367"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="367">Validación de vigencia</strong> en cada acceso</li>
+<li sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="368"><strong sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="368">No exposición</strong> de tokens de otras citas</li>
 </ul>
-<h3 id="gestión-de-expiración">Gestión de Expiración</h3>
-<pre><code class="lang-csharp">// Configuración típica de expiración
+<h3 id="gestión-de-expiración" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="370">Gestión de Expiración</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="372">// Configuración típica de expiración
 var formularioDto = new FormularioGeneradoCreateDto
 {
     IdCita = citaId,
@@ -482,9 +482,9 @@ var formularioPermanente = new FormularioGeneradoCreateDto
     FechaExpiracion = null // Válido indefinidamente
 };
 </code></pre>
-<h2 id="integración-con-el-sistema">Integración con el Sistema</h2>
-<h3 id="citacompletaservice">CitaCompletaService</h3>
-<pre><code class="lang-csharp">// Creación automática de formulario después de cita exitosa
+<h2 id="integración-con-el-sistema" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="388">Integración con el Sistema</h2>
+<h3 id="citacompletaservice" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="390">CitaCompletaService</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="392">// Creación automática de formulario después de cita exitosa
 var formularioDto = new FormularioGeneradoCreateDto
 {
     IdCita = cita.Id,
@@ -501,8 +501,8 @@ await _emailService.EnviarCorreoCitaGeneradaAsync(
     // ... otros parámetros
 );
 </code></pre>
-<h3 id="controladores-públicos">Controladores Públicos</h3>
-<pre><code class="lang-csharp">[AllowAnonymous]
+<h3 id="controladores-públicos" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="411">Controladores Públicos</h3>
+<pre><code class="lang-csharp" sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="413">[AllowAnonymous]
 [Route(&quot;formulario/{token}&quot;)]
 public class FormularioController : Controller
 {
@@ -519,7 +519,7 @@ public class FormularioController : Controller
     }
 }
 </code></pre>
-<p>El <code>FormularioGeneradoService</code> proporciona un sistema seguro y eficiente para el acceso público a información de citas mediante tokens únicos, facilitando la impresión de formularios sin comprometer la seguridad del sistema.</p>
+<p sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="432">El <code sourcefile="articles/services/formulario-generado-service.md" sourcestartlinenumber="432">FormularioGeneradoService</code> proporciona un sistema seguro y eficiente para el acceso público a información de citas mediante tokens únicos, facilitando la impresión de formularios sin comprometer la seguridad del sistema.</p>
 
 </article>
 

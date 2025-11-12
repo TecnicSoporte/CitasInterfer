@@ -85,63 +85,63 @@
         </div>
 
         <article data-uid="">
-<h1 id="dtos-de-horario">DTOs de Horario</h1>
+<h1 id="dtos-de-horario" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="1">DTOs de Horario</h1>
 
-<p>Los DTOs de horario manejan la información temporal del sistema de citas y la disponibilidad de ventanillas.</p>
-<h2 id="horariodisponibledto">HorarioDisponibleDto</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto</code></p>
-<p>DTO especializado para mostrar información de horarios con disponibilidad de ventanillas. Se utiliza para consultar y mostrar horarios que tienen al menos una ventanilla libre para nuevas citas.</p>
-<h3 id="propiedades">Propiedades</h3>
-<table>
+<p sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="3">Los DTOs de horario manejan la información temporal del sistema de citas y la disponibilidad de ventanillas.</p>
+<h2 id="horariodisponibledto" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="5">HorarioDisponibleDto</h2>
+<p sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="7"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="7">Ubicación</strong>: <code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="7">CitasCoperex.DTOs.HorarioDTOs.HorarioDisponibleDto</code></p>
+<p sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="9">DTO especializado para mostrar información de horarios con disponibilidad de ventanillas. Se utiliza para consultar y mostrar horarios que tienen al menos una ventanilla libre para nuevas citas.</p>
+<h3 id="propiedades" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="11">Propiedades</h3>
+<table sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="13">
 <thead>
-<tr>
-<th>Propiedad</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="13">
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="13">Propiedad</th>
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="13">Tipo</th>
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="13">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>IdHorario</code></td>
-<td><code>int</code></td>
-<td>Identificador único del horario en el sistema</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="15">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="15"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="15">IdHorario</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="15"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="15">int</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="15">Identificador único del horario en el sistema</td>
 </tr>
-<tr>
-<td><code>Fecha</code></td>
-<td><code>DateOnly</code></td>
-<td>Fecha del horario disponible</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="16">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="16"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="16">Fecha</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="16"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="16">DateOnly</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="16">Fecha del horario disponible</td>
 </tr>
-<tr>
-<td><code>HoraInicio</code></td>
-<td><code>TimeOnly</code></td>
-<td>Hora de inicio del horario disponible</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="17">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="17"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="17">HoraInicio</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="17"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="17">TimeOnly</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="17">Hora de inicio del horario disponible</td>
 </tr>
-<tr>
-<td><code>HoraFin</code></td>
-<td><code>TimeOnly</code></td>
-<td>Hora de finalización del horario disponible</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="18">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="18"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="18">HoraFin</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="18"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="18">TimeOnly</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="18">Hora de finalización del horario disponible</td>
 </tr>
-<tr>
-<td><code>VentanillasDisponibles</code></td>
-<td><code>int</code></td>
-<td>Número total de ventanillas disponibles</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="19">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="19"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="19">VentanillasDisponibles</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="19"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="19">int</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="19">Número total de ventanillas disponibles</td>
 </tr>
-<tr>
-<td><code>VentanillasLibres</code></td>
-<td><code>List&lt;int&gt;</code></td>
-<td>Lista de números específicos de ventanillas libres</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="20">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="20"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="20">VentanillasLibres</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="20"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="20">List&lt;int&gt;</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="20">Lista de números específicos de ventanillas libres</td>
 </tr>
 </tbody>
 </table>
-<h3 id="características-principales">Características Principales</h3>
-<ul>
-<li><strong>Cálculo dinámico de disponibilidad</strong>: Se calcula en tiempo real el número de ventanillas disponibles</li>
-<li><strong>Lista específica de ventanillas</strong>: Proporciona números exactos de ventanillas libres para asignación</li>
-<li><strong>Optimización de consultas</strong>: Evita cargar navegaciones innecesarias</li>
-<li><strong>Asignación aleatoria</strong>: Facilita la selección equitativa de ventanillas</li>
+<h3 id="características-principales" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="22">Características Principales</h3>
+<ul sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="24">
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="24"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="24">Cálculo dinámico de disponibilidad</strong>: Se calcula en tiempo real el número de ventanillas disponibles</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="25"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="25">Lista específica de ventanillas</strong>: Proporciona números exactos de ventanillas libres para asignación</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="26"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="26">Optimización de consultas</strong>: Evita cargar navegaciones innecesarias</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="27"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="27">Asignación aleatoria</strong>: Facilita la selección equitativa de ventanillas</li>
 </ul>
-<h3 id="uso-en-el-sistema">Uso en el Sistema</h3>
-<pre><code class="lang-csharp">// Obtener horarios disponibles para una fecha
+<h3 id="uso-en-el-sistema" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="29">Uso en el Sistema</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="31">// Obtener horarios disponibles para una fecha
 var horariosDisponibles = await _disponibilidadService
     .GetHorariosDisponiblesPorFechaAsync(fecha);
 
@@ -150,103 +150,103 @@ var horarioOptimo = horariosDisponibles
     .OrderByDescending(h =&gt; h.VentanillasDisponibles)
     .FirstOrDefault();
 </code></pre>
-<h3 id="flujo-de-generación">Flujo de Generación</h3>
-<ol>
-<li><strong>DisponibilidadHorarioService</strong> consulta horarios con ventanillas disponibles</li>
-<li>Se filtran solo horarios que tengan al menos una ventanilla libre</li>
-<li>Se calcula dinámicamente el número de ventanillas disponibles</li>
-<li>Se proporciona lista específica de números de ventanillas libres</li>
-<li>El usuario o sistema puede seleccionar un horario para crear la cita</li>
+<h3 id="flujo-de-generación" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="42">Flujo de Generación</h3>
+<ol sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="44">
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="44"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="44">DisponibilidadHorarioService</strong> consulta horarios con ventanillas disponibles</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="45">Se filtran solo horarios que tengan al menos una ventanilla libre</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="46">Se calcula dinámicamente el número de ventanillas disponibles</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="47">Se proporciona lista específica de números de ventanillas libres</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="48">El usuario o sistema puede seleccionar un horario para crear la cita</li>
 </ol>
-<h2 id="horariosimplereaddto">HorarioSimpleReadDto</h2>
-<p><strong>Ubicación</strong>: <code>CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto</code></p>
-<p>DTO para leer información básica de horarios sin navegaciones complejas. Se utiliza como navegación en otros DTOs donde se necesita información simple del horario.</p>
-<h3 id="propiedades-1">Propiedades</h3>
-<table>
+<h2 id="horariosimplereaddto" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="50">HorarioSimpleReadDto</h2>
+<p sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="52"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="52">Ubicación</strong>: <code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="52">CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto</code></p>
+<p sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="54">DTO para leer información básica de horarios sin navegaciones complejas. Se utiliza como navegación en otros DTOs donde se necesita información simple del horario.</p>
+<h3 id="propiedades-1" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="56">Propiedades</h3>
+<table sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="58">
 <thead>
-<tr>
-<th>Propiedad</th>
-<th>Tipo</th>
-<th>Descripción</th>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="58">
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="58">Propiedad</th>
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="58">Tipo</th>
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="58">Descripción</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>Id</code></td>
-<td><code>int</code></td>
-<td>Identificador único del horario</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="60">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="60"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="60">Id</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="60"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="60">int</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="60">Identificador único del horario</td>
 </tr>
-<tr>
-<td><code>Fecha</code></td>
-<td><code>DateOnly</code></td>
-<td>Fecha del horario</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="61">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="61"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="61">Fecha</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="61"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="61">DateOnly</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="61">Fecha del horario</td>
 </tr>
-<tr>
-<td><code>HoraInicio</code></td>
-<td><code>TimeOnly</code></td>
-<td>Hora de inicio del bloque horario</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="62">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="62"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="62">HoraInicio</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="62"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="62">TimeOnly</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="62">Hora de inicio del bloque horario</td>
 </tr>
-<tr>
-<td><code>HoraFin</code></td>
-<td><code>TimeOnly</code></td>
-<td>Hora de finalización del bloque horario</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="63">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="63"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="63">HoraFin</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="63"><code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="63">TimeOnly</code></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="63">Hora de finalización del bloque horario</td>
 </tr>
 </tbody>
 </table>
-<h3 id="ventajas-de-simplicidad">Ventajas de Simplicidad</h3>
-<ul>
-<li><strong>Reduce transferencia de datos</strong> innecesarios</li>
-<li><strong>Mejora rendimiento</strong> al evitar joins complejos</li>
-<li><strong>Facilita caching</strong> por su estructura simple</li>
-<li><strong>Apropiado para navegaciones</strong> donde el contexto completo no es necesario</li>
+<h3 id="ventajas-de-simplicidad" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="65">Ventajas de Simplicidad</h3>
+<ul sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="67">
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="67"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="67">Reduce transferencia de datos</strong> innecesarios</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="68"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="68">Mejora rendimiento</strong> al evitar joins complejos</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="69"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="69">Facilita caching</strong> por su estructura simple</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="70"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="70">Apropiado para navegaciones</strong> donde el contexto completo no es necesario</li>
 </ul>
-<h3 id="uso-en-navegaciones">Uso en Navegaciones</h3>
-<pre><code class="lang-csharp">public class HorarioVentanillaReadDto
+<h3 id="uso-en-navegaciones" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="72">Uso en Navegaciones</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="74">public class HorarioVentanillaReadDto
 {
     // Navegación simple sin sobrecarga
     public HorarioSimpleReadDto? Horario { get; set; }
 }
 </code></pre>
-<h2 id="diferencias-entre-dtos-de-horario">Diferencias entre DTOs de Horario</h2>
-<table>
+<h2 id="diferencias-entre-dtos-de-horario" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="82">Diferencias entre DTOs de Horario</h2>
+<table sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="84">
 <thead>
-<tr>
-<th>Aspecto</th>
-<th>HorarioDisponibleDto</th>
-<th>HorarioSimpleReadDto</th>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="84">
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="84">Aspecto</th>
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="84">HorarioDisponibleDto</th>
+<th sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="84">HorarioSimpleReadDto</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>Propósito</strong></td>
-<td>Consultar disponibilidad</td>
-<td>Navegación simple</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="86">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="86"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="86">Propósito</strong></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="86">Consultar disponibilidad</td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="86">Navegación simple</td>
 </tr>
-<tr>
-<td><strong>Complejidad</strong></td>
-<td>Cálculos de disponibilidad</td>
-<td>Solo información temporal</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="87">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="87"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="87">Complejidad</strong></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="87">Cálculos de disponibilidad</td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="87">Solo información temporal</td>
 </tr>
-<tr>
-<td><strong>Navegaciones</strong></td>
-<td>Ninguna</td>
-<td>Ninguna</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="88">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="88"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="88">Navegaciones</strong></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="88">Ninguna</td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="88">Ninguna</td>
 </tr>
-<tr>
-<td><strong>Uso principal</strong></td>
-<td>Selección de horarios</td>
-<td>Mostrar información básica</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="89">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="89"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="89">Uso principal</strong></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="89">Selección de horarios</td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="89">Mostrar información básica</td>
 </tr>
-<tr>
-<td><strong>Rendimiento</strong></td>
-<td>Optimizado para disponibilidad</td>
-<td>Optimizado para velocidad</td>
+<tr sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="90">
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="90"><strong sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="90">Rendimiento</strong></td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="90">Optimizado para disponibilidad</td>
+<td sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="90">Optimizado para velocidad</td>
 </tr>
 </tbody>
 </table>
-<h2 id="patrones-de-uso">Patrones de Uso</h2>
-<h3 id="para-consultar-disponibilidad">Para Consultar Disponibilidad</h3>
-<pre><code class="lang-csharp">// Obtener fechas con disponibilidad
+<h2 id="patrones-de-uso" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="92">Patrones de Uso</h2>
+<h3 id="para-consultar-disponibilidad" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="94">Para Consultar Disponibilidad</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="95">// Obtener fechas con disponibilidad
 var fechasDisponibles = await _disponibilidadService.GetFechasDisponiblesAsync();
 
 // Para cada fecha, obtener horarios disponibles
@@ -256,31 +256,31 @@ foreach (var fecha in fechasDisponibles)
         .GetHorariosDisponiblesPorFechaAsync(fecha);
 }
 </code></pre>
-<h3 id="para-mostrar-información-básica">Para Mostrar Información Básica</h3>
-<pre><code class="lang-csharp">// En navegaciones donde solo se necesita información temporal
+<h3 id="para-mostrar-información-básica" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="107">Para Mostrar Información Básica</h3>
+<pre><code class="lang-csharp" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="108">// En navegaciones donde solo se necesita información temporal
 public class HorarioVentanillaReadDto
 {
     public HorarioSimpleReadDto? Horario { get; set; }
 }
 </code></pre>
-<h2 id="integración-con-servicios">Integración con Servicios</h2>
-<h3 id="disponibilidadhorarioservice">DisponibilidadHorarioService</h3>
-<ul>
-<li>Genera <code>HorarioDisponibleDto</code> con cálculos de disponibilidad</li>
-<li>Filtra horarios por disponibilidad de ventanillas</li>
-<li>Proporciona listas precisas de ventanillas libres</li>
+<h2 id="integración-con-servicios" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="116">Integración con Servicios</h2>
+<h3 id="disponibilidadhorarioservice" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="118">DisponibilidadHorarioService</h3>
+<ul sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="119">
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="119">Genera <code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="119">HorarioDisponibleDto</code> con cálculos de disponibilidad</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="120">Filtra horarios por disponibilidad de ventanillas</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="121">Proporciona listas precisas de ventanillas libres</li>
 </ul>
-<h3 id="citacompletaservice">CitaCompletaService</h3>
-<ul>
-<li>Utiliza <code>HorarioDisponibleDto</code> para validar disponibilidad</li>
-<li>Selecciona ventanillas aleatoriamente de <code>VentanillasLibres</code></li>
-<li>Valida horarios antes de crear citas</li>
+<h3 id="citacompletaservice" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="123">CitaCompletaService</h3>
+<ul sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="124">
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="124">Utiliza <code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="124">HorarioDisponibleDto</code> para validar disponibilidad</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="125">Selecciona ventanillas aleatoriamente de <code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="125">VentanillasLibres</code></li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="126">Valida horarios antes de crear citas</li>
 </ul>
-<h3 id="automapper">AutoMapper</h3>
-<ul>
-<li>Mapeo directo desde entidades <code>Horario</code></li>
-<li>Configuraciones automáticas sin especializaciones</li>
-<li>Optimizado para rendimiento en consultas frecuentes</li>
+<h3 id="automapper" sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="128">AutoMapper</h3>
+<ul sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="129">
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="129">Mapeo directo desde entidades <code sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="129">Horario</code></li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="130">Configuraciones automáticas sin especializaciones</li>
+<li sourcefile="articles/dtos/horario-dtos.md" sourcestartlinenumber="131">Optimizado para rendimiento en consultas frecuentes</li>
 </ul>
 
 </article>

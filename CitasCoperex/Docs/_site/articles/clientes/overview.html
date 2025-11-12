@@ -85,85 +85,85 @@
         </div>
 
         <article data-uid="">
-<h1 id="gestión-de-clientes">Gestión de Clientes</h1>
+<h1 id="gestión-de-clientes" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="1">Gestión de Clientes</h1>
 
-<p>El módulo de clientes maneja el registro y administración de usuarios que pueden solicitar citas en el sistema.</p>
-<h2 id="clientecreatedto">ClienteCreateDto</h2>
-<p>DTO para crear nuevos clientes con validaciones específicas para Guatemala.</p>
-<h3 id="propiedades">Propiedades</h3>
-<h4 id="información-personal">Información Personal</h4>
-<ul>
-<li><strong>Nombre</strong>: Campo obligatorio para el nombre completo</li>
-<li><strong>Teléfono</strong>: Formato guatemalteco de 8 dígitos (opcional)</li>
-<li><strong>Email</strong>: Dirección de correo válida (opcional)</li>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="3">El módulo de clientes maneja el registro y administración de usuarios que pueden solicitar citas en el sistema.</p>
+<h2 id="clientecreatedto" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="5">ClienteCreateDto</h2>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="7">DTO para crear nuevos clientes con validaciones específicas para Guatemala.</p>
+<h3 id="propiedades" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="9">Propiedades</h3>
+<h4 id="información-personal" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="11">Información Personal</h4>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="12">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="12"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="12">Nombre</strong>: Campo obligatorio para el nombre completo</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="13"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="13">Teléfono</strong>: Formato guatemalteco de 8 dígitos (opcional)</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="14"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="14">Email</strong>: Dirección de correo válida (opcional)</li>
 </ul>
-<h4 id="identificación">Identificación</h4>
-<ul>
-<li><strong>CUI</strong>: Código Único de Identificación guatemalteco (obligatorio)
-<ul>
-<li>Validación completa con dígito verificador</li>
-<li>Verificación de códigos de departamento y municipio</li>
-<li>Limpieza automática de guiones y espacios</li>
+<h4 id="identificación" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="16">Identificación</h4>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="17">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="17"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="17">CUI</strong>: Código Único de Identificación guatemalteco (obligatorio)
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="18">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="18">Validación completa con dígito verificador</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="19">Verificación de códigos de departamento y municipio</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="20">Limpieza automática de guiones y espacios</li>
 </ul>
 </li>
 </ul>
-<h4 id="control-del-sistema">Control del Sistema</h4>
-<ul>
-<li><strong>FechaRegistro</strong>: Establecida automáticamente al crear</li>
-<li><strong>Estado</strong>: Activo por defecto (true)</li>
+<h4 id="control-del-sistema" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="22">Control del Sistema</h4>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="23">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="23"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="23">FechaRegistro</strong>: Establecida automáticamente al crear</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="24"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="24">Estado</strong>: Activo por defecto (true)</li>
 </ul>
-<h2 id="validaciones-implementadas">Validaciones Implementadas</h2>
-<h3 id="validación-de-cui">Validación de CUI</h3>
-<p>Utiliza <code>CuiSinGuionesAttribute</code> que proporciona:</p>
-<pre><code class="lang-csharp">[CuiSinGuiones]
+<h2 id="validaciones-implementadas" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="26">Validaciones Implementadas</h2>
+<h3 id="validación-de-cui" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="28">Validación de CUI</h3>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="29">Utiliza <code sourcefile="articles/clientes/overview.md" sourcestartlinenumber="29">CuiSinGuionesAttribute</code> que proporciona:</p>
+<pre><code class="lang-csharp" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="31">[CuiSinGuiones]
 [Required(ErrorMessage = &quot;El CUI es obligatorio&quot;)]
 public string? Cui { get; set; }
 </code></pre>
-<p><strong>Características de la validación:</strong></p>
-<ul>
-<li>Formato de 13 dígitos exactos</li>
-<li>Cálculo matemático del dígito verificador</li>
-<li>Validación de códigos geográficos guatemaltecos</li>
-<li>Mensajes de error específicos y detallados</li>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="37"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="37">Características de la validación:</strong></p>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="38">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="38">Formato de 13 dígitos exactos</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="39">Cálculo matemático del dígito verificador</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="40">Validación de códigos geográficos guatemaltecos</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="41">Mensajes de error específicos y detallados</li>
 </ul>
-<h3 id="validación-de-teléfono">Validación de Teléfono</h3>
-<pre><code class="lang-csharp">[Phone(ErrorMessage = &quot;Formato de teléfono inválido&quot;)]
+<h3 id="validación-de-teléfono" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="43">Validación de Teléfono</h3>
+<pre><code class="lang-csharp" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="44">[Phone(ErrorMessage = &quot;Formato de teléfono inválido&quot;)]
 [MaxLength(8, ErrorMessage = &quot;El número de teléfono no puede exceder los 8 caracteres&quot;)]
 public string? Telefono { get; set; }
 </code></pre>
-<h3 id="validación-de-email">Validación de Email</h3>
-<pre><code class="lang-csharp">[EmailAddress(ErrorMessage = &quot;Formato de email inválido&quot;)]
+<h3 id="validación-de-email" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="50">Validación de Email</h3>
+<pre><code class="lang-csharp" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="51">[EmailAddress(ErrorMessage = &quot;Formato de email inválido&quot;)]
 public string? Email { get; set; }
 </code></pre>
-<h2 id="flujo-de-creación">Flujo de Creación</h2>
-<ol>
-<li><strong>Validación de datos</strong> usando Data Annotations</li>
-<li><strong>Verificación de CUI único</strong> en el sistema</li>
-<li><strong>Establecimiento automático</strong> de fecha de registro</li>
-<li><strong>Estado activo</strong> por defecto</li>
-<li><strong>Persistencia</strong> en base de datos</li>
+<h2 id="flujo-de-creación" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="56">Flujo de Creación</h2>
+<ol sourcefile="articles/clientes/overview.md" sourcestartlinenumber="58">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="58"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="58">Validación de datos</strong> usando Data Annotations</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="59"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="59">Verificación de CUI único</strong> en el sistema</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="60"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="60">Establecimiento automático</strong> de fecha de registro</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="61"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="61">Estado activo</strong> por defecto</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="62"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="62">Persistencia</strong> en base de datos</li>
 </ol>
-<h2 id="reglas-de-negocio">Reglas de Negocio</h2>
-<h3 id="unicidad-de-cui">Unicidad de CUI</h3>
-<ul>
-<li>Cada CUI debe ser único en el sistema</li>
-<li>Previene duplicación de clientes</li>
-<li>Base para control de restricciones temporales</li>
+<h2 id="reglas-de-negocio" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="64">Reglas de Negocio</h2>
+<h3 id="unicidad-de-cui" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="66">Unicidad de CUI</h3>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="67">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="67">Cada CUI debe ser único en el sistema</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="68">Previene duplicación de clientes</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="69">Base para control de restricciones temporales</li>
 </ul>
-<h3 id="estados-de-cliente">Estados de Cliente</h3>
-<ul>
-<li><strong>Activo (true)</strong>: Puede crear citas</li>
-<li><strong>Inactivo (false)</strong>: Bloqueado administrativamente</li>
+<h3 id="estados-de-cliente" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="71">Estados de Cliente</h3>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="72">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="72"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="72">Activo (true)</strong>: Puede crear citas</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="73"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="73">Inactivo (false)</strong>: Bloqueado administrativamente</li>
 </ul>
-<h3 id="control-temporal">Control Temporal</h3>
-<ul>
-<li>Los clientes se identifican por CUI para restricciones de 24 horas</li>
-<li>Histórico de citas asociado al CUI</li>
+<h3 id="control-temporal" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="75">Control Temporal</h3>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="76">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="76">Los clientes se identifican por CUI para restricciones de 24 horas</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="77">Histórico de citas asociado al CUI</li>
 </ul>
-<h2 id="integración-con-sistema-de-citas">Integración con Sistema de Citas</h2>
-<h3 id="creación-automática">Creación Automática</h3>
-<p>Durante el proceso de <code>CitaCompletaCreateDto</code>:</p>
-<pre><code class="lang-csharp">ClienteCreateDto clienteCreateDto = new()
+<h2 id="integración-con-sistema-de-citas" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="79">Integración con Sistema de Citas</h2>
+<h3 id="creación-automática" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="81">Creación Automática</h3>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="82">Durante el proceso de <code sourcefile="articles/clientes/overview.md" sourcestartlinenumber="82">CitaCompletaCreateDto</code>:</p>
+<pre><code class="lang-csharp" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="83">ClienteCreateDto clienteCreateDto = new()
 {
     Nombre = citaDto.NombreCliente,
     Telefono = citaDto.TelefonoCliente,
@@ -173,12 +173,12 @@ public string? Email { get; set; }
     Estado = true
 };
 </code></pre>
-<h3 id="navegación-en-citareaddto">Navegación en CitaReadDto</h3>
-<pre><code class="lang-csharp">public ClienteReadDto? Cliente { get; set; }
+<h3 id="navegación-en-citareaddto" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="95">Navegación en CitaReadDto</h3>
+<pre><code class="lang-csharp" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="96">public ClienteReadDto? Cliente { get; set; }
 </code></pre>
-<h2 id="casos-de-uso">Casos de Uso</h2>
-<h3 id="registro-manual-de-cliente">Registro Manual de Cliente</h3>
-<pre><code class="lang-csharp">var nuevoCliente = new ClienteCreateDto
+<h2 id="casos-de-uso" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="100">Casos de Uso</h2>
+<h3 id="registro-manual-de-cliente" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="102">Registro Manual de Cliente</h3>
+<pre><code class="lang-csharp" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="103">var nuevoCliente = new ClienteCreateDto
 {
     Nombre = &quot;María González&quot;,
     Telefono = &quot;87654321&quot;,
@@ -187,34 +187,34 @@ public string? Email { get; set; }
     // FechaRegistro y Estado se establecen automáticamente
 };
 </code></pre>
-<h3 id="validación-de-cui-específica">Validación de CUI Específica</h3>
-<p>El sistema valida automáticamente:</p>
-<ul>
-<li><strong>Formato</strong>: Exactamente 13 dígitos</li>
-<li><strong>Dígito verificador</strong>: Cálculo matemático correcto</li>
-<li><strong>Geografía</strong>: Códigos de departamento y municipio válidos</li>
-<li><strong>Limpieza</strong>: Elimina automáticamente guiones y espacios</li>
+<h3 id="validación-de-cui-específica" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="114">Validación de CUI Específica</h3>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="115">El sistema valida automáticamente:</p>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="116">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="116"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="116">Formato</strong>: Exactamente 13 dígitos</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="117"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="117">Dígito verificador</strong>: Cálculo matemático correcto</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="118"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="118">Geografía</strong>: Códigos de departamento y municipio válidos</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="119"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="119">Limpieza</strong>: Elimina automáticamente guiones y espacios</li>
 </ul>
-<h2 id="mensajes-de-error-específicos">Mensajes de Error Específicos</h2>
-<p>La validación CUI proporciona mensajes detallados:</p>
-<ul>
-<li>&quot;El CUI debe tener exactamente 13 dígitos (tiene X)&quot;</li>
-<li>&quot;CUI inválido: Dígito verificador incorrecto&quot;</li>
-<li>&quot;CUI inválido: Código de departamento no válido&quot;</li>
-<li>&quot;CUI inválido: Código de municipio no válido&quot;</li>
+<h2 id="mensajes-de-error-específicos" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="121">Mensajes de Error Específicos</h2>
+<p sourcefile="articles/clientes/overview.md" sourcestartlinenumber="123">La validación CUI proporciona mensajes detallados:</p>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="124">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="124">&quot;El CUI debe tener exactamente 13 dígitos (tiene X)&quot;</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="125">&quot;CUI inválido: Dígito verificador incorrecto&quot;</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="126">&quot;CUI inválido: Código de departamento no válido&quot;</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="127">&quot;CUI inválido: Código de municipio no válido&quot;</li>
 </ul>
-<h2 id="auditoría-y-seguimiento">Auditoría y Seguimiento</h2>
-<h3 id="información-de-registro">Información de Registro</h3>
-<ul>
-<li><strong>FechaRegistro</strong>: Timestamp de creación automático</li>
-<li><strong>Trazabilidad</strong>: Histórico de citas por CUI</li>
-<li><strong>Control de acceso</strong>: Estado activo/inactivo</li>
+<h2 id="auditoría-y-seguimiento" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="129">Auditoría y Seguimiento</h2>
+<h3 id="información-de-registro" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="131">Información de Registro</h3>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="132">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="132"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="132">FechaRegistro</strong>: Timestamp de creación automático</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="133"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="133">Trazabilidad</strong>: Histórico de citas por CUI</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="134"><strong sourcefile="articles/clientes/overview.md" sourcestartlinenumber="134">Control de acceso</strong>: Estado activo/inactivo</li>
 </ul>
-<h3 id="relación-con-citas">Relación con Citas</h3>
-<ul>
-<li>Un cliente puede tener múltiples citas</li>
-<li>Restricción de 24 horas entre citas</li>
-<li>Identificación única por CUI para controles</li>
+<h3 id="relación-con-citas" sourcefile="articles/clientes/overview.md" sourcestartlinenumber="136">Relación con Citas</h3>
+<ul sourcefile="articles/clientes/overview.md" sourcestartlinenumber="137">
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="137">Un cliente puede tener múltiples citas</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="138">Restricción de 24 horas entre citas</li>
+<li sourcefile="articles/clientes/overview.md" sourcestartlinenumber="139">Identificación única por CUI para controles</li>
 </ul>
 
 </article>

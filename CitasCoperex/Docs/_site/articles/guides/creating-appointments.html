@@ -85,20 +85,20 @@
         </div>
 
         <article data-uid="">
-<h1 id="guía-creación-de-citas-paso-a-paso">Guía: Creación de Citas Paso a Paso</h1>
+<h1 id="guía-creación-de-citas-paso-a-paso" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="1">Guía: Creación de Citas Paso a Paso</h1>
 
-<p>Esta guía te mostrará cómo utilizar el sistema para crear citas completas de manera efectiva.</p>
-<h2 id="proceso-completo-de-creación">Proceso Completo de Creación</h2>
-<h3 id="1-preparación-de-datos">1. Preparación de Datos</h3>
-<p>Antes de crear una cita, asegúrate de tener:</p>
-<ul>
-<li><strong>Horario disponible</strong> seleccionado</li>
-<li><strong>Datos completos del cliente</strong></li>
-<li><strong>CUI válido</strong> del cliente</li>
-<li><strong>Email confirmado</strong> del cliente</li>
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="3">Esta guía te mostrará cómo utilizar el sistema para crear citas completas de manera efectiva.</p>
+<h2 id="proceso-completo-de-creación" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="5">Proceso Completo de Creación</h2>
+<h3 id="1-preparación-de-datos" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="7">1. Preparación de Datos</h3>
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="9">Antes de crear una cita, asegúrate de tener:</p>
+<ul sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="10">
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="10"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="10">Horario disponible</strong> seleccionado</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="11"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="11">Datos completos del cliente</strong></li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="12"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="12">CUI válido</strong> del cliente</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="13"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="13">Email confirmado</strong> del cliente</li>
 </ul>
-<h3 id="2-creación-del-dto">2. Creación del DTO</h3>
-<pre><code class="lang-csharp">var citaCompleta = new CitaCompletaCreateDto
+<h3 id="2-creación-del-dto" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="15">2. Creación del DTO</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="17">var citaCompleta = new CitaCompletaCreateDto
 {
     // Horario seleccionado
     IdHorario = 123,
@@ -114,10 +114,10 @@
     Observaciones = &quot;Primera consulta - solicita información sobre productos&quot;
 };
 </code></pre>
-<h3 id="3-validaciones-automáticas">3. Validaciones Automáticas</h3>
-<p>El sistema validará automáticamente:</p>
-<h4 id="restricción-temporal">Restricción Temporal</h4>
-<pre><code class="lang-csharp">// Se verifica automáticamente que el cliente pueda crear una nueva cita
+<h3 id="3-validaciones-automáticas" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="35">3. Validaciones Automáticas</h3>
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="37">El sistema validará automáticamente:</p>
+<h4 id="restricción-temporal" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="39">Restricción Temporal</h4>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="40">// Se verifica automáticamente que el cliente pueda crear una nueva cita
 bool puedeCrear = await PuedeCrearNuevaCitaAsync(citaDto.Cui);
 if (!puedeCrear)
 {
@@ -126,16 +126,16 @@ if (!puedeCrear)
     );
 }
 </code></pre>
-<h4 id="disponibilidad-de-horarios">Disponibilidad de Horarios</h4>
-<pre><code class="lang-csharp">// Verificación automática de ventanillas disponibles
+<h4 id="disponibilidad-de-horarios" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="51">Disponibilidad de Horarios</h4>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="52">// Verificación automática de ventanillas disponibles
 bool hayDisponibilidad = await TieneVentanillasDisponiblesAsync(citaDto.IdHorario);
 if (!hayDisponibilidad)
 {
     throw new InvalidOperationException(&quot;No hay ventanillas disponibles para este horario&quot;);
 }
 </code></pre>
-<h3 id="4-llamada-al-servicio">4. Llamada al Servicio</h3>
-<pre><code class="lang-csharp">try
+<h3 id="4-llamada-al-servicio" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="61">4. Llamada al Servicio</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="63">try
 {
     var citaCreada = await _citaCompletaService.CrearCitaCompletaAsync(citaCompleta);
 
@@ -155,19 +155,19 @@ catch (Exception ex)
     Console.WriteLine($&quot;Error inesperado: {ex.Message}&quot;);
 }
 </code></pre>
-<h2 id="flujo-interno-del-sistema">Flujo Interno del Sistema</h2>
-<h3 id="paso-1-validaciones-iniciales">Paso 1: Validaciones Iniciales</h3>
-<ol>
-<li>Verifica restricción de 24 horas del cliente</li>
-<li>Confirma disponibilidad de ventanillas para el horario</li>
-<li>Valida formato y datos del DTO</li>
+<h2 id="flujo-interno-del-sistema" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="85">Flujo Interno del Sistema</h2>
+<h3 id="paso-1-validaciones-iniciales" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="87">Paso 1: Validaciones Iniciales</h3>
+<ol sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="88">
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="88">Verifica restricción de 24 horas del cliente</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="89">Confirma disponibilidad de ventanillas para el horario</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="90">Valida formato y datos del DTO</li>
 </ol>
-<h3 id="paso-2-asignación-de-ventanilla">Paso 2: Asignación de Ventanilla</h3>
-<pre><code class="lang-csharp">// El sistema asigna automáticamente una ventanilla aleatoria
+<h3 id="paso-2-asignación-de-ventanilla" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="92">Paso 2: Asignación de Ventanilla</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="93">// El sistema asigna automáticamente una ventanilla aleatoria
 int numeroVentanilla = await AsignarVentanillaAleatoria(citaDto.IdHorario);
 </code></pre>
-<h3 id="paso-3-creación-transaccional">Paso 3: Creación Transaccional</h3>
-<pre><code class="lang-csharp">using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
+<h3 id="paso-3-creación-transaccional" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="98">Paso 3: Creación Transaccional</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="99">using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
 
 try
 {
@@ -191,64 +191,64 @@ catch
     throw;
 }
 </code></pre>
-<h3 id="paso-4-notificaciones">Paso 4: Notificaciones</h3>
-<ol>
-<li><strong>Correo al cliente</strong> con confirmación y token del formulario</li>
-<li><strong>Correo al vendedor</strong> con datos completos de la cita</li>
-<li><strong>Actualización de disponibilidad</strong> en tiempo real</li>
+<h3 id="paso-4-notificaciones" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="125">Paso 4: Notificaciones</h3>
+<ol sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="126">
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="126"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="126">Correo al cliente</strong> con confirmación y token del formulario</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="127"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="127">Correo al vendedor</strong> con datos completos de la cita</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="128"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="128">Actualización de disponibilidad</strong> en tiempo real</li>
 </ol>
-<h2 id="validaciones-específicas-de-campos">Validaciones Específicas de Campos</h2>
-<h3 id="cui-código-único-de-identificación">CUI (Código Único de Identificación)</h3>
-<pre><code class="lang-csharp">[CuiSinGuiones]
+<h2 id="validaciones-específicas-de-campos" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="130">Validaciones Específicas de Campos</h2>
+<h3 id="cui-código-único-de-identificación" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="132">CUI (Código Único de Identificación)</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="133">[CuiSinGuiones]
 [Required(ErrorMessage = &quot;El CUI es requerido&quot;)]
 public string? Cui { get; set; }
 </code></pre>
-<p><strong>Validaciones aplicadas:</strong></p>
-<ul>
-<li>Formato de 13 dígitos exactos</li>
-<li>Dígito verificador matemáticamente correcto</li>
-<li>Código de departamento válido (01-22)</li>
-<li>Código de municipio válido para el departamento</li>
-<li>Limpieza automática de guiones y espacios</li>
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="139"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="139">Validaciones aplicadas:</strong></p>
+<ul sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="140">
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="140">Formato de 13 dígitos exactos</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="141">Dígito verificador matemáticamente correcto</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="142">Código de departamento válido (01-22)</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="143">Código de municipio válido para el departamento</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="144">Limpieza automática de guiones y espacios</li>
 </ul>
-<h3 id="email-y-confirmación">Email y Confirmación</h3>
-<pre><code class="lang-csharp">[EmailAddress(ErrorMessage = &quot;Formato de email inválido&quot;)]
+<h3 id="email-y-confirmación" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="146">Email y Confirmación</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="147">[EmailAddress(ErrorMessage = &quot;Formato de email inválido&quot;)]
 public string? EmailCliente { get; set; }
 
 [Required(ErrorMessage = &quot;La confirmación del email es obligatoria&quot;)]
 [Compare(nameof(EmailCliente), ErrorMessage = &quot;Los correos electrónicos no coinciden&quot;)]
 public string ConfirmarEmailCliente { get; set; } = string.Empty;
 </code></pre>
-<h3 id="teléfono">Teléfono</h3>
-<pre><code class="lang-csharp">[RegularExpression(@&quot;^\d{8}$&quot;, ErrorMessage = &quot;El teléfono debe contener 8 dígitos&quot;)]
+<h3 id="teléfono" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="156">Teléfono</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="157">[RegularExpression(@&quot;^\d{8}$&quot;, ErrorMessage = &quot;El teléfono debe contener 8 dígitos&quot;)]
 [Required(ErrorMessage = &quot;El número de teléfono es requerido&quot;)]
 public string? TelefonoCliente { get; set; }
 </code></pre>
-<h2 id="casos-de-error-comunes">Casos de Error Comunes</h2>
-<h3 id="error-de-24-horas">Error de 24 Horas</h3>
-<pre><code>&quot;Estimado usuario, debe esperar al menos 24 horas desde la generación de su última cita para generar una nueva cita.&quot;
+<h2 id="casos-de-error-comunes" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="163">Casos de Error Comunes</h2>
+<h3 id="error-de-24-horas" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="165">Error de 24 Horas</h3>
+<pre><code sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="166">&quot;Estimado usuario, debe esperar al menos 24 horas desde la generación de su última cita para generar una nueva cita.&quot;
 </code></pre>
-<p><strong>Solución</strong>: Esperar el tiempo requerido o verificar si el CUI es correcto.</p>
-<h3 id="sin-disponibilidad">Sin Disponibilidad</h3>
-<pre><code>&quot;No hay ventanillas disponibles para este horario&quot;
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="169"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="169">Solución</strong>: Esperar el tiempo requerido o verificar si el CUI es correcto.</p>
+<h3 id="sin-disponibilidad" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="171">Sin Disponibilidad</h3>
+<pre><code sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="172">&quot;No hay ventanillas disponibles para este horario&quot;
 </code></pre>
-<p><strong>Solución</strong>: Seleccionar un horario diferente con disponibilidad.</p>
-<h3 id="cui-inválido">CUI Inválido</h3>
-<pre><code>&quot;CUI inválido: Dígito verificador incorrecto&quot;
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="175"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="175">Solución</strong>: Seleccionar un horario diferente con disponibilidad.</p>
+<h3 id="cui-inválido" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="177">CUI Inválido</h3>
+<pre><code sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="178">&quot;CUI inválido: Dígito verificador incorrecto&quot;
 </code></pre>
-<p><strong>Solución</strong>: Verificar que el CUI esté completo y sea válido.</p>
-<h3 id="emails-no-coinciden">Emails no Coinciden</h3>
-<pre><code>&quot;Los correos electrónicos no coinciden&quot;
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="181"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="181">Solución</strong>: Verificar que el CUI esté completo y sea válido.</p>
+<h3 id="emails-no-coinciden" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="183">Emails no Coinciden</h3>
+<pre><code sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="184">&quot;Los correos electrónicos no coinciden&quot;
 </code></pre>
-<p><strong>Solución</strong>: Asegurar que EmailCliente y ConfirmarEmailCliente sean idénticos.</p>
-<h2 id="mejores-prácticas">Mejores Prácticas</h2>
-<h3 id="1-validación-previa">1. Validación Previa</h3>
-<pre><code class="lang-csharp">// Verificar disponibilidad antes de mostrar formulario al usuario
+<p sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="187"><strong sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="187">Solución</strong>: Asegurar que EmailCliente y ConfirmarEmailCliente sean idénticos.</p>
+<h2 id="mejores-prácticas" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="189">Mejores Prácticas</h2>
+<h3 id="1-validación-previa" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="191">1. Validación Previa</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="192">// Verificar disponibilidad antes de mostrar formulario al usuario
 var fechasDisponibles = await _disponibilidadService.GetFechasDisponiblesAsync();
 var horariosDisponibles = await _disponibilidadService.GetHorariosDisponiblesPorFechaAsync(fecha);
 </code></pre>
-<h3 id="2-manejo-de-errores">2. Manejo de Errores</h3>
-<pre><code class="lang-csharp">try
+<h3 id="2-manejo-de-errores" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="198">2. Manejo de Errores</h3>
+<pre><code class="lang-csharp" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="199">try
 {
     var cita = await _service.CrearCitaCompletaAsync(dto);
     // Éxito
@@ -262,12 +262,12 @@ catch (InvalidOperationException ex) when (ex.Message.Contains(&quot;ventanillas
     // Manejo específico para falta de disponibilidad
 }
 </code></pre>
-<h3 id="3-feedback-al-usuario">3. Feedback al Usuario</h3>
-<ul>
-<li>Mostrar mensajes claros sobre restricciones</li>
-<li>Indicar horarios disponibles</li>
-<li>Confirmar creación exitosa con detalles de la cita</li>
-<li>Proporcionar número de referencia o token</li>
+<h3 id="3-feedback-al-usuario" sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="215">3. Feedback al Usuario</h3>
+<ul sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="216">
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="216">Mostrar mensajes claros sobre restricciones</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="217">Indicar horarios disponibles</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="218">Confirmar creación exitosa con detalles de la cita</li>
+<li sourcefile="articles/guides/creating-appointments.md" sourcestartlinenumber="219">Proporcionar número de referencia o token</li>
 </ul>
 
 </article>

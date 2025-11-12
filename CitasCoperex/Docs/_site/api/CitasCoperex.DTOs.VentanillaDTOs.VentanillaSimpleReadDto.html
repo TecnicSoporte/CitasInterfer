@@ -97,7 +97,7 @@ Class VentanillaSimpleReadDto  <a class="header-action link-secondary" title="Vi
   <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>DTO para leer información básica de ventanillas sin navegaciones complejas.
+  <div class="markdown summary"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">DTO para leer información básica de ventanillas sin navegaciones complejas.
 Se utiliza como navegación en otros DTOs donde se necesita información esencial de la ventanilla sin sobrecarga de datos.</p>
 </div>
   <div class="markdown conceptual"></div>
@@ -149,46 +149,46 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
 
 
   <h2 id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>Este DTO se utiliza para:</p>
-<ul>
-<li>Navegaciones en HorarioVentanillaReadDto para mostrar datos básicos de la ventanilla</li>
-<li>Consultas donde solo se requiere información identificativa de la ventanilla</li>
-<li>Optimizar rendimiento evitando cargar navegaciones innecesarias como vendedor completo</li>
-<li>Proporcionar información suficiente para identificación física de la ventanilla</li>
+  <div class="markdown level0 remarks"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Este DTO se utiliza para:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="2">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="2">Navegaciones en HorarioVentanillaReadDto para mostrar datos básicos de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="3">Consultas donde solo se requiere información identificativa de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">Optimizar rendimiento evitando cargar navegaciones innecesarias como vendedor completo</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="5">Proporcionar información suficiente para identificación física de la ventanilla</li>
 </ul>
-<p>Diferencias con otros DTOs de ventanilla:</p>
-<ul>
-<li>VentanillaReadDto: Incluye navegación completa hacia VendedorReadDto</li>
-<li>VentanillaSimpleReadDto: Solo información básica con IdVendedor en lugar de navegación</li>
-<li>Enfoque: Optimización de rendimiento vs completitud de información</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="7">Diferencias con otros DTOs de ventanilla:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="8">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="8">VentanillaReadDto: Incluye navegación completa hacia VendedorReadDto</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="9">VentanillaSimpleReadDto: Solo información básica con IdVendedor en lugar de navegación</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">Enfoque: Optimización de rendimiento vs completitud de información</li>
 </ul>
-<p>Casos de uso principales:</p>
-<ul>
-<li>Navegación desde HorarioVentanilla para mostrar datos básicos de la ventanilla</li>
-<li>Listados simples donde no se necesita información completa del vendedor</li>
-<li>Componentes de UI que solo requieren identificación de ventanilla</li>
-<li>Optimización de queries donde las navegaciones complejas son innecesarias</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="12">Casos de uso principales:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="13">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="13">Navegación desde HorarioVentanilla para mostrar datos básicos de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="14">Listados simples donde no se necesita información completa del vendedor</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="15">Componentes de UI que solo requieren identificación de ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">Optimización de queries donde las navegaciones complejas son innecesarias</li>
 </ul>
-<p>Mapeo en AutoMapper:</p>
-<ul>
-<li>Se mapea directamente desde la entidad Ventanilla</li>
-<li>CreateMap&lt;Ventanilla, VentanillaSimpleReadDto&gt;() sin configuraciones especiales</li>
-<li>Mapeo automático de propiedades por convención de nombres</li>
-<li>IdVendedor se mapea directamente sin cargar navegación</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="18">Mapeo en AutoMapper:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="19">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="19">Se mapea directamente desde la entidad Ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="20">CreateMap&lt;Ventanilla, VentanillaSimpleReadDto&gt;() sin configuraciones especiales</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="21">Mapeo automático de propiedades por convención de nombres</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="22">IdVendedor se mapea directamente sin cargar navegación</li>
 </ul>
-<p>Ventajas de simplicidad:</p>
-<ul>
-<li>Reduce transferencia de datos innecesarios</li>
-<li>Mejora rendimiento al evitar joins complejos hacia vendedor</li>
-<li>Facilita caching por su estructura simple</li>
-<li>Apropiado para navegaciones donde el contexto del vendedor no es crítico</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="24">Ventajas de simplicidad:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="25">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="25">Reduce transferencia de datos innecesarios</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="26">Mejora rendimiento al evitar joins complejos hacia vendedor</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="27">Facilita caching por su estructura simple</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="28">Apropiado para navegaciones donde el contexto del vendedor no es crítico</li>
 </ul>
-<p>Relación con HorarioVentanillaReadDto:</p>
-<ul>
-<li>Se usa como propiedad de navegación Ventanilla</li>
-<li>Proporciona identificación física suficiente sin sobrecarga</li>
-<li>Permite identificar número de ventanilla y estado operativo</li>
-<li>IdVendedor disponible para consultas adicionales si se requiere</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="30">Relación con HorarioVentanillaReadDto:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="31">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="31">Se usa como propiedad de navegación Ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="32">Proporciona identificación física suficiente sin sobrecarga</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="33">Permite identificar número de ventanilla y estado operativo</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="34">IdVendedor disponible para consultas adicionales si se requiere</li>
 </ul>
 </div>
 
@@ -204,7 +204,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L137"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Estado operativo actual de la ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Estado operativo actual de la ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -219,7 +219,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
-    <dd><p>true si está activa, false si está inactiva, null para estados indefinidos</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">true si está activa, false si está inactiva, null para estados indefinidos</p>
 </dd>
   </dl>
 
@@ -227,39 +227,39 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
 
 
   <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Estado_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo controla la disponibilidad operativa de la ventanilla.</p>
-<p>Estados operativos:</p>
-<ul>
-<li>true (Activa): La ventanilla está operativa y puede recibir asignaciones de horarios</li>
-<li>false (Inactiva): Ventanilla deshabilitada temporalmente por mantenimiento u otras razones</li>
-<li>null: Estado indefinido o en transición (poco común en operación normal)</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Este campo controla la disponibilidad operativa de la ventanilla.</p>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="3">Estados operativos:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">true (Activa): La ventanilla está operativa y puede recibir asignaciones de horarios</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="5">false (Inactiva): Ventanilla deshabilitada temporalmente por mantenimiento u otras razones</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="6">null: Estado indefinido o en transición (poco común en operación normal)</li>
 </ul>
-<p>Impacto en disponibilidad:</p>
-<ul>
-<li>Solo ventanillas con Estado = true se consideran en cálculos de disponibilidad</li>
-<li>DisponibilidadHorarioService filtra por Estado activo al calcular ventanillas libres</li>
-<li>CitaCompletaService valida estado antes de asignar ventanillas a horarios</li>
-<li>Cambios de estado afectan inmediatamente la capacidad calculada del sistema</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="8">Impacto en disponibilidad:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="9">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="9">Solo ventanillas con Estado = true se consideran en cálculos de disponibilidad</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">DisponibilidadHorarioService filtra por Estado activo al calcular ventanillas libres</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="11">CitaCompletaService valida estado antes de asignar ventanillas a horarios</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="12">Cambios de estado afectan inmediatamente la capacidad calculada del sistema</li>
 </ul>
-<p>Casos de uso para control de estado:</p>
-<ul>
-<li>Mantenimiento: Deshabilitar ventanillas específicas sin eliminar configuración</li>
-<li>Gestión de recursos: Ajustar capacidad según disponibilidad de personal o equipamiento</li>
-<li>Operaciones especiales: Reservar ventanillas para eventos o situaciones especiales</li>
-<li>Auditoría: Mantener historial de ventanillas sin afectar operación actual</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="14">Casos de uso para control de estado:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="15">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="15">Mantenimiento: Deshabilitar ventanillas específicas sin eliminar configuración</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">Gestión de recursos: Ajustar capacidad según disponibilidad de personal o equipamiento</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="17">Operaciones especiales: Reservar ventanillas para eventos o situaciones especiales</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="18">Auditoría: Mantener historial de ventanillas sin afectar operación actual</li>
 </ul>
-<p>En navegaciones simples:</p>
-<ul>
-<li>Permite verificar rápidamente si la ventanilla está operativa</li>
-<li>Información crítica para validaciones sin cargar datos adicionales</li>
-<li>Base para filtrado de ventanillas disponibles</li>
-<li>Contexto operativo inmediato para toma de decisiones</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="20">En navegaciones simples:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="21">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="21">Permite verificar rápidamente si la ventanilla está operativa</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="22">Información crítica para validaciones sin cargar datos adicionales</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="23">Base para filtrado de ventanillas disponibles</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="24">Contexto operativo inmediato para toma de decisiones</li>
 </ul>
-<p>Consideraciones administrativas:</p>
-<ul>
-<li>Estado false preserva configuración pero impide nuevas asignaciones</li>
-<li>Cambios de estado requieren coordinación con personal operativo</li>
-<li>Estados temporales permiten flexibilidad operativa sin reestructuración</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="26">Consideraciones administrativas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="27">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="27">Estado false preserva configuración pero impide nuevas asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="28">Cambios de estado requieren coordinación con personal operativo</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="29">Estados temporales permiten flexibilidad operativa sin reestructuración</li>
 </ul>
 </div>
 
@@ -273,7 +273,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L68"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador único de la ventanilla en el sistema.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Identificador único de la ventanilla en el sistema.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -288,7 +288,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>ID auto-generado por la base de datos al crear la ventanilla</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">ID auto-generado por la base de datos al crear la ventanilla</p>
 </dd>
   </dl>
 
@@ -296,26 +296,26 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
 
 
   <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Id_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este ID se utiliza para:</p>
-<ul>
-<li>Identificar de manera única cada ventanilla en el sistema</li>
-<li>Establecer relaciones con HorarioVentanilla</li>
-<li>Referencias en operaciones CRUD cuando se necesita la ventanilla completa</li>
-<li>Clave para navegación hacia información más detallada si es necesario</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Este ID se utiliza para:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="2">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="2">Identificar de manera única cada ventanilla en el sistema</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="3">Establecer relaciones con HorarioVentanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">Referencias en operaciones CRUD cuando se necesita la ventanilla completa</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="5">Clave para navegación hacia información más detallada si es necesario</li>
 </ul>
-<p>Características:</p>
-<ul>
-<li>Auto-generado por la base de datos (Identity)</li>
-<li>Único e inmutable después de la creación</li>
-<li>Usado como foreign key en tablas relacionadas como HorarioVentanilla</li>
-<li>Facilita operaciones de auditoría y trazabilidad</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="7">Características:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="8">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="8">Auto-generado por la base de datos (Identity)</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="9">Único e inmutable después de la creación</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">Usado como foreign key en tablas relacionadas como HorarioVentanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="11">Facilita operaciones de auditoría y trazabilidad</li>
 </ul>
-<p>En el contexto de navegaciones:</p>
-<ul>
-<li>Permite identificar específicamente la ventanilla asociada</li>
-<li>Facilita consultas adicionales si se requiere más información</li>
-<li>Clave para operaciones de actualización o mantenimiento</li>
-<li>Referencia para localizar la ventanilla física en el sistema</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="13">En el contexto de navegaciones:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="14">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="14">Permite identificar específicamente la ventanilla asociada</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="15">Facilita consultas adicionales si se requiere más información</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">Clave para operaciones de actualización o mantenimiento</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="17">Referencia para localizar la ventanilla física en el sistema</li>
 </ul>
 </div>
 
@@ -329,7 +329,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L176"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador del vendedor asignado a esta ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Identificador del vendedor asignado a esta ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -344,7 +344,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
-    <dd><p>ID del vendedor responsable de la ventanilla, o null si no hay asignación</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">ID del vendedor responsable de la ventanilla, o null si no hay asignación</p>
 </dd>
   </dl>
 
@@ -352,41 +352,41 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
 
 
   <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_IdVendedor_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo establece qué vendedor es responsable de atender en esta ventanilla.</p>
-<p>Propósitos de la asignación:</p>
-<ul>
-<li>Identificar quién será responsable de la atención en la ventanilla</li>
-<li>Permitir consultas adicionales del vendedor si se requiere información completa</li>
-<li>Facilitar coordinación operativa con personal específico</li>
-<li>Base para reportes de productividad por vendedor</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Este campo establece qué vendedor es responsable de atender en esta ventanilla.</p>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="3">Propósitos de la asignación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">Identificar quién será responsable de la atención en la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="5">Permitir consultas adicionales del vendedor si se requiere información completa</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="6">Facilitar coordinación operativa con personal específico</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="7">Base para reportes de productividad por vendedor</li>
 </ul>
-<p>Diferencia con VentanillaReadDto:</p>
-<ul>
-<li>VentanillaSimpleReadDto: Solo incluye IdVendedor (foreign key)</li>
-<li>VentanillaReadDto: Incluye navegación completa hacia VendedorReadDto</li>
-<li>Optimización: Evita cargar datos del vendedor cuando no son necesarios</li>
-<li>Flexibilidad: Permite consulta posterior del vendedor si se requiere</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="9">Diferencia con VentanillaReadDto:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">VentanillaSimpleReadDto: Solo incluye IdVendedor (foreign key)</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="11">VentanillaReadDto: Incluye navegación completa hacia VendedorReadDto</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="12">Optimización: Evita cargar datos del vendedor cuando no son necesarios</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="13">Flexibilidad: Permite consulta posterior del vendedor si se requiere</li>
 </ul>
-<p>Uso en navegaciones optimizadas:</p>
-<ul>
-<li>HorarioVentanillaReadDto puede mostrar ventanilla sin cargar datos del vendedor</li>
-<li>Permite identificación básica de responsabilidad sin sobrecarga</li>
-<li>IdVendedor disponible para consultas adicionales si se necesita</li>
-<li>Reducción significativa de datos transferidos y joins ejecutados</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="15">Uso en navegaciones optimizadas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">HorarioVentanillaReadDto puede mostrar ventanilla sin cargar datos del vendedor</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="17">Permite identificación básica de responsabilidad sin sobrecarga</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="18">IdVendedor disponible para consultas adicionales si se necesita</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="19">Reducción significativa de datos transferidos y joins ejecutados</li>
 </ul>
-<p>Validaciones y consideraciones:</p>
-<ul>
-<li>Puede ser null si la ventanilla no tiene vendedor asignado (temporal)</li>
-<li>Debe referenciar un vendedor válido y activo cuando tiene valor</li>
-<li>Se valida integridad referencial en la base de datos</li>
-<li>Cambios requieren coordinación con gestión de personal</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="21">Validaciones y consideraciones:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="22">Puede ser null si la ventanilla no tiene vendedor asignado (temporal)</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="23">Debe referenciar un vendedor válido y activo cuando tiene valor</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="24">Se valida integridad referencial en la base de datos</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="25">Cambios requieren coordinación con gestión de personal</li>
 </ul>
-<p>Casos de uso:</p>
-<ul>
-<li>Mostrar &quot;Ventanilla 3&quot; sin necesidad de &quot;Atendido por Juan Pérez&quot;</li>
-<li>Listados donde solo importa la ventanilla, no el vendedor específico</li>
-<li>Optimización de consultas frecuentes que no requieren datos del vendedor</li>
-<li>Base para consultas posteriores del vendedor cuando sea necesario</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="27">Casos de uso:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="28">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="28">Mostrar &quot;Ventanilla 3&quot; sin necesidad de &quot;Atendido por Juan Pérez&quot;</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="29">Listados donde solo importa la ventanilla, no el vendedor específico</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="30">Optimización de consultas frecuentes que no requieren datos del vendedor</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="31">Base para consultas posteriores del vendedor cuando sea necesario</li>
 </ul>
 </div>
 
@@ -400,7 +400,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/VentanillaDTOs/VentanillaSimpleReadDto.cs/#L100"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Número identificativo de la ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Número identificativo de la ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -415,7 +415,7 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>Número único que identifica físicamente la ventanilla</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Número único que identifica físicamente la ventanilla</p>
 </dd>
   </dl>
 
@@ -423,33 +423,33 @@ Se utiliza como navegación en otros DTOs donde se necesita información esencia
 
 
   <h4 class="section" id="CitasCoperex_DTOs_VentanillaDTOs_VentanillaSimpleReadDto_Numero_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este número representa la identificación física de la ventanilla.</p>
-<p>Propósitos de identificación:</p>
-<ul>
-<li>Identificar físicamente la ubicación de atención</li>
-<li>Número visible para clientes y personal operativo</li>
-<li>Referencia clara para coordinación y comunicación</li>
-<li>Base para instrucciones de ubicación a clientes</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="1">Este número representa la identificación física de la ventanilla.</p>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="3">Propósitos de identificación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="4">Identificar físicamente la ubicación de atención</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="5">Número visible para clientes y personal operativo</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="6">Referencia clara para coordinación y comunicación</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="7">Base para instrucciones de ubicación a clientes</li>
 </ul>
-<p>Características del número:</p>
-<ul>
-<li>Único en todo el sistema de ventanillas</li>
-<li>Corresponde a la numeración física del local</li>
-<li>Usado para mostrar &quot;Ventanilla #X&quot; en interfaces</li>
-<li>Inmutable para mantener consistencia operativa</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="9">Características del número:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="10">Único en todo el sistema de ventanillas</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="11">Corresponde a la numeración física del local</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="12">Usado para mostrar &quot;Ventanilla #X&quot; en interfaces</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="13">Inmutable para mantener consistencia operativa</li>
 </ul>
-<p>Uso operativo:</p>
-<ul>
-<li>Mostrado en confirmaciones de citas (&quot;Su cita es en Ventanilla 3&quot;)</li>
-<li>Usado por personal para dirigir clientes</li>
-<li>Referencia en comunicaciones internas</li>
-<li>Base para instrucciones de ubicación física</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="15">Uso operativo:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="16">Mostrado en confirmaciones de citas (&quot;Su cita es en Ventanilla 3&quot;)</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="17">Usado por personal para dirigir clientes</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="18">Referencia en comunicaciones internas</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="19">Base para instrucciones de ubicación física</li>
 </ul>
-<p>En navegaciones:</p>
-<ul>
-<li>HorarioVentanillaReadDto usa este número para mostrar dónde ocurrirá la atención</li>
-<li>Facilita identificación rápida sin necesidad de cargar más datos</li>
-<li>Información esencial para presentación al usuario</li>
+<p sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="21">En navegaciones:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="22">HorarioVentanillaReadDto usa este número para mostrar dónde ocurrirá la atención</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="23">Facilita identificación rápida sin necesidad de cargar más datos</li>
+<li sourcefile="api/CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.yml" sourcestartlinenumber="24">Información esencial para presentación al usuario</li>
 </ul>
 </div>
 

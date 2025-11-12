@@ -85,102 +85,102 @@
         </div>
 
         <article data-uid="">
-<h1 id="sistema-de-citas">Sistema de Citas</h1>
+<h1 id="sistema-de-citas" sourcefile="articles/citas/overview.md" sourcestartlinenumber="1">Sistema de Citas</h1>
 
-<p>El módulo de citas es el núcleo del sistema CitasCoperex, proporcionando funcionalidad completa para la gestión del ciclo de vida de las citas.</p>
-<h2 id="componentes-principales">Componentes Principales</h2>
-<h3 id="citacompletacreatedto">CitaCompletaCreateDto</h3>
-<p>DTO principal para crear citas completas que incluye:</p>
-<ul>
-<li>Datos del cliente (nombre, teléfono, email, CUI)</li>
-<li>Confirmación de email</li>
-<li>Observaciones de la cita</li>
-<li>Validaciones integradas</li>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="3">El módulo de citas es el núcleo del sistema CitasCoperex, proporcionando funcionalidad completa para la gestión del ciclo de vida de las citas.</p>
+<h2 id="componentes-principales" sourcefile="articles/citas/overview.md" sourcestartlinenumber="5">Componentes Principales</h2>
+<h3 id="citacompletacreatedto" sourcefile="articles/citas/overview.md" sourcestartlinenumber="7">CitaCompletaCreateDto</h3>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="8">DTO principal para crear citas completas que incluye:</p>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="9">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="9">Datos del cliente (nombre, teléfono, email, CUI)</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="10">Confirmación de email</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="11">Observaciones de la cita</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="12">Validaciones integradas</li>
 </ul>
-<p><strong>Características:</strong></p>
-<ul>
-<li>Validación completa de CUI guatemalteco</li>
-<li>Confirmación de email obligatoria</li>
-<li>Teléfono de 8 dígitos</li>
-<li>Observaciones opcionales</li>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="14"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="14">Características:</strong></p>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="15">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="15">Validación completa de CUI guatemalteco</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="16">Confirmación de email obligatoria</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="17">Teléfono de 8 dígitos</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="18">Observaciones opcionales</li>
 </ul>
-<h3 id="citacreatedto">CitaCreateDto</h3>
-<p>DTO para creación interna de citas cuando las entidades relacionadas ya existen:</p>
-<ul>
-<li>ID de HorarioVentanilla</li>
-<li>ID de Cliente</li>
-<li>Observaciones</li>
+<h3 id="citacreatedto" sourcefile="articles/citas/overview.md" sourcestartlinenumber="20">CitaCreateDto</h3>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="21">DTO para creación interna de citas cuando las entidades relacionadas ya existen:</p>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="22">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="22">ID de HorarioVentanilla</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="23">ID de Cliente</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="24">Observaciones</li>
 </ul>
-<h3 id="citareaddto">CitaReadDto</h3>
-<p>DTO de respuesta que incluye navegaciones completas:</p>
-<ul>
-<li>Información de la cita</li>
-<li>Datos del cliente asociado</li>
-<li>Detalles del horario y ventanilla</li>
-<li>Información del vendedor</li>
+<h3 id="citareaddto" sourcefile="articles/citas/overview.md" sourcestartlinenumber="26">CitaReadDto</h3>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="27">DTO de respuesta que incluye navegaciones completas:</p>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="28">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="28">Información de la cita</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="29">Datos del cliente asociado</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="30">Detalles del horario y ventanilla</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="31">Información del vendedor</li>
 </ul>
-<h2 id="servicios">Servicios</h2>
-<h3 id="citacompletaservice">CitaCompletaService</h3>
-<p>Servicio principal que gestiona la creación completa de citas:</p>
-<p><strong>Métodos principales:</strong></p>
-<ul>
-<li><code>CrearCitaCompletaAsync()</code> - Proceso transaccional completo</li>
-<li><code>AsignarVentanillaAleatoria()</code> - Asignación equitativa de ventanillas</li>
-<li><code>PuedeCrearNuevaCitaAsync()</code> - Validación de restricciones temporales</li>
+<h2 id="servicios" sourcefile="articles/citas/overview.md" sourcestartlinenumber="33">Servicios</h2>
+<h3 id="citacompletaservice" sourcefile="articles/citas/overview.md" sourcestartlinenumber="35">CitaCompletaService</h3>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="36">Servicio principal que gestiona la creación completa de citas:</p>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="38"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="38">Métodos principales:</strong></p>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="39">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="39"><code sourcefile="articles/citas/overview.md" sourcestartlinenumber="39">CrearCitaCompletaAsync()</code> - Proceso transaccional completo</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="40"><code sourcefile="articles/citas/overview.md" sourcestartlinenumber="40">AsignarVentanillaAleatoria()</code> - Asignación equitativa de ventanillas</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="41"><code sourcefile="articles/citas/overview.md" sourcestartlinenumber="41">PuedeCrearNuevaCitaAsync()</code> - Validación de restricciones temporales</li>
 </ul>
-<p><strong>Flujo de creación:</strong></p>
-<ol>
-<li>Validación de restricción de 24 horas</li>
-<li>Verificación de disponibilidad</li>
-<li>Asignación aleatoria de ventanilla</li>
-<li>Creación de cliente</li>
-<li>Creación de cita</li>
-<li>Generación de formulario con token</li>
-<li>Envío de notificaciones</li>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="43"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="43">Flujo de creación:</strong></p>
+<ol sourcefile="articles/citas/overview.md" sourcestartlinenumber="44">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="44">Validación de restricción de 24 horas</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="45">Verificación de disponibilidad</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="46">Asignación aleatoria de ventanilla</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="47">Creación de cliente</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="48">Creación de cita</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="49">Generación de formulario con token</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="50">Envío de notificaciones</li>
 </ol>
-<h2 id="reglas-de-negocio">Reglas de Negocio</h2>
-<h3 id="restricciones-temporales">Restricciones Temporales</h3>
-<ul>
-<li><strong>24 horas de espera</strong> entre citas del mismo cliente (identificado por CUI)</li>
-<li>Validación automática antes de crear nueva cita</li>
+<h2 id="reglas-de-negocio" sourcefile="articles/citas/overview.md" sourcestartlinenumber="52">Reglas de Negocio</h2>
+<h3 id="restricciones-temporales" sourcefile="articles/citas/overview.md" sourcestartlinenumber="54">Restricciones Temporales</h3>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="55">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="55"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="55">24 horas de espera</strong> entre citas del mismo cliente (identificado por CUI)</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="56">Validación automática antes de crear nueva cita</li>
 </ul>
-<h3 id="asignación-de-ventanillas">Asignación de Ventanillas</h3>
-<ul>
-<li><strong>Asignación aleatoria</strong> para distribución equitativa</li>
-<li>Verificación de disponibilidad en tiempo real</li>
-<li>Creación automática de relaciones HorarioVentanilla</li>
+<h3 id="asignación-de-ventanillas" sourcefile="articles/citas/overview.md" sourcestartlinenumber="58">Asignación de Ventanillas</h3>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="59">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="59"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="59">Asignación aleatoria</strong> para distribución equitativa</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="60">Verificación de disponibilidad en tiempo real</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="61">Creación automática de relaciones HorarioVentanilla</li>
 </ul>
-<h3 id="validaciones">Validaciones</h3>
-<ul>
-<li><strong>CUI guatemalteco válido</strong> con dígito verificador</li>
-<li><strong>Email confirmado</strong> para evitar errores de captura</li>
-<li><strong>Formato de teléfono</strong> guatemalteco (8 dígitos)</li>
+<h3 id="validaciones" sourcefile="articles/citas/overview.md" sourcestartlinenumber="63">Validaciones</h3>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="64">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="64"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="64">CUI guatemalteco válido</strong> con dígito verificador</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="65"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="65">Email confirmado</strong> para evitar errores de captura</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="66"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="66">Formato de teléfono</strong> guatemalteco (8 dígitos)</li>
 </ul>
-<h2 id="notificaciones">Notificaciones</h2>
-<h3 id="correo-al-cliente">Correo al Cliente</h3>
-<ul>
-<li>Confirmación de cita creada</li>
-<li>Token del formulario</li>
-<li>Detalles de fecha, hora y ventanilla</li>
-<li>Información del vendedor asignado</li>
+<h2 id="notificaciones" sourcefile="articles/citas/overview.md" sourcestartlinenumber="68">Notificaciones</h2>
+<h3 id="correo-al-cliente" sourcefile="articles/citas/overview.md" sourcestartlinenumber="70">Correo al Cliente</h3>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="71">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="71">Confirmación de cita creada</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="72">Token del formulario</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="73">Detalles de fecha, hora y ventanilla</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="74">Información del vendedor asignado</li>
 </ul>
-<h3 id="correo-al-vendedor">Correo al Vendedor</h3>
-<ul>
-<li>Notificación de nueva cita</li>
-<li>Datos completos del cliente</li>
-<li>Información de horario y ventanilla</li>
-<li>Observaciones de la cita</li>
+<h3 id="correo-al-vendedor" sourcefile="articles/citas/overview.md" sourcestartlinenumber="76">Correo al Vendedor</h3>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="77">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="77">Notificación de nueva cita</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="78">Datos completos del cliente</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="79">Información de horario y ventanilla</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="80">Observaciones de la cita</li>
 </ul>
-<h2 id="transaccionalidad">Transaccionalidad</h2>
-<p>Todo el proceso de creación de citas se realiza dentro de una transacción de base de datos:</p>
-<ul>
-<li><strong>Rollback automático</strong> en caso de error</li>
-<li><strong>Consistencia garantizada</strong> de los datos</li>
-<li><strong>Operaciones atómicas</strong> para mantener integridad</li>
+<h2 id="transaccionalidad" sourcefile="articles/citas/overview.md" sourcestartlinenumber="82">Transaccionalidad</h2>
+<p sourcefile="articles/citas/overview.md" sourcestartlinenumber="84">Todo el proceso de creación de citas se realiza dentro de una transacción de base de datos:</p>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="85">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="85"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="85">Rollback automático</strong> en caso de error</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="86"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="86">Consistencia garantizada</strong> de los datos</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="87"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="87">Operaciones atómicas</strong> para mantener integridad</li>
 </ul>
-<h2 id="ejemplos-de-uso">Ejemplos de Uso</h2>
-<h3 id="crear-cita-completa">Crear Cita Completa</h3>
-<pre><code class="lang-csharp">var citaDto = new CitaCompletaCreateDto
+<h2 id="ejemplos-de-uso" sourcefile="articles/citas/overview.md" sourcestartlinenumber="89">Ejemplos de Uso</h2>
+<h3 id="crear-cita-completa" sourcefile="articles/citas/overview.md" sourcestartlinenumber="91">Crear Cita Completa</h3>
+<pre><code class="lang-csharp" sourcefile="articles/citas/overview.md" sourcestartlinenumber="92">var citaDto = new CitaCompletaCreateDto
 {
     IdHorario = 123,
     NombreCliente = &quot;Juan Pérez&quot;,
@@ -193,20 +193,20 @@
 
 var citaCreada = await _citaCompletaService.CrearCitaCompletaAsync(citaDto);
 </code></pre>
-<h3 id="validar-restricción-temporal">Validar Restricción Temporal</h3>
-<pre><code class="lang-csharp">bool puedeCrear = await _citaCompletaService.PuedeCrearNuevaCitaAsync(&quot;1234567890123&quot;);
+<h3 id="validar-restricción-temporal" sourcefile="articles/citas/overview.md" sourcestartlinenumber="107">Validar Restricción Temporal</h3>
+<pre><code class="lang-csharp" sourcefile="articles/citas/overview.md" sourcestartlinenumber="108">bool puedeCrear = await _citaCompletaService.PuedeCrearNuevaCitaAsync(&quot;1234567890123&quot;);
 if (!puedeCrear)
 {
     throw new InvalidOperationException(&quot;Debe esperar 24 horas desde su última cita&quot;);
 }
 </code></pre>
-<h2 id="integración-con-otros-módulos">Integración con Otros Módulos</h2>
-<ul>
-<li><strong>Clientes</strong>: Creación automática de nuevos clientes</li>
-<li><strong>Horarios</strong>: Verificación de disponibilidad y asignación</li>
-<li><strong>Notificaciones</strong>: Envío automático de correos</li>
-<li><strong>Formularios</strong>: Generación de tokens únicos</li>
-<li><strong>Validaciones</strong>: Integración con validadores CUI</li>
+<h2 id="integración-con-otros-módulos" sourcefile="articles/citas/overview.md" sourcestartlinenumber="116">Integración con Otros Módulos</h2>
+<ul sourcefile="articles/citas/overview.md" sourcestartlinenumber="118">
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="118"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="118">Clientes</strong>: Creación automática de nuevos clientes</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="119"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="119">Horarios</strong>: Verificación de disponibilidad y asignación</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="120"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="120">Notificaciones</strong>: Envío automático de correos</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="121"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="121">Formularios</strong>: Generación de tokens únicos</li>
+<li sourcefile="articles/citas/overview.md" sourcestartlinenumber="122"><strong sourcefile="articles/citas/overview.md" sourcestartlinenumber="122">Validaciones</strong>: Integración con validadores CUI</li>
 </ul>
 
 </article>

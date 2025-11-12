@@ -17,19 +17,51 @@
             <img src="/images/Logo 2025.png" alt="Logo Empresa" class="company-logo" />
         </div>
 
-        <!-- Botón centrado entre logo y contenido -->
+        <!-- ====================================================================
+             - Para habilitar nuevamente el sistema de citas para Interfer 2026,
+               descomentar las secciones marcadas como "COMENTADO - STANDS AGOTADOS"
+             - Actualizar el año en el logo (Logo 2026.png)
+             - Actualizar todas las referencias de fecha en la aplicación
+             ==================================================================== -->
+
+        <!-- 
         <div class="button-overlay">
             <button class="btn btn-lg btn-dinamico-principal" @onclick="CrearCita">
                 <i class="fas fa-calendar-plus me-2"></i>
                 Crear Cita
             </button>
         </div>
+        -->
 
-        <!-- Contenido superpuesto -->
         <div class="carousel-overlay">
             <div class="welcome-content">
                 <h1 class="welcome-title titulo-bienvenida">Donde la navidad inicia</h1>
+
+                <!--
                 <p class="welcome-subtitle">Para agendar una cita de adquisición de stand haga clic en el botón</p>
+                -->
+
+                <!-- MENSAJE TEMPORAL: STANDS AGOTADOS -->
+                <div class="sold-out-message">
+                    <h2 class="sold-out-title">¡Gracias por confiar en COPEREX!</h2>
+                    <p class="sold-out-text">
+                        Nos llena de alegría informarles que todos los stands para Interfer 2025 han sido reservados exitosamente.
+                        Agradecemos profundamente su confianza.
+                    </p>
+                    <p class="sold-out-highlight">
+                        "Donde la navidad inicia - Interfer 2025" será posible gracias a ustedes.
+                    </p>
+                    <p class="sold-out-next-year">
+                        ¡Los esperamos con los brazos abiertos en las próximas ediciones!
+                    </p>
+                    <div class="sold-out-contact">
+                        <p class="contact-label">Para más información contáctenos:</p>
+                        <a href="tel:+502 2222 6464" class="contact-phone">
+                            <i class="fas fa-phone-alt"></i> +502 2222 6464
+                        </a>
+                    </div>
+                </div>
+                <!-- FIN MENSAJE TEMPORAL -->
             </div>
         </div>
 
@@ -110,14 +142,14 @@
 
     .company-logo-overlay {
         position: absolute;
-        top: 25%;
+        top: 20%;
         left: 50%;
         transform: translate(-50%, -50%);
         z-index: 3;
     }
 
     .company-logo {
-        height: 220px;
+        height: 100px;
         width: auto;
         filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
         display: block;
@@ -142,21 +174,21 @@
 
     .carousel-overlay {
         position: absolute;
-        top: 62%;
+        top: 58%;
         left: 50%;
-        transform: translateX(-50%);
-        background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.65) 100%);
-        padding: 25px 30px;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.65) 50%, rgba(0, 0, 0, 0.8) 100%);
+        padding: 30px 40px;
         z-index: 2;
         min-height: 140px;
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 95%;
-        max-width: 600px;
+        width: 90%;
+        max-width: 800px;
         border-radius: 20px;
-        backdrop-filter: blur(5px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border: 2px solid rgba(255, 255, 255, 0.2);
     }
 
     .welcome-content {
@@ -197,6 +229,75 @@
         line-height: 1.4;
         font-weight: 400;
     }
+
+    /* Estilos para mensaje de stands agotados */
+    .sold-out-message {
+        margin-top: 0;
+        text-align: center;
+        color: white;
+    }
+
+    .sold-out-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--color-dorado-institucional);
+        margin-bottom: 20px;
+        margin-top: 0;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .sold-out-text {
+        font-size: 1.25rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .sold-out-highlight {
+        font-size: 1.35rem;
+        font-style: italic;
+        color: var(--color-amarillo-institucional);
+        margin-bottom: 18px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        font-weight: 500;
+    }
+
+    .sold-out-next-year {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--color-amarillo-institucional);
+        margin-bottom: 22px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .sold-out-contact {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px solid rgba(255, 215, 0, 0.4);
+    }
+
+    .contact-label {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .contact-phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--color-dorado-institucional);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+        .contact-phone:hover {
+            color: var(--color-amarillo-institucional);
+            transform: scale(1.08);
+        }
 
     .btn-dinamico-principal {
         background: linear-gradient(45deg, var(--color-morado-institucional), var(--color-dorado-institucional));
@@ -352,6 +453,26 @@
             margin-bottom: 8px;
         }
 
+        .sold-out-icon {
+            font-size: 2.5rem;
+        }
+
+        .sold-out-title {
+            font-size: 1.7rem;
+        }
+
+        .sold-out-text {
+            font-size: 1rem;
+        }
+
+        .sold-out-highlight {
+            font-size: 1.05rem;
+        }
+
+        .sold-out-next-year {
+            font-size: 1.15rem;
+        }
+
         .btn-dinamico-principal {
             padding: 12px 28px;
             font-size: 1.05rem;
@@ -392,7 +513,7 @@
         }
 
         .company-logo {
-            height: 160px;
+            height: 80px;
         }
 
         .button-overlay {
@@ -414,6 +535,31 @@
         .welcome-subtitle {
             font-size: 1rem;
             margin-bottom: 6px;
+        }
+
+        .sold-out-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .sold-out-title {
+            font-size: 1.5rem;
+        }
+
+        .sold-out-text {
+            font-size: 0.95rem;
+        }
+
+        .sold-out-highlight {
+            font-size: 1rem;
+        }
+
+        .sold-out-next-year {
+            font-size: 1.05rem;
+        }
+
+        .contact-phone {
+            font-size: 1.1rem;
         }
 
         .btn-dinamico-principal {

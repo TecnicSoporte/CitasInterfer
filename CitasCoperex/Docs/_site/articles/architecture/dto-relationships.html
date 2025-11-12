@@ -85,11 +85,11 @@
         </div>
 
         <article data-uid="">
-<h1 id="diagramas-de-relaciones-entre-dtos">Diagramas de Relaciones entre DTOs</h1>
+<h1 id="diagramas-de-relaciones-entre-dtos" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="1">Diagramas de Relaciones entre DTOs</h1>
 
-<p>Esta página muestra las relaciones y dependencias entre los diferentes DTOs del sistema CitasCoperex.</p>
-<h2 id="-diagrama-general-de-relaciones">🏗️ Diagrama General de Relaciones</h2>
-<pre><code class="lang-mermaid">classDiagram
+<p sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="3">Esta página muestra las relaciones y dependencias entre los diferentes DTOs del sistema CitasCoperex.</p>
+<h2 id="-diagrama-general-de-relaciones" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="5">🏗️ Diagrama General de Relaciones</h2>
+<pre><code class="lang-mermaid" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="7">classDiagram
     %% DTOs de Cita
     class CitaCompletaCreateDto {
         +int IdHorario
@@ -244,8 +244,8 @@
     CitaCreateDto ..&gt; CitaReadDto : se convierte en
     FormularioGeneradoCreateDto ..&gt; FormularioGeneradoReadDto : se convierte en
 </code></pre>
-<h2 id="-diagrama-de-flujo-de-creación-de-citas">📋 Diagrama de Flujo de Creación de Citas</h2>
-<pre><code class="lang-mermaid">graph TD
+<h2 id="-diagrama-de-flujo-de-creación-de-citas" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="164">📋 Diagrama de Flujo de Creación de Citas</h2>
+<pre><code class="lang-mermaid" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="166">graph TD
     A[CitaCompletaCreateDto] --&gt; B{Validaciones}
     B --&gt;|✓ Válido| C[Crear ClienteCreateDto]
     B --&gt;|✗ Inválido| Z[Error de Validación]
@@ -270,108 +270,108 @@
     style K fill:#c8e6c9
     style Z fill:#ffcdd2
 </code></pre>
-<h2 id="-tipos-de-relaciones">🔗 Tipos de Relaciones</h2>
-<h3 id="relaciones-de-composición-parte-todo"><strong>Relaciones de Composición</strong> (Parte-Todo)</h3>
-<ul>
-<li><code>CitaReadDto</code> <strong>contiene</strong> <code>ClienteReadDto</code> y <code>HorarioVentanillaReadDto</code></li>
-<li><code>HorarioVentanillaReadDto</code> <strong>contiene</strong> <code>HorarioSimpleReadDto</code> y <code>VentanillaSimpleReadDto</code></li>
-<li><code>VentanillaReadDto</code> <strong>contiene</strong> <code>VendedorReadDto</code></li>
+<h2 id="-tipos-de-relaciones" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="193">🔗 Tipos de Relaciones</h2>
+<h3 id="relaciones-de-composición-parte-todo" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="195"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="195">Relaciones de Composición</strong> (Parte-Todo)</h3>
+<ul sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="196">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="196"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="196">CitaReadDto</code> <strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="196">contiene</strong> <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="196">ClienteReadDto</code> y <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="196">HorarioVentanillaReadDto</code></li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="197"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="197">HorarioVentanillaReadDto</code> <strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="197">contiene</strong> <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="197">HorarioSimpleReadDto</code> y <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="197">VentanillaSimpleReadDto</code></li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="198"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="198">VentanillaReadDto</code> <strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="198">contiene</strong> <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="198">VendedorReadDto</code></li>
 </ul>
-<h3 id="relaciones-de-agregación-colecciones"><strong>Relaciones de Agregación</strong> (Colecciones)</h3>
-<ul>
-<li><code>HorarioVentanillaReadDto</code> <strong>tiene lista de</strong> <code>CitaReadDto</code></li>
-<li><code>VentanillaReadDto</code> <strong>tiene lista de</strong> <code>HorarioVentanillaReadDto</code></li>
+<h3 id="relaciones-de-agregación-colecciones" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="200"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="200">Relaciones de Agregación</strong> (Colecciones)</h3>
+<ul sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="201">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="201"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="201">HorarioVentanillaReadDto</code> <strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="201">tiene lista de</strong> <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="201">CitaReadDto</code></li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="202"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="202">VentanillaReadDto</code> <strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="202">tiene lista de</strong> <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="202">HorarioVentanillaReadDto</code></li>
 </ul>
-<h3 id="relaciones-de-transformación-create--read"><strong>Relaciones de Transformación</strong> (Create → Read)</h3>
-<ul>
-<li><code>CitaCompletaCreateDto</code> → <code>ClienteCreateDto</code> → <code>ClienteReadDto</code></li>
-<li><code>CitaCompletaCreateDto</code> → <code>CitaCreateDto</code> → <code>CitaReadDto</code></li>
-<li><code>HorarioVentanillaCreateDto</code> → <code>HorarioVentanillaReadDto</code></li>
+<h3 id="relaciones-de-transformación-create--read" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="204"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="204">Relaciones de Transformación</strong> (Create → Read)</h3>
+<ul sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="205">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="205"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="205">CitaCompletaCreateDto</code> → <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="205">ClienteCreateDto</code> → <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="205">ClienteReadDto</code></li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="206"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="206">CitaCompletaCreateDto</code> → <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="206">CitaCreateDto</code> → <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="206">CitaReadDto</code></li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="207"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="207">HorarioVentanillaCreateDto</code> → <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="207">HorarioVentanillaReadDto</code></li>
 </ul>
-<h2 id="-matriz-de-dependencias">📊 Matriz de Dependencias</h2>
-<table>
+<h2 id="-matriz-de-dependencias" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="209">📊 Matriz de Dependencias</h2>
+<table sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="211">
 <thead>
-<tr>
-<th>DTO</th>
-<th>Depende de</th>
-<th>Usado por</th>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="211">
+<th sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="211">DTO</th>
+<th sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="211">Depende de</th>
+<th sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="211">Usado por</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>CitaCompletaCreateDto</code></td>
-<td>-</td>
-<td><code>CitaCompletaService</code></td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="213">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="213"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="213">CitaCompletaCreateDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="213">-</td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="213"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="213">CitaCompletaService</code></td>
 </tr>
-<tr>
-<td><code>CitaCreateDto</code></td>
-<td>-</td>
-<td><code>CitaCompletaService</code></td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="214">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="214"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="214">CitaCreateDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="214">-</td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="214"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="214">CitaCompletaService</code></td>
 </tr>
-<tr>
-<td><code>CitaReadDto</code></td>
-<td><code>ClienteReadDto</code>, <code>HorarioVentanillaReadDto</code></td>
-<td>Respuestas API</td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215">CitaReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215">ClienteReadDto</code>, <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215">HorarioVentanillaReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="215">Respuestas API</td>
 </tr>
-<tr>
-<td><code>ClienteCreateDto</code></td>
-<td>-</td>
-<td><code>CitaCompletaService</code></td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="216">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="216"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="216">ClienteCreateDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="216">-</td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="216"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="216">CitaCompletaService</code></td>
 </tr>
-<tr>
-<td><code>ClienteReadDto</code></td>
-<td>-</td>
-<td><code>CitaReadDto</code></td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="217">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="217"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="217">ClienteReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="217">-</td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="217"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="217">CitaReadDto</code></td>
 </tr>
-<tr>
-<td><code>HorarioVentanillaReadDto</code></td>
-<td><code>HorarioSimpleReadDto</code>, <code>VentanillaSimpleReadDto</code>, <code>CitaReadDto</code></td>
-<td><code>CitaReadDto</code></td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218">HorarioVentanillaReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218">HorarioSimpleReadDto</code>, <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218">VentanillaSimpleReadDto</code>, <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218">CitaReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="218">CitaReadDto</code></td>
 </tr>
-<tr>
-<td><code>VentanillaReadDto</code></td>
-<td><code>VendedorReadDto</code>, <code>HorarioVentanillaReadDto</code></td>
-<td>-</td>
+<tr sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219">
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219">VentanillaReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219">VendedorReadDto</code>, <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219">HorarioVentanillaReadDto</code></td>
+<td sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="219">-</td>
 </tr>
 </tbody>
 </table>
-<h2 id="-patrones-de-diseño-identificados">🎯 Patrones de Diseño Identificados</h2>
-<h3 id="command-query-separation"><strong>Command-Query Separation</strong></h3>
-<ul>
-<li><strong>Create DTOs</strong>: Para comandos (CitaCompletaCreateDto, ClienteCreateDto)</li>
-<li><strong>Read DTOs</strong>: Para consultas (CitaReadDto, ClienteReadDto)</li>
+<h2 id="-patrones-de-diseño-identificados" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="221">🎯 Patrones de Diseño Identificados</h2>
+<h3 id="command-query-separation" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="223"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="223">Command-Query Separation</strong></h3>
+<ul sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="224">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="224"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="224">Create DTOs</strong>: Para comandos (CitaCompletaCreateDto, ClienteCreateDto)</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="225"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="225">Read DTOs</strong>: Para consultas (CitaReadDto, ClienteReadDto)</li>
 </ul>
-<h3 id="composite-pattern"><strong>Composite Pattern</strong></h3>
-<ul>
-<li><code>CitaReadDto</code> actúa como composite conteniendo otros DTOs</li>
-<li><code>HorarioVentanillaReadDto</code> también es composite</li>
+<h3 id="composite-pattern" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="227"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="227">Composite Pattern</strong></h3>
+<ul sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="228">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="228"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="228">CitaReadDto</code> actúa como composite conteniendo otros DTOs</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="229"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="229">HorarioVentanillaReadDto</code> también es composite</li>
 </ul>
-<h3 id="factory-pattern"><strong>Factory Pattern</strong></h3>
-<ul>
-<li><code>CitaCompletaCreateDto</code> actúa como factory para crear múltiples entidades</li>
+<h3 id="factory-pattern" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="231"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="231">Factory Pattern</strong></h3>
+<ul sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="232">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="232"><code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="232">CitaCompletaCreateDto</code> actúa como factory para crear múltiples entidades</li>
 </ul>
-<h2 id="-flujo-de-datos-en-el-sistema">🔄 Flujo de Datos en el Sistema</h2>
-<ol>
-<li><strong>Entrada</strong>: <code>CitaCompletaCreateDto</code> (desde formulario web)</li>
-<li><strong>Procesamiento</strong>: Se descompone en <code>ClienteCreateDto</code> y <code>CitaCreateDto</code></li>
-<li><strong>Persistencia</strong>: Se crean entidades en base de datos</li>
-<li><strong>Salida</strong>: <code>CitaReadDto</code> con navegaciones completas</li>
-<li><strong>Presentación</strong>: JSON serializado al frontend</li>
+<h2 id="-flujo-de-datos-en-el-sistema" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="234">🔄 Flujo de Datos en el Sistema</h2>
+<ol sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="236">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="236"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="236">Entrada</strong>: <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="236">CitaCompletaCreateDto</code> (desde formulario web)</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="237"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="237">Procesamiento</strong>: Se descompone en <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="237">ClienteCreateDto</code> y <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="237">CitaCreateDto</code></li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="238"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="238">Persistencia</strong>: Se crean entidades en base de datos</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="239"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="239">Salida</strong>: <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="239">CitaReadDto</code> con navegaciones completas</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="240"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="240">Presentación</strong>: JSON serializado al frontend</li>
 </ol>
-<h2 id="-consideraciones-de-desarrollo">💡 Consideraciones de Desarrollo</h2>
-<h3 id="para-agregar-nuevos-dtos"><strong>Para Agregar Nuevos DTOs:</strong></h3>
-<ol>
-<li>Seguir el patrón <code>[Entidad][Acción]Dto</code> (ej: <code>ClienteUpdateDto</code>)</li>
-<li>Definir relaciones de navegación si es Read DTO</li>
-<li>Agregar validaciones si es Create/Update DTO</li>
-<li>Actualizar mappings en AutoMapper</li>
-<li>Actualizar este diagrama</li>
+<h2 id="-consideraciones-de-desarrollo" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="242">💡 Consideraciones de Desarrollo</h2>
+<h3 id="para-agregar-nuevos-dtos" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="244"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="244">Para Agregar Nuevos DTOs:</strong></h3>
+<ol sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="245">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="245">Seguir el patrón <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="245">[Entidad][Acción]Dto</code> (ej: <code sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="245">ClienteUpdateDto</code>)</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="246">Definir relaciones de navegación si es Read DTO</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="247">Agregar validaciones si es Create/Update DTO</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="248">Actualizar mappings en AutoMapper</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="249">Actualizar este diagrama</li>
 </ol>
-<h3 id="para-modificar-relaciones"><strong>Para Modificar Relaciones:</strong></h3>
-<ol>
-<li>Verificar impacto en DTOs dependientes</li>
-<li>Actualizar documentación XML</li>
-<li>Regenerar documentación API</li>
+<h3 id="para-modificar-relaciones" sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="251"><strong sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="251">Para Modificar Relaciones:</strong></h3>
+<ol sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="252">
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="252">Verificar impacto en DTOs dependientes</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="253">Actualizar documentación XML</li>
+<li sourcefile="articles/architecture/dto-relationships.md" sourcestartlinenumber="254">Regenerar documentación API</li>
 </ol>
 
 </article>

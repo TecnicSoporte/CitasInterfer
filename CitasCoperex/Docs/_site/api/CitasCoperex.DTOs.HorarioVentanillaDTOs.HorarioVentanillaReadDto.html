@@ -97,7 +97,7 @@ Class HorarioVentanillaReadDto  <a class="header-action link-secondary" title="V
   <dl><dt>Assembly</dt><dd>CitasCoperex.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>DTO para leer información completa de asignaciones horario-ventanilla con todas sus navegaciones.
+  <div class="markdown summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">DTO para leer información completa de asignaciones horario-ventanilla con todas sus navegaciones.
 Se utiliza para mostrar la relación completa entre horarios, ventanillas y las citas asociadas.</p>
 </div>
   <div class="markdown conceptual"></div>
@@ -149,52 +149,52 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h2 id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>Este DTO se utiliza para:</p>
-<ul>
-<li>Mostrar asignaciones completas de horarios y ventanillas con información contextual</li>
-<li>Consultar todas las citas asociadas a una combinación horario-ventanilla específica</li>
-<li>Proporcionar información detallada para administración y monitoreo del sistema</li>
-<li>Facilitar análisis de utilización de recursos y capacidad</li>
+  <div class="markdown level0 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Este DTO se utiliza para:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="2">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="2">Mostrar asignaciones completas de horarios y ventanillas con información contextual</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Consultar todas las citas asociadas a una combinación horario-ventanilla específica</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Proporcionar información detallada para administración y monitoreo del sistema</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Facilitar análisis de utilización de recursos y capacidad</li>
 </ul>
-<p>Navegaciones incluidas:</p>
-<ul>
-<li>Horario: Información básica del horario (fecha, hora inicio, hora fin) vía HorarioSimpleReadDto</li>
-<li>Ventanilla: Información básica de la ventanilla vía VentanillaSimpleReadDto</li>
-<li>Citas: Lista completa de todas las citas asignadas a esta combinación horario-ventanilla</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Navegaciones incluidas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="8">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="8">Horario: Información básica del horario (fecha, hora inicio, hora fin) vía HorarioSimpleReadDto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Ventanilla: Información básica de la ventanilla vía VentanillaSimpleReadDto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Citas: Lista completa de todas las citas asignadas a esta combinación horario-ventanilla</li>
 </ul>
-<p>Configuración en AutoMapper:</p>
-<ul>
-<li>Se mapea desde la entidad HorarioVentanilla</li>
-<li>Incluye navegaciones: IdHorarioNavigation → Horario, IdVentanillaNavigation → Ventanilla</li>
-<li>Las citas se cargan automáticamente si están configuradas las navegaciones inversas</li>
-<li>Optimizada para consultas que requieren información completa del contexto</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Configuración en AutoMapper:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Se mapea desde la entidad HorarioVentanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="14">Incluye navegaciones: IdHorarioNavigation → Horario, IdVentanillaNavigation → Ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Las citas se cargan automáticamente si están configuradas las navegaciones inversas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Optimizada para consultas que requieren información completa del contexto</li>
 </ul>
-<p>Casos de uso principales:</p>
-<ul>
-<li>Administración: Visualizar asignaciones completas con contexto</li>
-<li>Monitoreo: Analizar utilización de horarios y ventanillas específicas</li>
-<li>Reportes: Generar informes de capacidad y ocupación</li>
-<li>Auditoría: Rastrear historial de asignaciones y su utilización</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Casos de uso principales:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">Administración: Visualizar asignaciones completas con contexto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="20">Monitoreo: Analizar utilización de horarios y ventanillas específicas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">Reportes: Generar informes de capacidad y ocupación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">Auditoría: Rastrear historial de asignaciones y su utilización</li>
 </ul>
-<p>Diferencias con otros DTOs:</p>
-<ul>
-<li>HorarioVentanillaCreateDto: Para crear nuevas asignaciones</li>
-<li>HorarioVentanillaSimpleReadDto: Solo información básica sin navegaciones</li>
-<li>HorarioVentanillaReadDto: Información completa con todas las relaciones</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="24">Diferencias con otros DTOs:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="25">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="25">HorarioVentanillaCreateDto: Para crear nuevas asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="26">HorarioVentanillaSimpleReadDto: Solo información básica sin navegaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="27">HorarioVentanillaReadDto: Información completa con todas las relaciones</li>
 </ul>
-<p>Optimizaciones de rendimiento:</p>
-<ul>
-<li>Usar eager loading para cargar navegaciones eficientemente</li>
-<li>Considerar paginación para listas grandes de citas</li>
-<li>Filtrar por Estado activo cuando solo se necesiten asignaciones vigentes</li>
-<li>Usar projection cuando no se necesiten todas las propiedades de navegación</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="29">Optimizaciones de rendimiento:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="30">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="30">Usar eager loading para cargar navegaciones eficientemente</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="31">Considerar paginación para listas grandes de citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="32">Filtrar por Estado activo cuando solo se necesiten asignaciones vigentes</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="33">Usar projection cuando no se necesiten todas las propiedades de navegación</li>
 </ul>
-<p>Relación con el sistema de citas:</p>
-<ul>
-<li>Cada cita referencia una instancia de HorarioVentanilla específica</li>
-<li>La lista de Citas muestra todas las citas programadas para esta combinación</li>
-<li>Permite análisis de carga y distribución de citas por recurso</li>
-<li>Facilita identificación de patrones de uso y optimización de recursos</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="35">Relación con el sistema de citas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="36">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="36">Cada cita referencia una instancia de HorarioVentanilla específica</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="37">La lista de Citas muestra todas las citas programadas para esta combinación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="38">Permite análisis de carga y distribución de citas por recurso</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="39">Facilita identificación de patrones de uso y optimización de recursos</li>
 </ul>
 </div>
 
@@ -210,7 +210,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L301"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Lista de todas las citas asociadas a esta combinación horario-ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Lista de todas las citas asociadas a esta combinación horario-ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -225,7 +225,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="CitasCoperex.DTOs.CitaDTOs.CitaReadDto.html">CitaReadDto</a>&gt;</dt>
-    <dd><p>Colección de citas completas que están programadas para esta asignación</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Colección de citas completas que están programadas para esta asignación</p>
 </dd>
   </dl>
 
@@ -233,41 +233,41 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Citas_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Esta colección muestra todas las citas que utilizan esta asignación específica.</p>
-<p>Contenido de la lista:</p>
-<ul>
-<li>Cada CitaReadDto incluye información completa de la cita</li>
-<li>Datos del cliente, estado de la cita, fechas y observaciones</li>
-<li>Navegaciones hacia cliente, horario-ventanilla completos</li>
-<li>Historial completo de citas para esta combinación específica</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Esta colección muestra todas las citas que utilizan esta asignación específica.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Contenido de la lista:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Cada CitaReadDto incluye información completa de la cita</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Datos del cliente, estado de la cita, fechas y observaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">Navegaciones hacia cliente, horario-ventanilla completos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Historial completo de citas para esta combinación específica</li>
 </ul>
-<p>Usos analíticos y operativos:</p>
-<ul>
-<li>Calcular utilización real de cada asignación horario-ventanilla</li>
-<li>Identificar patrones de demanda por horario y ventanilla</li>
-<li>Generar reportes de eficiencia y ocupación</li>
-<li>Facilitar análisis de balanceamiento de carga</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Usos analíticos y operativos:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Calcular utilización real de cada asignación horario-ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Identificar patrones de demanda por horario y ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Generar reportes de eficiencia y ocupación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Facilitar análisis de balanceamiento de carga</li>
 </ul>
-<p>Consideraciones de rendimiento:</p>
-<ul>
-<li>Lista puede ser extensa para asignaciones muy utilizadas</li>
-<li>Considerar paginación o filtrado para mejorar rendimiento</li>
-<li>Usar lazy loading cuando no se necesite información de citas</li>
-<li>Optimizar consultas con proyección cuando solo se necesiten estadísticas</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Consideraciones de rendimiento:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Lista puede ser extensa para asignaciones muy utilizadas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Considerar paginación o filtrado para mejorar rendimiento</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Usar lazy loading cuando no se necesite información de citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">Optimizar consultas con proyección cuando solo se necesiten estadísticas</li>
 </ul>
-<p>Inicialización y configuración:</p>
-<ul>
-<li>Se inicializa como lista vacía por defecto</li>
-<li>Se puebla automáticamente con navegación inversa si está configurada</li>
-<li>Incluye tanto citas activas como históricas según configuración</li>
-<li>Ordenamiento típico por fecha de creación o fecha de cita</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">Inicialización y configuración:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">Se inicializa como lista vacía por defecto</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="23">Se puebla automáticamente con navegación inversa si está configurada</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="24">Incluye tanto citas activas como históricas según configuración</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="25">Ordenamiento típico por fecha de creación o fecha de cita</li>
 </ul>
-<p>Valor para administración:</p>
-<ul>
-<li>Visibilidad completa de utilización de recursos</li>
-<li>Base para decisiones de optimización de horarios y ventanillas</li>
-<li>Facilita identificación de cuellos de botella</li>
-<li>Soporte para planificación de capacidad futura</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="27">Valor para administración:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="28">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="28">Visibilidad completa de utilización de recursos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="29">Base para decisiones de optimización de horarios y ventanillas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="30">Facilita identificación de cuellos de botella</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="31">Soporte para planificación de capacidad futura</li>
 </ul>
 </div>
 
@@ -281,7 +281,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L162"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Estado actual de la asignación horario-ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Estado actual de la asignación horario-ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -296,7 +296,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
-    <dd><p>true si está activa, false si está inactiva, null para estados indefinidos</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">true si está activa, false si está inactiva, null para estados indefinidos</p>
 </dd>
   </dl>
 
@@ -304,33 +304,33 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Estado_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo controla la disponibilidad operativa de la asignación.</p>
-<p>Estados operativos:</p>
-<ul>
-<li>true (Activo): La asignación está operativa y puede recibir nuevas citas</li>
-<li>false (Inactivo): Asignación deshabilitada temporalmente por mantenimiento u otras razones</li>
-<li>null: Estado indefinido o en transición (poco común en operación normal)</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Este campo controla la disponibilidad operativa de la asignación.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Estados operativos:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">true (Activo): La asignación está operativa y puede recibir nuevas citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">false (Inactivo): Asignación deshabilitada temporalmente por mantenimiento u otras razones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">null: Estado indefinido o en transición (poco común en operación normal)</li>
 </ul>
-<p>Impacto en disponibilidad:</p>
-<ul>
-<li>Solo asignaciones con Estado = true se consideran en cálculos de disponibilidad</li>
-<li>DisponibilidadHorarioService filtra por Estado activo al calcular ventanillas libres</li>
-<li>CitaCompletaService valida estado antes de usar asignaciones existentes</li>
-<li>Cambios de estado afectan inmediatamente la capacidad calculada del sistema</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="8">Impacto en disponibilidad:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Solo asignaciones con Estado = true se consideran en cálculos de disponibilidad</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">DisponibilidadHorarioService filtra por Estado activo al calcular ventanillas libres</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">CitaCompletaService valida estado antes de usar asignaciones existentes</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Cambios de estado afectan inmediatamente la capacidad calculada del sistema</li>
 </ul>
-<p>Casos de uso para control de estado:</p>
-<ul>
-<li>Mantenimiento: Deshabilitar ventanillas específicas sin eliminar configuración</li>
-<li>Gestión de recursos: Ajustar capacidad dinámicamente según disponibilidad de personal</li>
-<li>Operaciones especiales: Reservar combinaciones para eventos o situaciones especiales</li>
-<li>Auditoría: Mantener historial de asignaciones sin afectar operación actual</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="14">Casos de uso para control de estado:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Mantenimiento: Deshabilitar ventanillas específicas sin eliminar configuración</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Gestión de recursos: Ajustar capacidad dinámicamente según disponibilidad de personal</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Operaciones especiales: Reservar combinaciones para eventos o situaciones especiales</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Auditoría: Mantener historial de asignaciones sin afectar operación actual</li>
 </ul>
-<p>Consideraciones administrativas:</p>
-<ul>
-<li>Estado false preserva historial pero impide nuevas asignaciones</li>
-<li>Cambios de estado requieren coordinación con personal operativo</li>
-<li>Estados temporales permiten flexibilidad operativa sin reestructuración</li>
-<li>Facilita gestión granular de excepciones y situaciones especiales</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="20">Consideraciones administrativas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">Estado false preserva historial pero impide nuevas asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">Cambios de estado requieren coordinación con personal operativo</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="23">Estados temporales permiten flexibilidad operativa sin reestructuración</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="24">Facilita gestión granular de excepciones y situaciones especiales</li>
 </ul>
 </div>
 
@@ -344,7 +344,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L195"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Fecha y hora cuando se creó esta asignación en el sistema.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Fecha y hora cuando se creó esta asignación en el sistema.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -359,7 +359,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
-    <dd><p>Timestamp de creación de la asignación, o null si no se registró</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Timestamp de creación de la asignación, o null si no se registró</p>
 </dd>
   </dl>
 
@@ -367,34 +367,34 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_FechaAsignacion_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Campo de auditoría que registra cuándo se estableció la asignación.</p>
-<p>Propósitos de auditoría:</p>
-<ul>
-<li>Rastrear cuándo se configuraron asignaciones específicas</li>
-<li>Análisis temporal de crecimiento y configuración del sistema</li>
-<li>Historial de cambios en la estructura de horarios y ventanillas</li>
-<li>Base para reportes de evolución del sistema</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Campo de auditoría que registra cuándo se estableció la asignación.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Propósitos de auditoría:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Rastrear cuándo se configuraron asignaciones específicas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Análisis temporal de crecimiento y configuración del sistema</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">Historial de cambios en la estructura de horarios y ventanillas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Base para reportes de evolución del sistema</li>
 </ul>
-<p>Configuración automática:</p>
-<ul>
-<li>Se establece como DateTime.Now al crear nuevas asignaciones vía AutoMapper</li>
-<li>Inmutable después de la creación inicial</li>
-<li>Puede ser null en asignaciones migradas o importadas sin timestamp</li>
-<li>Usado para ordenamiento cronológico de asignaciones</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Configuración automática:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Se establece como DateTime.Now al crear nuevas asignaciones vía AutoMapper</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Inmutable después de la creación inicial</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Puede ser null en asignaciones migradas o importadas sin timestamp</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Usado para ordenamiento cronológico de asignaciones</li>
 </ul>
-<p>Usos analíticos:</p>
-<ul>
-<li>Identificar períodos de configuración intensa</li>
-<li>Correlacionar asignaciones con eventos del sistema</li>
-<li>Análisis de patrones temporales en configuración de recursos</li>
-<li>Soporte para investigación de problemas históricos</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Usos analíticos:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Identificar períodos de configuración intensa</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Correlacionar asignaciones con eventos del sistema</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Análisis de patrones temporales en configuración de recursos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">Soporte para investigación de problemas históricos</li>
 </ul>
-<p>Consideraciones operativas:</p>
-<ul>
-<li>No afecta la funcionalidad operativa de la asignación</li>
-<li>Información valiosa para administración y mantenimiento</li>
-<li>Facilita trazabilidad de cambios en configuración</li>
-<li>Soporte para auditorías y compliance organizacional</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">Consideraciones operativas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">No afecta la funcionalidad operativa de la asignación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="23">Información valiosa para administración y mantenimiento</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="24">Facilita trazabilidad de cambios en configuración</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="25">Soporte para auditorías y compliance organizacional</li>
 </ul>
 </div>
 
@@ -408,7 +408,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L229"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Información básica del horario asociado a esta asignación.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Información básica del horario asociado a esta asignación.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -423,7 +423,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="CitasCoperex.DTOs.HorarioDTOs.HorarioSimpleReadDto.html">HorarioSimpleReadDto</a></dt>
-    <dd><p>Datos del horario incluyendo fecha, hora inicio y hora fin, o null si no está cargado</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Datos del horario incluyendo fecha, hora inicio y hora fin, o null si no está cargado</p>
 </dd>
   </dl>
 
@@ -431,33 +431,33 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Horario_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Esta navegación proporciona contexto temporal de la asignación.</p>
-<p>Información incluida via HorarioSimpleReadDto:</p>
-<ul>
-<li>Id: Identificador único del horario</li>
-<li>Fecha: Día específico del horario (DateOnly)</li>
-<li>HoraInicio: Hora de inicio del bloque (TimeOnly)</li>
-<li>HoraFin: Hora de finalización del bloque (TimeOnly)</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Esta navegación proporciona contexto temporal de la asignación.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Información incluida via HorarioSimpleReadDto:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Id: Identificador único del horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Fecha: Día específico del horario (DateOnly)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">HoraInicio: Hora de inicio del bloque (TimeOnly)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">HoraFin: Hora de finalización del bloque (TimeOnly)</li>
 </ul>
-<p>Ventajas de la navegación simple:</p>
-<ul>
-<li>Información temporal suficiente sin sobrecarga de datos</li>
-<li>Optimizada para rendimiento al evitar navegaciones complejas</li>
-<li>Facilita presentación de datos en interfaces de usuario</li>
-<li>Proporciona contexto completo para identificación temporal</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Ventajas de la navegación simple:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Información temporal suficiente sin sobrecarga de datos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Optimizada para rendimiento al evitar navegaciones complejas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Facilita presentación de datos en interfaces de usuario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Proporciona contexto completo para identificación temporal</li>
 </ul>
-<p>Uso en presentación:</p>
-<ul>
-<li>Mostrar fecha y horarios en listados administrativos</li>
-<li>Facilitar identificación temporal de asignaciones</li>
-<li>Proporcionar contexto para análisis de utilización</li>
-<li>Base para agrupación y filtrado por criterios temporales</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Uso en presentación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Mostrar fecha y horarios en listados administrativos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Facilitar identificación temporal de asignaciones</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Proporcionar contexto para análisis de utilización</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">Base para agrupación y filtrado por criterios temporales</li>
 </ul>
-<p>Configuración en AutoMapper:</p>
-<ul>
-<li>Se mapea desde IdHorarioNavigation de la entidad HorarioVentanilla</li>
-<li>Carga automática con eager loading cuando se especifica</li>
-<li>Puede ser null si no se incluye en la consulta o si el horario fue eliminado</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">Configuración en AutoMapper:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">Se mapea desde IdHorarioNavigation de la entidad HorarioVentanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="23">Carga automática con eager loading cuando se especifica</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="24">Puede ser null si no se incluye en la consulta o si el horario fue eliminado</li>
 </ul>
 </div>
 
@@ -471,7 +471,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L77"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador único de la asignación horario-ventanilla.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Identificador único de la asignación horario-ventanilla.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -486,7 +486,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>ID auto-generado por la base de datos al crear la asignación</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">ID auto-generado por la base de datos al crear la asignación</p>
 </dd>
   </dl>
 
@@ -494,26 +494,26 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Id_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este ID se utiliza como:</p>
-<ul>
-<li>Clave primaria única para identificar la asignación específica</li>
-<li>Foreign key en la tabla Citas para referenciar la combinación horario-ventanilla</li>
-<li>Identificador para operaciones CRUD sobre asignaciones específicas</li>
-<li>Clave para auditoría y trazabilidad de cambios en asignaciones</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Este ID se utiliza como:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="2">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="2">Clave primaria única para identificar la asignación específica</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Foreign key en la tabla Citas para referenciar la combinación horario-ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Identificador para operaciones CRUD sobre asignaciones específicas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Clave para auditoría y trazabilidad de cambios en asignaciones</li>
 </ul>
-<p>Características técnicas:</p>
-<ul>
-<li>Auto-generado por la base de datos (Identity)</li>
-<li>Único e inmutable después de la creación</li>
-<li>Usado como IdHorarioVentanilla en CitaReadDto para establecer la relación</li>
-<li>Facilita consultas específicas sobre asignaciones individuales</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Características técnicas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="8">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="8">Auto-generado por la base de datos (Identity)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Único e inmutable después de la creación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Usado como IdHorarioVentanilla en CitaReadDto para establecer la relación</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Facilita consultas específicas sobre asignaciones individuales</li>
 </ul>
-<p>Uso en relaciones:</p>
-<ul>
-<li>Las citas referencian este ID para indicar dónde y cuándo ocurrirán</li>
-<li>Permite navegación inversa desde citas hacia información de horario y ventanilla</li>
-<li>Base para consultas de utilización y análisis de capacidad</li>
-<li>Clave para operaciones de mantenimiento y actualización de asignaciones</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Uso en relaciones:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="14">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="14">Las citas referencian este ID para indicar dónde y cuándo ocurrirán</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Permite navegación inversa desde citas hacia información de horario y ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Base para consultas de utilización y análisis de capacidad</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Clave para operaciones de mantenimiento y actualización de asignaciones</li>
 </ul>
 </div>
 
@@ -527,7 +527,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L103"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador del horario asociado a esta asignación.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Identificador del horario asociado a esta asignación.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -542,7 +542,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>ID del horario que forma parte de la relación</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">ID del horario que forma parte de la relación</p>
 </dd>
   </dl>
 
@@ -550,26 +550,26 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdHorario_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo mantiene la referencia directa al horario específico.</p>
-<p>Propósitos de la referencia:</p>
-<ul>
-<li>Establecer la relación con la entidad Horario</li>
-<li>Facilitar consultas y joins cuando se necesite información del horario</li>
-<li>Permitir filtrado de asignaciones por horario específico</li>
-<li>Base para validaciones de integridad referencial</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Este campo mantiene la referencia directa al horario específico.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Propósitos de la referencia:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Establecer la relación con la entidad Horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Facilitar consultas y joins cuando se necesite información del horario</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">Permitir filtrado de asignaciones por horario específico</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Base para validaciones de integridad referencial</li>
 </ul>
-<p>Uso en consultas:</p>
-<ul>
-<li>Filtrar asignaciones por fecha específica usando horarios</li>
-<li>Agrupar asignaciones por horario para análisis de capacidad</li>
-<li>Validar consistencia entre navegación y foreign key</li>
-<li>Optimizar consultas que solo necesitan el ID sin cargar navegación completa</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Uso en consultas:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Filtrar asignaciones por fecha específica usando horarios</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Agrupar asignaciones por horario para análisis de capacidad</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Validar consistencia entre navegación y foreign key</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Optimizar consultas que solo necesitan el ID sin cargar navegación completa</li>
 </ul>
-<p>Relación con navegación:</p>
-<ul>
-<li>Corresponde al ID de la navegación Horario (HorarioSimpleReadDto)</li>
-<li>Permite acceso directo al ID cuando la navegación no está cargada</li>
-<li>Usado para verificar coherencia de datos en validaciones</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Relación con navegación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Corresponde al ID de la navegación Horario (HorarioSimpleReadDto)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Permite acceso directo al ID cuando la navegación no está cargada</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Usado para verificar coherencia de datos en validaciones</li>
 </ul>
 </div>
 
@@ -583,7 +583,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L130"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificador de la ventanilla asociada a esta asignación.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Identificador de la ventanilla asociada a esta asignación.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -598,7 +598,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>ID de la ventanilla que forma parte de la relación</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">ID de la ventanilla que forma parte de la relación</p>
 </dd>
   </dl>
 
@@ -606,27 +606,27 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_IdVentanilla_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Este campo mantiene la referencia directa a la ventanilla específica.</p>
-<p>Propósitos de identificación:</p>
-<ul>
-<li>Establecer la relación con la entidad Ventanilla</li>
-<li>Facilitar consultas de asignaciones por ventanilla específica</li>
-<li>Permitir análisis de utilización por ventanilla individual</li>
-<li>Base para balanceamiento de carga entre ventanillas</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Este campo mantiene la referencia directa a la ventanilla específica.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Propósitos de identificación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Establecer la relación con la entidad Ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Facilitar consultas de asignaciones por ventanilla específica</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">Permitir análisis de utilización por ventanilla individual</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Base para balanceamiento de carga entre ventanillas</li>
 </ul>
-<p>Uso en análisis:</p>
-<ul>
-<li>Calcular utilización promedio por ventanilla</li>
-<li>Identificar ventanillas con mayor o menor demanda</li>
-<li>Filtrar asignaciones para mantenimiento de ventanillas específicas</li>
-<li>Generar reportes de eficiencia por recurso físico</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Uso en análisis:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Calcular utilización promedio por ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Identificar ventanillas con mayor o menor demanda</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Filtrar asignaciones para mantenimiento de ventanillas específicas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Generar reportes de eficiencia por recurso físico</li>
 </ul>
-<p>Relación con navegación:</p>
-<ul>
-<li>Corresponde al ID de la navegación Ventanilla (VentanillaSimpleReadDto)</li>
-<li>Permite consultas optimizadas cuando solo se necesita el ID</li>
-<li>Usado para validaciones de consistencia de datos</li>
-<li>Facilita operaciones que requieren identificación rápida de ventanilla</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Relación con navegación:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Corresponde al ID de la navegación Ventanilla (VentanillaSimpleReadDto)</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Permite consultas optimizadas cuando solo se necesita el ID</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Usado para validaciones de consistencia de datos</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">Facilita operaciones que requieren identificación rápida de ventanilla</li>
 </ul>
 </div>
 
@@ -640,7 +640,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <a class="header-action link-secondary" title="View source" href="https://github.com/bprogramador/CitasCoperex/blob/master/CitasCoperex/DTOs/HorarioVentanillaDTOs/HorarioVentanillaReadDto.cs/#L262"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Información básica de la ventanilla asociada a esta asignación.</p>
+  <div class="markdown level1 summary"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Información básica de la ventanilla asociada a esta asignación.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -655,7 +655,7 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="CitasCoperex.DTOs.VentanillaDTOs.VentanillaSimpleReadDto.html">VentanillaSimpleReadDto</a></dt>
-    <dd><p>Datos de la ventanilla incluyendo número y vendedor, o null si no está cargado</p>
+    <dd><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Datos de la ventanilla incluyendo número y vendedor, o null si no está cargado</p>
 </dd>
   </dl>
 
@@ -663,34 +663,34 @@ Se utiliza para mostrar la relación completa entre horarios, ventanillas y las 
 
 
   <h4 class="section" id="CitasCoperex_DTOs_HorarioVentanillaDTOs_HorarioVentanillaReadDto_Ventanilla_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Esta navegación proporciona contexto del recurso físico de la asignación.</p>
-<p>Información incluida via VentanillaSimpleReadDto:</p>
-<ul>
-<li>Id: Identificador único de la ventanilla</li>
-<li>Numero: Número identificativo de la ventanilla</li>
-<li>Estado: Estado operativo de la ventanilla</li>
-<li>Información del vendedor asignado (si está incluida)</li>
+  <div class="markdown level1 remarks"><p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="1">Esta navegación proporciona contexto del recurso físico de la asignación.</p>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="3">Información incluida via VentanillaSimpleReadDto:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="4">Id: Identificador único de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="5">Numero: Número identificativo de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="6">Estado: Estado operativo de la ventanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="7">Información del vendedor asignado (si está incluida)</li>
 </ul>
-<p>Ventajas de la navegación simple:</p>
-<ul>
-<li>Información esencial sin complejidad innecesaria</li>
-<li>Optimizada para consultas frecuentes de administración</li>
-<li>Facilita identificación rápida del recurso físico</li>
-<li>Proporciona contexto suficiente para operaciones normales</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="9">Ventajas de la navegación simple:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="10">Información esencial sin complejidad innecesaria</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="11">Optimizada para consultas frecuentes de administración</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="12">Facilita identificación rápida del recurso físico</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="13">Proporciona contexto suficiente para operaciones normales</li>
 </ul>
-<p>Uso en operaciones:</p>
-<ul>
-<li>Identificar dónde físicamente ocurrirán las citas</li>
-<li>Mostrar información del vendedor responsable</li>
-<li>Facilitar coordinación de recursos y personal</li>
-<li>Base para análisis de eficiencia por ventanilla</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="15">Uso en operaciones:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="16">Identificar dónde físicamente ocurrirán las citas</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="17">Mostrar información del vendedor responsable</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="18">Facilitar coordinación de recursos y personal</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="19">Base para análisis de eficiencia por ventanilla</li>
 </ul>
-<p>Configuración en AutoMapper:</p>
-<ul>
-<li>Se mapea desde IdVentanillaNavigation de la entidad HorarioVentanilla</li>
-<li>Incluye información del vendedor si está configurada la navegación anidada</li>
-<li>Puede ser null si no se carga o si la ventanilla fue desactivada</li>
-<li>Optimizada para casos de uso administrativos comunes</li>
+<p sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="21">Configuración en AutoMapper:</p>
+<ul sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="22">Se mapea desde IdVentanillaNavigation de la entidad HorarioVentanilla</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="23">Incluye información del vendedor si está configurada la navegación anidada</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="24">Puede ser null si no se carga o si la ventanilla fue desactivada</li>
+<li sourcefile="api/CitasCoperex.DTOs.HorarioVentanillaDTOs.HorarioVentanillaReadDto.yml" sourcestartlinenumber="25">Optimizada para casos de uso administrativos comunes</li>
 </ul>
 </div>
 
