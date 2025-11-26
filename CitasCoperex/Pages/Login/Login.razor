@@ -1,0 +1,348 @@
+﻿@page "/login"
+@using CitasCoperex.Services.LoginServices
+@using Microsoft.AspNetCore.Components.Authorization
+@using CitasCoperex.Models
+@using CitasCoperex.Services.LoginServices
+@using MudBlazor
+@inject ILoginService LoginService
+@inject NavigationManager NavigationManager
+@inject ILogger<Login> logger
+@inject ISnackbar Snackbar
+@inject CustomAuthenticationStateProvider customAuthenticationStateProvider
+@implements IDisposable
+
+<PageTitle>Carnets de Feria - Iniciar Sesión</PageTitle>
+
+<div class="login-page-container">
+	<div class="login-form-container">
+		<div class="login-background">
+			<div class="content-wrapper">
+				<div class="welcome-side">
+					<div class="logo-container">
+						<img src="images/LogoInterfer.png" alt="Parque de la Industria" class="full-logo" />
+					</div>
+				</div>
+				<div class="login-side">
+					<div class="login-form">
+						<h2>Iniciar Sesión</h2>
+
+						@if (!string.IsNullOrEmpty(errorMessage))
+						{
+							<MudAlert Severity="Severity.Error" Class="mb-4">@errorMessage</MudAlert>
+						}
+
+						<EditForm Model="@credencialesUsuario" OnValidSubmit="@HandleLogin">
+							<DataAnnotationsValidator />
+
+							<div class="form-group">
+								<MudTextField Label="Correo Electrónico"
+											  @bind-Value="credencialesUsuario.Email"
+											  For="@(() => credencialesUsuario.Email)"
+											  Required="true"
+											  Variant="Variant.Outlined"
+											  FullWidth="true"
+											  Class="mb-3"
+											  Adornment="Adornment.Start"
+											  AdornmentIcon="@Icons.Material.Filled.Email"
+											  Disabled="@isLoading" />
+							</div>
+
+							<div class="form-group">
+								<MudTextField Label="Contraseña"
+											  @bind-Value="credencialesUsuario.Password"
+											  For="@(() => credencialesUsuario.Password)"
+											  InputType="@(passwordVisible? InputType.Text: InputType.Password)"
+											  Required="true"
+											  Variant="Variant.Outlined"
+											  FullWidth="true"
+											  Adornment="Adornment.End"
+											  AdornmentIcon="@(passwordVisible? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff)"
+											  OnAdornmentClick="@TogglePasswordVisibility"
+											  Disabled="@isLoading" />
+							</div>
+
+							<div class="form-group">
+								<MudButton ButtonType="ButtonType.Submit"
+										   Variant="Variant.Filled"
+										   Color="Color.Primary"
+										   FullWidth="true"
+										   Size="Size.Large"
+										   Class="iniciar-sesion-button">
+									Iniciar Sesión
+								</MudButton>
+							</div>
+						</EditForm>
+						@* 
+                        <div class="forgot-password-link">
+                            <MudLink Href="recuperacion">¿Olvidó su contraseña?</MudLink>
+                        </div> *@
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+
+	.login-page-container {
+		height: 100vh;
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-image: url('images/FondoInterfer.jpg');
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		padding: 1rem;
+	}
+
+	.login-form-container {
+		width: 100%;
+		max-width: 1000px;
+		height: auto;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+		border-radius: 8px;
+		overflow: hidden;
+		background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent white */
+
+	}
+
+	.login-background {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+
+	.content-wrapper {
+		display: flex;
+		flex-direction: row;
+	}
+
+	.welcome-side {
+		flex: 1;
+		padding: 2rem;
+		/* background-color: #f0f4ff; */
+		background-color: rgba(255, 255, 255, 0.95);
+		color: white !important;
+		color: #03346c;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.logo-container {
+		width: 70%;
+		display: flex;
+		justify-content: center;
+		margin-bottom: 2rem;
+	}
+
+	.full-logo {
+		width: 100%;
+		max-width: 550px;
+		height: auto;
+		object-fit: contain;
+	}
+
+	.welcome-side h2 {
+		font-size: 1.4rem;
+		margin-top: 1rem;
+		font-weight: 500;
+		text-align: center;
+	}
+
+	.login-side {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		/* background-color: rgba(255, 255, 255, 0.5); */
+		background-color: rgba(255, 255, 255, 0.95);
+		padding: 2rem;
+	}
+
+	.login-form {
+		width: 100%;
+		max-width: 400px;
+	}
+
+		.login-form h2 {
+			margin-bottom: 1.5rem;
+			font-weight: 500;
+			font-size: 1.6rem;
+			color: #333;
+			text-align: center;
+		}
+
+	.form-group {
+		margin-bottom: 1.5rem;
+	}
+
+	.iniciar-sesion-button {
+		background-color: #a91f23 !important;
+		color: white !important;
+		margin-top: 1rem;
+		margin-bottom: 1.5rem;
+		transition: all 0.3s ease;
+		font-weight: 500;
+		letter-spacing: 0.5px;
+	}
+
+		.iniciar-sesion-button:hover {
+			background-color: #a91f23 !important;
+			transform: translateY(-2px);
+		}
+
+	.forgot-password-link {
+		text-align: center;
+		margin-top: 1rem;
+	}
+
+	@@media (max-width: 768px) {
+		.content-wrapper {
+			flex-direction: column;
+		}
+
+		.welcome-side {
+			order: 1; /* Logo aparece primero */
+			padding: 1.5rem 1rem;
+			min-height: auto;
+		}
+
+		.login-side {
+			order: 2; /* Formulario aparece segundo */
+			padding: 1.5rem 1rem;
+		}
+
+		.full-logo {
+			max-width: 300px;
+		}
+
+		.login-form-container {
+			max-width: 95%;
+			margin: 0.5rem;
+		}
+	}
+
+	@@media (max-width: 480px) {
+		.login-page-container {
+			padding: 0.5rem;
+		}
+
+		.welcome-side {
+			padding: 1rem;
+		}
+
+		.login-side {
+			padding: 1rem;
+		}
+
+		.full-logo {
+			max-width: 250px;
+		}
+
+		.login-form h2 {
+			font-size: 1.4rem;
+			margin-bottom: 1rem;
+		}
+
+		.form-group {
+			margin-bottom: 1rem;
+		}
+	}
+
+</style>
+
+@code {
+    private CredencialesUsuario credencialesUsuario = new();
+    private string errorMessage = string.Empty;
+    private bool passwordVisible;
+    private bool isLoading;
+    private bool isUserAuthenticated;
+
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // ✅ SOLO ejecutar en el primer render
+        if (!firstRender) return;
+
+        try
+        {
+            var authState = await customAuthenticationStateProvider.GetAuthenticationStateAsync();
+            isUserAuthenticated = authState.User.Identity?.IsAuthenticated ?? false;
+
+            if (isUserAuthenticated)
+            {
+                NavigationManager.NavigateTo("/Encuesta", replace: true);
+            }
+
+            StateHasChanged(); // Actualizar UI solo una vez
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error inicializando login component");
+        }
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        passwordVisible = !passwordVisible;
+    }
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            var respuesta = await LoginService.Login(credencialesUsuario);
+
+            if (string.IsNullOrEmpty(respuesta?.Token))
+            {
+                MostrarError(respuesta?.Error ?? "Credenciales incorrectas.");
+                return;
+            }
+
+            await customAuthenticationStateProvider.SetTokenAsync(respuesta.Token);
+
+            // Re-obtener autenticación
+            var authState = await customAuthenticationStateProvider.GetAuthenticationStateAsync();
+            if (authState.User.Identity?.IsAuthenticated ?? false)
+            {
+                var userName = authState.User.FindFirst("nombre")?.Value
+                             ?? authState.User.Identity?.Name
+                             ?? "Usuario";
+
+                Snackbar.Add($"¡Bienvenido, {userName}!", Severity.Success);
+                NavigationManager.NavigateTo("/Encuesta", replace: true);
+                isUserAuthenticated = true;
+            }
+            else
+            {
+                MostrarError("Error de autenticación. Intente nuevamente.");
+                await customAuthenticationStateProvider.LogoutAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error durante inicio de sesión");
+            MostrarError("Ocurrió un error inesperado. Intente nuevamente.");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void MostrarError(string mensaje)
+    {
+        errorMessage = mensaje;
+        Snackbar.Add(errorMessage, Severity.Error);
+    }
+
+    public void Dispose() { }
+}

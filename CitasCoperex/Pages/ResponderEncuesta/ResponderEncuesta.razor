@@ -1,0 +1,881 @@
+﻿@page "/ResponderEncuesta"
+@page "/ResponderEncuesta/{IdEncuesta:int?}"
+@implements IDisposable
+
+@using CitasCoperex.Models
+@using CitasCoperex.Services.EncuestasServices
+@using CitasCoperex.Services.PreguntasServices
+@using CitasCoperex.Services.RespuestaEncuestaServices
+@using CitasCoperex.Services.RespuestaDetalleServices
+@using CitasCoperex.Services.RespuestaMultipleServices
+@using CitasCoperex.Services.GeneroServices
+@using CitasCoperex.Services.MunicipioServices
+@using CitasCoperex.Services.TipoIdentificacionService
+@using CitasCoperex.Services.OpcionRespuestaCondicionService
+@using MudBlazor
+
+@inject IOpcionRespuestaCondicionService condicionService
+@inject IEncuestaServices encuestaServices
+@inject IPreguntasServices preguntaServices
+@inject IRespuestaEncuestaServices respuestaEncuestaServices
+@inject IRespuestaDetalleServices respuestaDetalleServices
+@inject IRespuestaMultipleServices respuestaMultipleServices
+@inject IGeneroServices generoServices
+@inject IMunicipioServices municipioServices
+@inject ITipoIdentificacionServices tipoIdentificacionServices
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+
+    @if (!encuestaSeleccionada)
+    {
+        <!-- Selector de Encuesta -->
+        <MudPaper Elevation="3" Class="pa-4">
+            <MudText Typo="Typo.h4" Class="mb-4 text-center">Seleccione una Encuesta</MudText>
+
+            @if (isLoading)
+            {
+                <div class="text-center">
+                    <MudProgressCircular Indeterminate="true" />
+                    <MudText>Cargando encuestas...</MudText>
+                </div>
+            }
+            else if (!encuestasActivas.Any())
+            {
+                <MudAlert Severity="Severity.Info">
+                    No hay encuestas activas en este momento.
+                </MudAlert>
+            }
+            else
+            {
+                <MudGrid>
+                    @foreach (var enc in encuestasActivas)
+                    {
+                        <MudItem xs="12" md="6">
+                            <MudCard>
+                                <MudCardHeader>
+                                    <CardHeaderContent>
+                                        <MudText Typo="Typo.h6">@enc.Titulo</MudText>
+                                    </CardHeaderContent>
+                                </MudCardHeader>
+                                <MudCardContent>
+                                    <MudText>@enc.Descripcion</MudText>
+                                    <MudText Typo="Typo.caption" Class="mt-2">
+                                        <strong>Vigente hasta:</strong> @enc.FechaFin?.ToString("dd/MM/yyyy")
+                                    </MudText>
+                                </MudCardContent>
+                                <MudCardActions>
+                                    <MudButton Variant="Variant.Filled"
+                                               Color="Color.Primary"
+                                               OnClick="@(() => SeleccionarEncuesta(enc))">
+                                        Responder
+                                    </MudButton>
+                                </MudCardActions>
+                            </MudCard>
+                        </MudItem>
+                    }
+                </MudGrid>
+            }
+        </MudPaper>
+    }
+    else
+    {
+        <!-- Formulario de Respuesta -->
+        <MudPaper Elevation="3" Class="pa-4">
+            <MudText Typo="Typo.h4" Class="mb-2">@encuesta?.Titulo</MudText>
+            <MudText Typo="Typo.body2" Class="mb-2">@encuesta?.Descripcion</MudText>
+
+            <MudDivider Class="mb-4" />
+
+            <EditForm Model="respuestaEncuesta" OnValidSubmit="HandleSubmit">
+                <DataAnnotationsValidator />
+
+                <!-- Datos del Encuestado -->
+                <MudText Typo="Typo.h5" Class="mb-3">Datos Personales</MudText>
+
+                <MudGrid>
+                    <MudItem xs="12" md="6">
+                        <MudSelect T="int?"
+                                   Label="Tipo de Identificación"
+                                   Value="@respuestaEncuesta.IdTipoDocuementoIdentificacion"
+                                   ValueChanged="@((int? valor) => OnTipoIdentificacionChanged(valor))"
+                                   Variant="Variant.Outlined"
+                                   Required="true">
+                            <MudSelectItem T="int?" Value="null">Seleccione...</MudSelectItem>
+                            @foreach (var tipo in tiposIdentificacion)
+                            {
+                                <MudSelectItem T="int?" Value="@tipo.IdTipoIdentificacion">
+                                    @tipo.NombreIdentificacion
+                                </MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+
+                    <MudItem xs="12" md="6">
+                        <MudTextField Label="Número de Identificación"
+                                      Value="@respuestaEncuesta.NumeroIdentificacion"
+                                      ValueChanged="@((string valor) => OnNumeroIdentificacionChanged(valor))"
+                                      Variant="Variant.Outlined"
+                                      Required="true"
+                                      MaxLength="13"
+                                      Counter="13"
+                                      Immediate="true"
+                                      InputType="InputType.Text"
+                                      HelperText="Solo números (8-13 dígitos)"
+                                      Error="@(!string.IsNullOrEmpty(errorIdentificacion))"
+                                      ErrorText="@errorIdentificacion"
+                                      Adornment="Adornment.End"
+                                      AdornmentIcon="@iconoValidacion"
+                                      AdornmentColor="@colorValidacion" />
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudNumericField Label="Edad"
+                                         @bind-Value="respuestaEncuesta.EdadActual"
+                                         Variant="Variant.Outlined"
+                                         Min="1"
+                                         Max="120"
+                                         Required="true" />
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudSelect T="int?"
+                                   Label="Género"
+                                   @bind-Value="respuestaEncuesta.IdGenero"
+                                   Variant="Variant.Outlined"
+                                   Required="true">
+                            <MudSelectItem T="int?" Value="null">Seleccione...</MudSelectItem>
+                            @foreach (var genero in generos)
+                            {
+                                <MudSelectItem T="int?" Value="@genero.IdGenero">
+                                    @genero.NombreGenero
+                                </MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudSelect T="int?"
+                                   Label="Municipio"
+                                   @bind-Value="respuestaEncuesta.IdMunicipio"
+                                   Variant="Variant.Outlined">
+                            <MudSelectItem T="int?" Value="null">Seleccione...</MudSelectItem>
+                            @foreach (var mun in municipios)
+                            {
+                                <MudSelectItem T="int?" Value="@mun.IdMunicipio">
+                                    @mun.NombreMunicipio
+                                </MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                </MudGrid>
+
+                <MudDivider Class="my-4" />
+
+                <!-- Preguntas de la Encuesta -->
+                <MudText Typo="Typo.h5" Class="mb-3">Preguntas</MudText>
+
+                @if (isLoadingPreguntas)
+                {
+                    <div class="text-center">
+                        <MudProgressCircular Indeterminate="true" />
+                        <MudText>Cargando preguntas...</MudText>
+                    </div>
+                }
+                else if (!preguntas.Any())
+                {
+                    <MudAlert Severity="Severity.Warning">
+                        Esta encuesta no tiene preguntas configuradas.
+                    </MudAlert>
+                }
+                else
+                {
+                    @foreach (var pregunta in preguntas)
+                    {
+                        if (!preguntasOcultas.Contains(pregunta.IdPregunta) && !encuestaFinalizada)
+                        {
+                            <MudCard Class="mb-4">
+                                <MudCardContent>
+                                    <MudText Typo="Typo.h6" Class="mb-3">
+                                        @pregunta.TextoPregunta
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Info" Class="ml-2">
+                                            @pregunta.IdTipoPreguntaNavigation?.NombreTipoPregunta
+                                        </MudChip>
+                                    </MudText>
+
+                                    @RenderizarPregunta(pregunta)
+                                </MudCardContent>
+                            </MudCard>
+                        }
+                    }
+
+                    @if (encuestaFinalizada)
+                    {
+                        <MudAlert Severity="Severity.Success" Class="mb-4">
+                            <MudText Typo="Typo.h6">Encuesta completada</MudText>
+                            <MudText>Según sus respuestas, la encuesta ha finalizado. Puede enviar sus respuestas ahora.</MudText>
+                        </MudAlert>
+                    }
+                }
+
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <MudAlert Severity="Severity.Error" Class="mt-3">@errorMessage</MudAlert>
+                }
+
+                <div class="d-flex justify-space-between mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Secondary"
+                               StartIcon="@Icons.Material.Filled.ArrowBack"
+                               OnClick="RegresarASelector">
+                        Cancelar
+                    </MudButton>
+
+                    <MudButton ButtonType="ButtonType.Submit"
+                               Variant="Variant.Filled"
+                               Color="Color.Success"
+                               StartIcon="@Icons.Material.Filled.Send"
+                               Disabled="@isSubmitting"
+                               Size="Size.Large">
+                        @if (isSubmitting)
+                        {
+                            <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                            <MudText Class="ms-2">Enviando...</MudText>
+                        }
+                        else
+                        {
+                            <MudText>Enviar Respuestas</MudText>
+                        }
+                    </MudButton>
+                </div>
+
+            </EditForm>
+        </MudPaper>
+    }
+
+</MudContainer>
+
+@code {
+    [Parameter] public int? IdEncuesta { get; set; }
+
+    // Estado
+    private bool encuestaSeleccionada = false;
+    private bool isLoading = true;
+    private bool isLoadingPreguntas = false;
+    private bool isSubmitting = false;
+    private string errorMessage = "";
+
+    // Validación de identificación
+    private string errorIdentificacion = "";
+    private string iconoValidacion = "";
+    private Color colorValidacion = Color.Default;
+    private CancellationTokenSource? cts;
+
+    // Datos
+    private List<Encuestum> encuestasActivas = new();
+    private Encuestum? encuesta;
+    private List<Preguntum> preguntas = new();
+    private RespuestaEncuestum respuestaEncuesta = new();
+
+    // Catálogos
+    private List<TipoIdentificacion> tiposIdentificacion = new();
+    private List<Genero> generos = new();
+    private List<Municipio> municipios = new();
+
+    // Respuestas
+    private Dictionary<int, string> respuestasTexto = new();
+    private Dictionary<int, int?> respuestasOpcion = new();
+    private Dictionary<int, Dictionary<int, bool>> respuestasMultiples = new();
+    private Dictionary<int, int?> respuestasNumericas = new();
+    private Dictionary<int, DateTime?> respuestasFechas = new();
+
+    // Lógica Condicional
+    private HashSet<int> preguntasOcultas = new();
+    private Dictionary<int, OpcionRespuestaCondicion> condicionesPorOpcion = new();
+    private bool encuestaFinalizada = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCatalogos();
+
+        if (IdEncuesta.HasValue)
+        {
+            var enc = await encuestaServices.GetByIdAsync(IdEncuesta.Value);
+            if (enc != null)
+            {
+                await SeleccionarEncuesta(enc);
+            }
+        }
+        else
+        {
+            await LoadEncuestasActivas();
+        }
+    }
+
+    private async Task LoadCatalogos()
+    {
+        try
+        {
+            tiposIdentificacion = await tipoIdentificacionServices.GetAllAsync();
+            generos = await generoServices.GetAllAsync();
+            municipios = await municipioServices.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error al cargar catálogos: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task LoadEncuestasActivas()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            encuestasActivas = await encuestaServices.GetEncuestasActivasAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error al cargar encuestas: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task SeleccionarEncuesta(Encuestum enc)
+    {
+        encuesta = enc;
+        respuestaEncuesta.IdEncuesta = enc.IdEncuesta;
+        encuestaSeleccionada = true;
+
+        await LoadPreguntas();
+    }
+
+    private async Task LoadPreguntas()
+    {
+        isLoadingPreguntas = true;
+        StateHasChanged();
+
+        try
+        {
+            preguntas = await preguntaServices.GetByEncuestaAsync(encuesta!.IdEncuesta);
+
+            preguntas = preguntas
+                .OrderBy(p => p.OrdenPregunta ?? int.MaxValue)
+                .ThenBy(p => p.IdPregunta)
+                .ToList();
+
+            foreach (var pregunta in preguntas)
+            {
+                var condiciones = await condicionService.GetByPreguntaAsync(pregunta.IdPregunta);
+                foreach (var condicion in condiciones)
+                {
+                    condicionesPorOpcion[condicion.IdOpcionRespuesta] = condicion;
+                }
+            }
+
+            foreach (var pregunta in preguntas)
+            {
+                var tipoPregunta = pregunta.IdTipoPreguntaNavigation?.NombreTipoPregunta;
+
+                if (tipoPregunta == "Texto Abierto")
+                {
+                    respuestasTexto[pregunta.IdPregunta] = "";
+                }
+                else if (tipoPregunta == "Opción Única" || tipoPregunta == "Sí/No")
+                {
+                    respuestasOpcion[pregunta.IdPregunta] = null;
+                }
+                else if (tipoPregunta == "Opción Múltiple")
+                {
+                    respuestasMultiples[pregunta.IdPregunta] = new Dictionary<int, bool>();
+                    foreach (var opcion in pregunta.OpcionRespuesta.Where(o => o.Activa == true))
+                    {
+                        respuestasMultiples[pregunta.IdPregunta][opcion.IdOpcionRespuesta] = false;
+                    }
+                }
+                else if (tipoPregunta == "Escala Numérica")
+                {
+                    respuestasNumericas[pregunta.IdPregunta] = 1;
+                }
+                else if (tipoPregunta == "Fecha")
+                {
+                    respuestasFechas[pregunta.IdPregunta] = null;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error al cargar preguntas: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoadingPreguntas = false;
+            StateHasChanged();
+        }
+    }
+
+    private void EvaluarLogicaCondicional()
+    {
+        preguntasOcultas.Clear();
+        encuestaFinalizada = false;
+
+        for (int i = 0; i < preguntas.Count; i++)
+        {
+            var preguntaActual = preguntas[i];
+
+            if (preguntasOcultas.Contains(preguntaActual.IdPregunta))
+                continue;
+
+            if (encuestaFinalizada)
+            {
+                preguntasOcultas.Add(preguntaActual.IdPregunta);
+                continue;
+            }
+
+            var tipoPregunta = preguntaActual.IdTipoPreguntaNavigation?.NombreTipoPregunta;
+
+            if ((tipoPregunta == "Opción Única" || tipoPregunta == "Sí/No") &&
+                respuestasOpcion.TryGetValue(preguntaActual.IdPregunta, out var idOpcionSeleccionada)
+                && idOpcionSeleccionada.HasValue)
+            {
+                AplicarCondicion(preguntaActual.IdPregunta, idOpcionSeleccionada.Value, i);
+            }
+            else if (tipoPregunta == "Opción Múltiple" &&
+                     respuestasMultiples.TryGetValue(preguntaActual.IdPregunta, out var opcionesMultiples))
+            {
+                var primeraOpcionConCondicion = opcionesMultiples
+                    .Where(kvp => kvp.Value && condicionesPorOpcion.ContainsKey(kvp.Key))
+                    .Select(kvp => kvp.Key)
+                    .FirstOrDefault();
+
+                if (primeraOpcionConCondicion != 0)
+                {
+                    AplicarCondicion(preguntaActual.IdPregunta, primeraOpcionConCondicion, i);
+                }
+            }
+        }
+
+        StateHasChanged();
+    }
+
+    private void AplicarCondicion(int idPregunta, int idOpcion, int indicePreguntaActual)
+    {
+        if (condicionesPorOpcion.TryGetValue(idOpcion, out var condicion))
+        {
+            if (condicion.TipoAccion == "SALTAR_A" && condicion.IdPreguntaDestino.HasValue)
+            {
+                for (int j = indicePreguntaActual + 1; j < preguntas.Count; j++)
+                {
+                    if (preguntas[j].IdPregunta == condicion.IdPreguntaDestino.Value)
+                        break;
+
+                    preguntasOcultas.Add(preguntas[j].IdPregunta);
+                }
+            }
+            else if (condicion.TipoAccion == "FINALIZAR")
+            {
+                for (int j = indicePreguntaActual + 1; j < preguntas.Count; j++)
+                {
+                    preguntasOcultas.Add(preguntas[j].IdPregunta);
+                }
+                encuestaFinalizada = true;
+            }
+        }
+    }
+
+    private void OnOpcionChanged(int idPregunta, int? idOpcionSeleccionada)
+    {
+        respuestasOpcion[idPregunta] = idOpcionSeleccionada;
+        EvaluarLogicaCondicional();
+    }
+
+    private void OnOpcionMultipleChanged(int idPregunta, int idOpcion, bool seleccionado)
+    {
+        respuestasMultiples[idPregunta][idOpcion] = seleccionado;
+        EvaluarLogicaCondicional();
+    }
+
+    // Validación de identificación en tiempo real
+    private void OnTipoIdentificacionChanged(int? nuevoTipo)
+    {
+        respuestaEncuesta.IdTipoDocuementoIdentificacion = nuevoTipo;
+
+        if (!string.IsNullOrEmpty(respuestaEncuesta.NumeroIdentificacion) &&
+            respuestaEncuesta.NumeroIdentificacion.Length >= 8)
+        {
+            ValidarIdentificacionConDelay();
+        }
+    }
+
+    private void OnNumeroIdentificacionChanged(string valor)
+    {
+        var soloNumeros = new string(valor.Where(char.IsDigit).ToArray());
+
+        if (soloNumeros.Length > 13)
+            soloNumeros = soloNumeros.Substring(0, 13);
+
+        respuestaEncuesta.NumeroIdentificacion = soloNumeros;
+        iconoValidacion = "";
+        colorValidacion = Color.Default;
+
+        if (string.IsNullOrEmpty(soloNumeros))
+        {
+            errorIdentificacion = "Campo requerido";
+            return;
+        }
+
+        if (soloNumeros.Length < 8)
+        {
+            errorIdentificacion = "Debe tener al menos 8 dígitos";
+            return;
+        }
+
+        errorIdentificacion = "";
+        ValidarIdentificacionConDelay();
+    }
+
+    private async void ValidarIdentificacionConDelay()
+    {
+        cts?.Cancel();
+        cts = new CancellationTokenSource();
+
+        try
+        {
+            await Task.Delay(500, cts.Token);
+            await ValidarIdentificacionExistente();
+        }
+        catch (TaskCanceledException)
+        {
+            // Usuario sigue escribiendo
+        }
+    }
+
+    private async Task ValidarIdentificacionExistente()
+    {
+        if (!respuestaEncuesta.IdTipoDocuementoIdentificacion.HasValue ||
+            encuesta == null ||
+            string.IsNullOrEmpty(respuestaEncuesta.NumeroIdentificacion) ||
+            respuestaEncuesta.NumeroIdentificacion.Length < 8)
+        {
+            return;
+        }
+
+        try
+        {
+            var yaExiste = await respuestaEncuestaServices.ExisteRespuestaAsync(
+                encuesta.IdEncuesta,
+                respuestaEncuesta.IdTipoDocuementoIdentificacion.Value,
+                respuestaEncuesta.NumeroIdentificacion
+            );
+
+            if (yaExiste)
+            {
+                errorIdentificacion = "Este número de identificación ya fue utilizado";
+                iconoValidacion = Icons.Material.Filled.Error;
+                colorValidacion = Color.Error;
+            }
+            else
+            {
+                errorIdentificacion = "";
+                iconoValidacion = Icons.Material.Filled.CheckCircle;
+                colorValidacion = Color.Success;
+            }
+
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            errorIdentificacion = "Error al validar";
+            iconoValidacion = Icons.Material.Filled.Warning;
+            colorValidacion = Color.Warning;
+            StateHasChanged();
+        }
+    }
+
+    private RenderFragment RenderizarPregunta(Preguntum pregunta) => __builder =>
+    {
+        var tipoPregunta = pregunta.IdTipoPreguntaNavigation?.NombreTipoPregunta;
+
+        if (tipoPregunta == "Texto Abierto")
+        {
+            <MudTextField Label="Su respuesta"
+                          @bind-Value="respuestasTexto[pregunta.IdPregunta]"
+                          Variant="Variant.Outlined"
+                          Lines="5"
+                          Required="true" />
+        }
+        else if (tipoPregunta == "Opción Única")
+        {
+            <MudRadioGroup T="int?"
+                           Value="@respuestasOpcion[pregunta.IdPregunta]"
+                           ValueChanged="@(valor => OnOpcionChanged(pregunta.IdPregunta, valor))"
+                           Required="true">
+                @foreach (var opcion in pregunta.OpcionRespuesta.Where(o => o.Activa == true))
+                {
+                    <MudRadio T="int?" Value="@((int?)opcion.IdOpcionRespuesta)" Color="Color.Primary">
+                        @opcion.TextoOpcion
+                    </MudRadio>
+                }
+            </MudRadioGroup>
+        }
+        else if (tipoPregunta == "Sí/No")
+        {
+            <MudRadioGroup T="int?"
+                           Value="@respuestasOpcion[pregunta.IdPregunta]"
+                           ValueChanged="@(valor => OnOpcionChanged(pregunta.IdPregunta, valor))"
+                           Required="true">
+                @foreach (var opcion in pregunta.OpcionRespuesta.Where(o => o.Activa == true))
+                {
+                    <MudRadio T="int?" Value="@((int?)opcion.IdOpcionRespuesta)" Color="Color.Primary">
+                        @opcion.TextoOpcion
+                    </MudRadio>
+                }
+            </MudRadioGroup>
+        }
+        else if (tipoPregunta == "Opción Múltiple")
+        {
+            @foreach (var opcion in pregunta.OpcionRespuesta.Where(o => o.Activa == true))
+            {
+                <MudCheckBox T="bool"
+                             Value="@respuestasMultiples[pregunta.IdPregunta][opcion.IdOpcionRespuesta]"
+                             ValueChanged="@((bool valor) => OnOpcionMultipleChanged(pregunta.IdPregunta, opcion.IdOpcionRespuesta, valor))"
+                             Color="Color.Primary">
+                    @opcion.TextoOpcion
+                </MudCheckBox>
+                <br />
+            }
+        }
+        else if (tipoPregunta == "Escala Numérica")
+        {
+            var valorActual = respuestasNumericas.ContainsKey(pregunta.IdPregunta) && respuestasNumericas[pregunta.IdPregunta].HasValue
+                ? respuestasNumericas[pregunta.IdPregunta].Value
+                : 1;
+
+            <div class="mb-3">
+                <MudText Typo="Typo.body2" Class="mb-2">Seleccione su calificación: Donde 1 es totalmente Insatisfecho y 5 es totalmente Satisfecho</MudText>
+                <div class="d-flex gap-2 flex-wrap">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        var numero = i;
+                        <MudButton Variant="@(valorActual == numero ? Variant.Filled : Variant.Outlined)"
+                                   Color="Color.Primary"
+                                   Size="Size.Large"
+                                   OnClick="@(() => respuestasNumericas[pregunta.IdPregunta] = numero)">
+                            @numero
+                        </MudButton>
+                    }
+                </div>
+            </div>
+        }
+        else if (tipoPregunta == "Fecha")
+        {
+            <MudDatePicker Label="Seleccione una fecha"
+                           @bind-Date="respuestasFechas[pregunta.IdPregunta]"
+                           DateFormat="dd/MM/yyyy"
+                           Variant="Variant.Outlined"
+                           Required="true" />
+        }
+    };
+
+    private void RegresarASelector()
+    {
+        encuestaSeleccionada = false;
+        encuesta = null;
+        preguntas.Clear();
+        respuestaEncuesta = new();
+        errorMessage = "";
+        errorIdentificacion = "";
+        iconoValidacion = "";
+
+        preguntasOcultas.Clear();
+        condicionesPorOpcion.Clear();
+        encuestaFinalizada = false;
+
+        respuestasTexto.Clear();
+        respuestasOpcion.Clear();
+        respuestasMultiples.Clear();
+        respuestasNumericas.Clear();
+        respuestasFechas.Clear();
+    }
+
+    private async Task HandleSubmit()
+    {
+        errorMessage = "";
+
+        if (!respuestaEncuesta.IdTipoDocuementoIdentificacion.HasValue ||
+            string.IsNullOrWhiteSpace(respuestaEncuesta.NumeroIdentificacion) ||
+            !respuestaEncuesta.EdadActual.HasValue ||
+            !respuestaEncuesta.IdGenero.HasValue)
+        {
+            errorMessage = "Por favor complete todos los campos requeridos de datos personales.";
+            return;
+        }
+
+        try
+        {
+            var yaRespondio = await respuestaEncuestaServices.ExisteRespuestaAsync(
+                encuesta!.IdEncuesta,
+                respuestaEncuesta.IdTipoDocuementoIdentificacion.Value,
+                respuestaEncuesta.NumeroIdentificacion
+            );
+
+            if (yaRespondio)
+            {
+                errorMessage = $"El número de identificación {respuestaEncuesta.NumeroIdentificacion} ya fue utilizado para responder esta encuesta.";
+                await MostrarErrorDuplicado();
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error al verificar la identificación: {ex.Message}";
+            Snackbar.Add(errorMessage, Severity.Error);
+            return;
+        }
+
+        foreach (var pregunta in preguntas.Where(p => !preguntasOcultas.Contains(p.IdPregunta)))
+        {
+            var tipoPregunta = pregunta.IdTipoPreguntaNavigation?.NombreTipoPregunta;
+
+            if (tipoPregunta == "Texto Abierto" && string.IsNullOrWhiteSpace(respuestasTexto[pregunta.IdPregunta]))
+            {
+                errorMessage = $"Por favor responda la pregunta: {pregunta.TextoPregunta}";
+                return;
+            }
+            else if ((tipoPregunta == "Opción Única" || tipoPregunta == "Sí/No") && !respuestasOpcion[pregunta.IdPregunta].HasValue)
+            {
+                errorMessage = $"Por favor seleccione una opción para: {pregunta.TextoPregunta}";
+                return;
+            }
+            else if (tipoPregunta == "Opción Múltiple" && !respuestasMultiples[pregunta.IdPregunta].Any(x => x.Value))
+            {
+                errorMessage = $"Por favor seleccione al menos una opción para: {pregunta.TextoPregunta}";
+                return;
+            }
+            else if (tipoPregunta == "Escala Numérica" && !respuestasNumericas[pregunta.IdPregunta].HasValue)
+            {
+                errorMessage = $"Por favor califique: {pregunta.TextoPregunta}";
+                return;
+            }
+            else if (tipoPregunta == "Fecha" && !respuestasFechas[pregunta.IdPregunta].HasValue)
+            {
+                errorMessage = $"Por favor seleccione una fecha para: {pregunta.TextoPregunta}";
+                return;
+            }
+        }
+
+        isSubmitting = true;
+        StateHasChanged();
+
+        try
+        {
+            var idRespuesta = await respuestaEncuestaServices.AddAsync(respuestaEncuesta);
+
+            foreach (var pregunta in preguntas.Where(p => !preguntasOcultas.Contains(p.IdPregunta)))
+            {
+                var tipoPregunta = pregunta.IdTipoPreguntaNavigation?.NombreTipoPregunta;
+
+                var detalle = new RespuestaDetalle
+                {
+                    IdRespuestaEncuesta = idRespuesta,
+                    IdPregunta = pregunta.IdPregunta
+                };
+
+                if (tipoPregunta == "Texto Abierto")
+                {
+                    detalle.ValorTexto = respuestasTexto[pregunta.IdPregunta];
+                }
+                else if (tipoPregunta == "Opción Única" || tipoPregunta == "Sí/No")
+                {
+                    detalle.IdOpcion = respuestasOpcion[pregunta.IdPregunta];
+                }
+                else if (tipoPregunta == "Escala Numérica")
+                {
+                    detalle.ValorNumerico = respuestasNumericas[pregunta.IdPregunta] ?? 0;
+                }
+                else if (tipoPregunta == "Fecha")
+                {
+                    if (respuestasFechas.TryGetValue(pregunta.IdPregunta, out var fecha) && fecha.HasValue)
+                    {
+                        detalle.FechaRespuesta = fecha.Value;
+                    }
+                }
+
+                var idDetalle = await respuestaDetalleServices.AddAsync(detalle);
+
+                if (tipoPregunta == "Opción Múltiple")
+                {
+                    var opcionesSeleccionadas = respuestasMultiples[pregunta.IdPregunta]
+                        .Where(x => x.Value)
+                        .Select(x => new RespuestaMultiple
+                        {
+                            IdRespuestaDetalle = idDetalle,
+                            IdOpcion = x.Key
+                        }).ToList();
+
+                    if (opcionesSeleccionadas.Any())
+                    {
+                        await respuestaMultipleServices.AddMultipleAsync(opcionesSeleccionadas);
+                    }
+                }
+            }
+
+            await MostrarConfirmacion();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error al guardar la encuesta: {ex.Message}";
+            Snackbar.Add(errorMessage, Severity.Error);
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task MostrarConfirmacion()
+    {
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = false,
+            BackdropClick = false
+        };
+
+        await DialogService.ShowMessageBox(
+            "¡Encuesta Enviada!",
+            "Gracias por completar la encuesta. Sus respuestas han sido guardadas correctamente.",
+            yesText: "Aceptar",
+            options: options);
+
+        NavigationManager.NavigateTo("/ResponderEncuesta", true);
+    }
+
+    private async Task MostrarErrorDuplicado()
+    {
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = true,
+            BackdropClick = true
+        };
+
+        await DialogService.ShowMessageBox(
+            "Identificación Duplicada",
+            $"El número de identificación {respuestaEncuesta.NumeroIdentificacion} ya fue utilizado para responder esta encuesta. Cada persona solo puede responder una vez.",
+            yesText: "Entendido",
+            options: options);
+    }
+
+    public void Dispose()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+    }
+}

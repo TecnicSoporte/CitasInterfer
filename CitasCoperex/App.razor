@@ -1,12 +1,110 @@
-﻿<Router AppAssembly="@typeof(App).Assembly">
-    <Found Context="routeData">
-        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
-        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
-    </Found>
-    <NotFound>
-        <PageTitle>Not found</PageTitle>
-        <LayoutView Layout="@typeof(MainLayout)">
-            <p role="alert">Sorry, there's nothing at this address.</p>
-        </LayoutView>
-    </NotFound>
-</Router>
+﻿@using Microsoft.AspNetCore.Components.Authorization
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<CascadingAuthenticationState>
+    <Router AppAssembly="@typeof(Program).Assembly">
+        <Found Context="routeData">
+            <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)">
+                <NotAuthorized>
+                    <AuthorizeView>
+                        <Authorized Context="authUser">
+                            <AccessDeniedComponent />
+                        </Authorized>
+                        <NotAuthorized Context="anonUser">
+                            @if (!_isHomePage)
+                            {
+                                <LoadingComponent Message="Redirigiendo al inicio..." />
+                            }
+                        </NotAuthorized>
+                    </AuthorizeView>
+                </NotAuthorized>
+                <Authorizing>
+                    <LoadingComponent Message="Verificando permisos..." />
+                </Authorizing>
+            </AuthorizeRouteView>
+            <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+        </Found>
+        <NotFound>
+            <LayoutView Layout="@typeof(MainLayout)">
+                <NotFoundComponent />
+            </LayoutView>
+        </NotFound>
+    </Router>
+</CascadingAuthenticationState>
+
+@code {
+    private bool _isHomePage;
+    private bool _hasNavigated;
+
+    protected override void OnInitialized()
+    {
+        _isHomePage = IsHomePage();
+        
+        if (!_isHomePage)
+        {
+            Navigation.LocationChanged += OnLocationChanged;
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && !_hasNavigated && !_isHomePage)
+        {
+            _hasNavigated = true;
+            Navigation.NavigateTo("/", forceLoad: true);  // ✅ Cambio aquí
+        }
+    }
+
+    private bool IsHomePage()
+    {
+        var currentPath = Navigation.ToBaseRelativePath(Navigation.Uri);
+        return string.IsNullOrEmpty(currentPath) || currentPath == "/" || currentPath.StartsWith("?");
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        _isHomePage = IsHomePage();
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+
+    // Componentes inline
+    private RenderFragment LoadingComponent(string message = "Cargando...") => __builder =>
+    {
+        <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column;">
+            <img src="/images/world-spinner.gif" alt="Cargando..." style="height: 120px; width: 120px;" />
+            <p style="margin-top: 20px; font-size: 18px; color: #666;">@message</p>
+        </div>
+    };
+
+    private RenderFragment AccessDeniedComponent => __builder =>
+    {
+        <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; text-align: center; padding: 20px;">
+            <i class="fas fa-lock" style="font-size: 80px; color: #dc3545; margin-bottom: 20px;"></i>
+            <h1 style="color: #333; margin-bottom: 15px;">⛔ Acceso Denegado</h1>
+            <p style="color: #666; margin: 10px 0; font-size: 16px;">No tienes permisos para acceder a esta página.</p>
+            <p style="color: #999; margin-bottom: 30px;">Tu rol actual no te permite ver este contenido.</p>
+            <a href="/" class="btn btn-primary" style="background-color: #851F0B; border-color: #851F0B; padding: 10px 30px;">
+                <i class="fas fa-home"></i> Volver al inicio
+            </a>
+        </div>
+    };
+
+    private RenderFragment NotFoundComponent => __builder =>
+    {
+        <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; text-align: center; padding: 20px;">
+            <i class="fas fa-search" style="font-size: 80px; color: #6c757d; margin-bottom: 20px;"></i>
+            <h1 style="color: #333; margin-bottom: 15px;">🔍 404 - Página no encontrada</h1>
+            <p style="color: #666; margin: 10px 0; font-size: 16px;">Lo sentimos, la página que buscas no existe.</p>
+            <p style="color: #999; margin-bottom: 30px;">Verifica la URL o navega desde el menú principal.</p>
+            <a href="/" class="btn btn-primary" style="background-color: #851F0B; border-color: #851F0B; padding: 10px 30px;">
+                <i class="fas fa-home"></i> Volver al inicio
+            </a>
+        </div>
+    };
+}

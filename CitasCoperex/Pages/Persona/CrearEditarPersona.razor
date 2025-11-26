@@ -1,0 +1,814 @@
+﻿@page "/usuarios/crear"
+@page "/usuarios/editar/{IdUsuario:int}"
+@using CitasCoperex.Models
+@using CitasCoperex.Services.UsuarioServices
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Web
+@using MudBlazor
+@inject IUsuarioService UsuarioService
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+	<MudPaper Elevation="3" Class="pa-6">
+		<MudGrid>
+			<!-- Header Section -->
+			<MudItem xs="12" Class="mb-4">
+				<div class="d-flex align-center mb-4">
+					<MudIconButton Icon="@Icons.Material.Filled.ArrowBack"
+								   Color="Color.Primary"
+								   OnClick="@(() => NavigationManager.NavigateTo("/usuarios"))"
+								   Class="mr-3" />
+					<MudText Typo="Typo.h4" Class="d-flex align-center">
+						<MudIcon Icon="@(EsEdicion? Icons.Material.Filled.Edit : Icons.Material.Filled.PersonAdd)"
+								 Class="mr-3" Size="Size.Large" />
+						@(EsEdicion ? "Editar Usuario" : "Nuevo Usuario")
+					</MudText>
+				</div>
+				@if (EsEdicion)
+				{
+					<MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info" Class="mb-4">
+						<MudText>
+							Editando usuario: <strong>@GetNombreCompleto()</strong>
+						</MudText>
+					</MudAlert>
+				}
+			</MudItem>
+
+			<!-- Loading Overlay -->
+			@if (loading)
+			{
+				<MudItem xs="12">
+					<div class="loading-overlay">
+						<MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+						<MudText Class="mt-3" Typo="Typo.h6" Color="Color.Primary">
+							@(EsEdicion ? "Cargando datos del usuario..." : "Guardando usuario...")
+						</MudText>
+					</div>
+				</MudItem>
+			}
+
+			<!-- Form Section -->
+			<MudItem xs="12">
+				<EditForm Model="@usuario" OnValidSubmit="@GuardarUsuario">
+					<DataAnnotationsValidator />
+					<MudGrid>
+						<!-- Información Personal -->
+						<MudItem xs="12">
+							<MudExpansionPanels Elevation="2" Class="mb-4">
+								<MudExpansionPanel Icon="@Icons.Material.Filled.Person" Text="Información Personal" IsInitiallyExpanded="true">
+									<MudGrid>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.PrimerNombre"
+														  Label="Primer Nombre *"
+														  Required="true"
+														  RequiredError="El primer nombre es requerido"
+														  MaxLength="50"
+														  Counter="50"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarPrimerNombre))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.Person"
+														  Class="form-field" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.SegundoNombre"
+														  Label="Segundo Nombre"
+														  MaxLength="50"
+														  Counter="50"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarSegundoNombre))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.Person"
+														  Class="form-field" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.PrimerApellido"
+														  Label="Primer Apellido *"
+														  Required="true"
+														  RequiredError="El primer apellido es requerido"
+														  MaxLength="50"
+														  Counter="50"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarPrimerApellido))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.Person"
+														  Class="form-field" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.SegundoApellido"
+														  Label="Segundo Apellido"
+														  MaxLength="50"
+														  Counter="50"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarSegundoApellido))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.Person"
+														  Class="form-field" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.Correo"
+														  Label="Correo Electrónico *"
+														  Required="true"
+														  RequiredError="El correo es requerido"
+														  InputType="InputType.Email"
+														  MaxLength="100"
+														  Counter="100"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarCorreo))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.Email"
+														  Class="form-field" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudDatePicker @bind-Date="usuario.FechaNacimiento"
+														   Label="Fecha de Nacimiento"
+														   MaxDate="DateTime.Today.AddYears(-18)"
+														   MinDate="DateTime.Today.AddYears(-100)"
+														   DateFormat="dd/MM/yyyy"
+														   Editable="true"
+														   Placeholder="dd/mm/aaaa"
+														   Class="form-field"
+														   HelperText="Debe ser mayor de 18 años" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.Dpi"
+														  Label="DPI"
+														  MaxLength="13"
+														  Counter="13"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarDpi))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.CreditCard"
+														  Class="form-field"
+														  HelperText="Ingrese 13 dígitos sin espacios ni guiones" />
+										</MudItem>
+										<MudItem xs="12" sm="6">
+											<MudTextField @bind-Value="usuario.Nit"
+														  Label="NIT"
+														  MaxLength="11"
+														  Counter="11"
+														  Immediate="true"
+														  Validation="@(new Func<string, IEnumerable<string>>(ValidarNit))"
+														  Adornment="Adornment.Start"
+														  AdornmentIcon="@Icons.Material.Filled.Receipt"
+														  Class="form-field"
+														  HelperText="Ingrese entre 7 y 11 dígitos" />
+										</MudItem>
+									</MudGrid>
+								</MudExpansionPanel>
+							</MudExpansionPanels>
+						</MudItem>
+
+						<!-- Información de Clasificación -->
+						<MudItem xs="12">
+							<MudExpansionPanels Elevation="2" Class="mb-4">
+								<MudExpansionPanel Icon="@Icons.Material.Filled.Category" Text="Información de Clasificación" IsInitiallyExpanded="true">
+									<MudGrid>
+										<MudItem xs="12" sm="6" md="4">
+											<MudSelect @bind-Value="usuario.Genero"
+													   Label="Género *"
+													   Required="true"
+													   RequiredError="Seleccione un género"
+													   Adornment="Adornment.Start"
+													   AdornmentIcon="@Icons.Material.Filled.People"
+													   Class="form-field">
+												<MudSelectItem Value="@((int?)null)">Seleccionar...</MudSelectItem>
+												@if (generos?.Any() == true)
+												{
+													@foreach (var genero in generos)
+													{
+														<MudSelectItem Value="@((int?)genero.IdGenero)">@genero.NombreGenero</MudSelectItem>
+													}
+												}
+											</MudSelect>
+										</MudItem>
+										<MudItem xs="12" sm="6" md="4">
+											<MudSelect @bind-Value="usuario.EstadoCivil"
+													   Label="Estado Civil *"
+													   Required="true"
+													   RequiredError="Seleccione un estado civil"
+													   Adornment="Adornment.Start"
+													   AdornmentIcon="@Icons.Material.Filled.Favorite"
+													   Class="form-field">
+												<MudSelectItem Value="@((int?)null)">Seleccionar...</MudSelectItem>
+												@if (estadosCiviles?.Any() == true)
+												{
+													@foreach (var estado in estadosCiviles)
+													{
+														<MudSelectItem Value="@((int?)estado.IdEstadoCivil)">@estado.NombreEstadoCivil</MudSelectItem>
+													}
+												}
+											</MudSelect>
+										</MudItem>
+										<MudItem xs="12" sm="6" md="4">
+											<MudSelect @bind-Value="usuario.Rol"
+													   Label="Rol *"
+													   Required="true"
+													   RequiredError="Seleccione un rol"
+													   Adornment="Adornment.Start"
+													   AdornmentIcon="@Icons.Material.Filled.Work"
+													   Class="form-field">
+												<MudSelectItem Value="@((int?)null)">Seleccionar...</MudSelectItem>
+												@if (roles?.Any() == true)
+												{
+													@foreach (var rol in roles)
+													{
+														<MudSelectItem Value="@((int?)rol.IdRol)">@rol.NombreRol</MudSelectItem>
+													}
+												}
+											</MudSelect>
+										</MudItem>
+									</MudGrid>
+								</MudExpansionPanel>
+							</MudExpansionPanels>
+						</MudItem>
+
+						<!-- Seguridad (solo para creación) -->
+						@if (!EsEdicion)
+						{
+							<MudItem xs="12">
+								<MudExpansionPanels Elevation="2" Class="mb-4">
+									<MudExpansionPanel Icon="@Icons.Material.Filled.Security" Text="Información de Seguridad" IsInitiallyExpanded="true">
+										<MudGrid>
+											<MudItem xs="12" sm="6">
+												<MudTextField @bind-Value="usuario.Password"
+															  Label="Contraseña *"
+															  InputType="@passwordInputType"
+															  Required="true"
+															  RequiredError="La contraseña es requerida"
+															  MinLength="6"
+															  MaxLength="50"
+															  Counter="50"
+															  Immediate="true"
+															  Validation="@(new Func<string, IEnumerable<string>>(ValidarContraseña))"
+															  Adornment="Adornment.End"
+															  AdornmentIcon="@passwordIcon"
+															  OnAdornmentClick="@TogglePasswordVisibility"
+															  AdornmentAriaLabel="Mostrar contraseña"
+															  Class="form-field"
+															  HelperText="Mínimo 6 caracteres, incluir mayúsculas, minúsculas y números" />
+											</MudItem>
+											<MudItem xs="12" sm="6">
+												<MudTextField @bind-Value="confirmarPassword"
+															  Label="Confirmar Contraseña *"
+															  InputType="@passwordInputType"
+															  Required="true"
+															  RequiredError="Confirme la contraseña"
+															  Immediate="true"
+															  Validation="@(new Func<string, IEnumerable<string>>(ValidarConfirmarContraseña))"
+															  Adornment="Adornment.End"
+															  AdornmentIcon="@passwordIcon"
+															  OnAdornmentClick="@TogglePasswordVisibility"
+															  AdornmentAriaLabel="Mostrar contraseña"
+															  Class="form-field" />
+											</MudItem>
+										</MudGrid>
+									</MudExpansionPanel>
+								</MudExpansionPanels>
+							</MudItem>
+						}
+
+						<!-- Validation Summary -->
+						<MudItem xs="12">
+							<ValidationSummary class="validation-summary" />
+						</MudItem>
+
+						<!-- Action Buttons -->
+						<MudItem xs="12" Class="d-flex justify-end gap-3 mt-4">
+							<MudButton Variant="Variant.Outlined"
+									   Color="Color.Secondary"
+									   StartIcon="@Icons.Material.Filled.Cancel"
+									   OnClick="@CancelarOperacion"
+									   Class="cancel-button">
+								Cancelar
+							</MudButton>
+							<MudButton ButtonType="ButtonType.Submit"
+									   Variant="Variant.Filled"
+									   Color="Color.Primary"
+									   StartIcon="@(EsEdicion ? Icons.Material.Filled.Save : Icons.Material.Filled.PersonAdd)"
+									   Disabled="@loading"
+									   Class="save-button">
+								@if (loading)
+								{
+									<MudProgressCircular Size="Size.Small" Indeterminate="true" />
+									<span class="ml-2">@(EsEdicion ? "Actualizando..." : "Guardando...")</span>
+								}
+								else
+								{
+									<span>@(EsEdicion ? "Actualizar Usuario" : "Crear Usuario")</span>
+								}
+							</MudButton>
+						</MudItem>
+					</MudGrid>
+				</EditForm>
+			</MudItem>
+		</MudGrid>
+	</MudPaper>
+</MudContainer>
+
+<style>
+	/* Form Styling */
+	.form-field {
+		margin-bottom: 16px;
+	}
+
+	.loading-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(255, 255, 255, 0.8);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		z-index: 9999;
+	}
+
+	/* Button Styling */
+	.save-button {
+		min-width: 180px;
+	}
+
+	.cancel-button {
+		min-width: 120px;
+	}
+
+	/* Validation Summary */
+	.validation-summary {
+		background-color: #fee;
+		border: 1px solid #fcc;
+		border-radius: 4px;
+		padding: 16px;
+		margin: 16px 0;
+		color: #c33;
+	}
+
+		.validation-summary ul {
+			margin: 0;
+			padding-left: 20px;
+		}
+
+		.validation-summary li {
+			margin: 4px 0;
+		}
+
+	/* Responsive Design */
+	@@media (max-width: 768px) {
+		.save-button, .cancel-button {
+			width: 100%;
+			margin-bottom: 8px;
+		}
+
+		.d-flex.justify-end.gap-3 {
+			flex-direction: column-reverse;
+		}
+	}
+
+	/* Expansion Panel Styling */
+	.mud-expand-panel-header {
+		background-color: #f8f9fa;
+		border-bottom: 1px solid #dee2e6;
+	}
+
+	.mud-expand-panel-content {
+		padding: 24px;
+	}
+
+	/* Alert Styling */
+	.mud-alert {
+		border-radius: 8px;
+	}
+
+	/* Input Field Focus */
+	.mud-input-control:focus-within {
+		transform: translateY(-1px);
+		transition: transform 0.2s ease;
+	}
+</style>
+
+@code {
+	[Parameter] public int? IdUsuario { get; set; }
+
+	private Usuario usuario = new();
+	private List<Rol> roles = new();
+	private List<Genero> generos = new();
+	private List<EstadoCivil> estadosCiviles = new();
+
+	// Campos auxiliares para validación
+	private string confirmarPassword = "";
+
+	// UI State
+	private bool loading = false;
+	private bool EsEdicion => IdUsuario.HasValue && IdUsuario > 0;
+
+	// Password visibility
+	private bool showPassword = false;
+	private InputType passwordInputType = InputType.Password;
+	private string passwordIcon = Icons.Material.Filled.VisibilityOff;
+
+	protected override async Task OnInitializedAsync()
+	{
+		try
+		{
+			loading = true;
+			StateHasChanged();
+
+			// Cargar datos de referencia
+			await CargarDatosReferencia();
+
+			// Si es edición, cargar los datos del usuario
+			if (EsEdicion)
+			{
+				await CargarUsuario();
+			}
+			else
+			{
+				InicializarNuevoUsuario();
+			}
+		}
+		catch (Exception ex)
+		{
+			Snackbar.Add($"Error al cargar los datos: {ex.Message}", Severity.Error);
+			NavigationManager.NavigateTo("/usuarios");
+		}
+		finally
+		{
+			loading = false;
+		}
+	}
+
+	private string GetNombreCompleto()
+	{
+		var partes = new[] {
+			usuario?.PrimerNombre,
+			usuario?.SegundoNombre,
+			usuario?.PrimerApellido,
+			usuario?.SegundoApellido
+		}.Where(p => !string.IsNullOrWhiteSpace(p));
+
+		return string.Join(" ", partes);
+	}
+
+	private async Task CargarDatosReferencia()
+	{
+		var tasks = new List<Task>
+		{
+			CargarRoles(),
+			CargarGeneros(),
+			CargarEstadosCiviles()
+		};
+
+		await Task.WhenAll(tasks);
+	}
+
+	private async Task CargarRoles()
+	{
+		try
+		{
+			roles = await UsuarioService.GetRolesAsync() ?? new List<Rol>();
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"Error cargando roles: {ex.Message}");
+			roles = new List<Rol>();
+		}
+	}
+
+	private async Task CargarGeneros()
+	{
+		try
+		{
+			generos = await UsuarioService.GetGenerosAsync() ?? new List<Genero>();
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"Error cargando géneros: {ex.Message}");
+			generos = new List<Genero>();
+		}
+	}
+
+	private async Task CargarEstadosCiviles()
+	{
+		try
+		{
+			estadosCiviles = await UsuarioService.GetEstadosCivilesAsync() ?? new List<EstadoCivil>();
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"Error cargando estados civiles: {ex.Message}");
+			estadosCiviles = new List<EstadoCivil>();
+		}
+	}
+
+	private async Task CargarUsuario()
+	{
+		if (!IdUsuario.HasValue) return;
+
+		try
+		{
+			var usuarioEncontrado = await UsuarioService.GetByIdAsync(IdUsuario.Value);
+			if (usuarioEncontrado == null)
+			{
+				Snackbar.Add("Usuario no encontrado", Severity.Error);
+				NavigationManager.NavigateTo("/usuarios");
+				return;
+			}
+
+			usuario = usuarioEncontrado;
+
+			// 🔑 IMPORTANTE: Limpiar el password para que no se hashee nuevamente
+			usuario.Password = null;
+
+			Console.WriteLine($"Usuario cargado para edición: {usuario.Correo}");
+		}
+		catch (Exception ex)
+		{
+			Snackbar.Add($"Error al cargar el usuario: {ex.Message}", Severity.Error);
+			NavigationManager.NavigateTo("/usuarios");
+		}
+	}
+
+	private void InicializarNuevoUsuario()
+	{
+		usuario = new Usuario();
+	}
+
+	private async Task GuardarUsuario()
+	{
+		try
+		{
+			loading = true;
+			StateHasChanged();
+
+			// Validaciones adicionales
+			if (!await ValidarFormulario()) return;
+
+			bool resultado;
+			if (EsEdicion)
+			{
+				resultado = await UsuarioService.UpdateAsync(usuario);
+			}
+			else
+			{
+				resultado = await UsuarioService.AddAsync(usuario);
+			}
+
+			if (resultado)
+			{
+				var mensaje = EsEdicion ? "Usuario actualizado exitosamente" : "Usuario creado exitosamente";
+				Snackbar.Add(mensaje, Severity.Success);
+				NavigationManager.NavigateTo("/usuarios");
+			}
+			else
+			{
+				var mensajeError = EsEdicion ? "No se pudo actualizar el usuario" : "No se pudo crear el usuario";
+				Snackbar.Add(mensajeError, Severity.Error);
+			}
+		}
+		catch (Exception ex)
+		{
+			Snackbar.Add($"Error al guardar: {ex.Message}", Severity.Error);
+		}
+		finally
+		{
+			loading = false;
+		}
+	}
+
+	private async Task<bool> ValidarFormulario()
+	{
+		// Validar correo único
+		if (!string.IsNullOrEmpty(usuario.Correo))
+		{
+			bool correoExiste;
+			if (EsEdicion)
+			{
+				correoExiste = await UsuarioService.ExistsByCorreoExcludingIdAsync(usuario.Correo, usuario.IdUsuario);
+			}
+			else
+			{
+				correoExiste = await UsuarioService.ExistsByCorreoAsync(usuario.Correo);
+			}
+
+			if (correoExiste)
+			{
+				Snackbar.Add("Ya existe un usuario con este correo", Severity.Error);
+				return false;
+			}
+		}
+
+		// Validar DPI único
+		if (!string.IsNullOrEmpty(usuario.Dpi))
+		{
+			bool dpiExiste;
+			if (EsEdicion)
+			{
+				dpiExiste = await UsuarioService.ExistsByDpiExcludingIdAsync(usuario.Dpi, usuario.IdUsuario);
+			}
+			else
+			{
+				dpiExiste = await UsuarioService.ExistsByDpiAsync(usuario.Dpi);
+			}
+
+			if (dpiExiste)
+			{
+				Snackbar.Add("Ya existe un usuario con este DPI", Severity.Error);
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	private async Task CancelarOperacion()
+	{
+		bool? result = await DialogService.ShowMessageBox(
+			"Confirmar cancelación",
+			"¿Está seguro que desea cancelar? Se perderán todos los cambios no guardados.",
+			yesText: "Sí, cancelar",
+			noText: "Continuar editando");
+
+		if (result ?? false)
+		{
+			NavigationManager.NavigateTo("/usuarios");
+		}
+	}
+
+	private void TogglePasswordVisibility()
+	{
+		showPassword = !showPassword;
+		passwordInputType = showPassword ? InputType.Text : InputType.Password;
+		passwordIcon = showPassword ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff;
+	}
+
+	#region Validaciones
+
+	private IEnumerable<string> ValidarPrimerNombre(string nombre)
+	{
+		if (string.IsNullOrWhiteSpace(nombre))
+		{
+			yield return "El primer nombre es requerido";
+		}
+		else if (nombre.Length < 2)
+		{
+			yield return "El primer nombre debe tener al menos 2 caracteres";
+		}
+		else if (nombre.Length > 50)
+		{
+			yield return "El primer nombre no puede exceder 50 caracteres";
+		}
+		else if (!System.Text.RegularExpressions.Regex.IsMatch(nombre, @"^[a-zA-ZÀ-ÿ\s]+$"))
+		{
+			yield return "El primer nombre solo puede contener letras y espacios";
+		}
+	}
+
+	private IEnumerable<string> ValidarSegundoNombre(string nombre)
+	{
+		if (!string.IsNullOrEmpty(nombre))
+		{
+			if (nombre.Length > 50)
+			{
+				yield return "El segundo nombre no puede exceder 50 caracteres";
+			}
+			else if (!System.Text.RegularExpressions.Regex.IsMatch(nombre, @"^[a-zA-ZÀ-ÿ\s]+$"))
+			{
+				yield return "El segundo nombre solo puede contener letras y espacios";
+			}
+		}
+	}
+
+	private IEnumerable<string> ValidarPrimerApellido(string apellido)
+	{
+		if (string.IsNullOrWhiteSpace(apellido))
+		{
+			yield return "El primer apellido es requerido";
+		}
+		else if (apellido.Length < 2)
+		{
+			yield return "El primer apellido debe tener al menos 2 caracteres";
+		}
+		else if (apellido.Length > 50)
+		{
+			yield return "El primer apellido no puede exceder 50 caracteres";
+		}
+		else if (!System.Text.RegularExpressions.Regex.IsMatch(apellido, @"^[a-zA-ZÀ-ÿ\s]+$"))
+		{
+			yield return "El primer apellido solo puede contener letras y espacios";
+		}
+	}
+
+	private IEnumerable<string> ValidarSegundoApellido(string apellido)
+	{
+		if (!string.IsNullOrEmpty(apellido))
+		{
+			if (apellido.Length > 50)
+			{
+				yield return "El segundo apellido no puede exceder 50 caracteres";
+			}
+			else if (!System.Text.RegularExpressions.Regex.IsMatch(apellido, @"^[a-zA-ZÀ-ÿ\s]+$"))
+			{
+				yield return "El segundo apellido solo puede contener letras y espacios";
+			}
+		}
+	}
+
+	private IEnumerable<string> ValidarCorreo(string correo)
+	{
+		if (string.IsNullOrWhiteSpace(correo))
+		{
+			yield return "El correo es requerido";
+		}
+		else if (correo.Length > 100)
+		{
+			yield return "El correo no puede exceder 100 caracteres";
+		}
+		else if (!System.Text.RegularExpressions.Regex.IsMatch(correo, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+		{
+			yield return "Formato de correo inválido";
+		}
+	}
+
+	private IEnumerable<string> ValidarDpi(string dpi)
+	{
+		if (!string.IsNullOrEmpty(dpi))
+		{
+			if (!System.Text.RegularExpressions.Regex.IsMatch(dpi, @"^\d+$"))
+			{
+				yield return "El DPI solo puede contener números";
+			}
+			else if (dpi.Length != 13)
+			{
+				yield return "El DPI debe tener exactamente 13 dígitos";
+			}
+		}
+	}
+
+	private IEnumerable<string> ValidarNit(string nit)
+	{
+		if (!string.IsNullOrEmpty(nit))
+		{
+			if (!System.Text.RegularExpressions.Regex.IsMatch(nit, @"^\d+$"))
+			{
+				yield return "El NIT solo puede contener números";
+			}
+			else if (nit.Length < 7 || nit.Length > 11)
+			{
+				yield return "El NIT debe tener entre 7 y 11 dígitos";
+			}
+		}
+	}
+
+	private IEnumerable<string> ValidarContraseña(string contraseña)
+	{
+		if (string.IsNullOrWhiteSpace(contraseña))
+		{
+			yield return "La contraseña es requerida";
+		}
+		else if (contraseña.Length < 6)
+		{
+			yield return "La contraseña debe tener al menos 6 caracteres";
+		}
+		else if (contraseña.Length > 50)
+		{
+			yield return "La contraseña no puede exceder 50 caracteres";
+		}
+		else
+		{
+			bool tieneMayuscula = System.Text.RegularExpressions.Regex.IsMatch(contraseña, @"[A-Z]");
+			bool tieneMinuscula = System.Text.RegularExpressions.Regex.IsMatch(contraseña, @"[a-z]");
+			bool tieneNumero = System.Text.RegularExpressions.Regex.IsMatch(contraseña, @"\d");
+
+			if (!tieneMayuscula)
+			{
+				yield return "La contraseña debe contener al menos una letra mayúscula";
+			}
+			if (!tieneMinuscula)
+			{
+				yield return "La contraseña debe contener al menos una letra minúscula";
+			}
+			if (!tieneNumero)
+			{
+				yield return "La contraseña debe contener al menos un número";
+			}
+		}
+	}
+
+	private IEnumerable<string> ValidarConfirmarContraseña(string confirmar)
+	{
+		if (string.IsNullOrWhiteSpace(confirmar))
+		{
+			yield return "Confirme la contraseña";
+		}
+		else if (confirmar != usuario.Password)
+		{
+			yield return "Las contraseñas no coinciden";
+		}
+	}
+
+	#endregion
+}
