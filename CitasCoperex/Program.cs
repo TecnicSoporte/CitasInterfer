@@ -1,4 +1,4 @@
-using CitasCoperex.Hubs;
+﻿using CitasCoperex.Hubs;
 using CitasCoperex.Mapper;
 using CitasCoperex.Models;
 using CitasCoperex.Services.AnalisisEncuestaServices;
@@ -33,11 +33,15 @@ using Microsoft.EntityFrameworkCore;
 using MudBlazor.Services;
 using Radzen;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
-builder.Services.AddServerSideBlazor();
+builder.Services.AddServerSideBlazor()
+    .AddCircuitOptions(options =>
+    {
+        options.DetailedErrors = true; // Útil para desarrollo
+    });
+
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 
@@ -78,20 +82,42 @@ builder.Services.AddDbContextFactory<CitasCoperexContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("CitasCoperexCon")));
 
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<VendedorReadDto>());
-builder.Services.AddSignalR();
+
+// ⚠️ IMPORTANTE: Configurar SignalR con opciones para WebSockets
+builder.Services.AddSignalR(options =>
+{
+    options.EnableDetailedErrors = true; // Para debugging
+    options.KeepAliveInterval = TimeSpan.FromSeconds(15);
+    options.ClientTimeoutInterval = TimeSpan.FromSeconds(30);
+});
 
 var app = builder.Build();
 
-app.UseExceptionHandler("/Error");
-app.UseHsts();
+// Configuración para desarrollo vs producción
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// ⚠️ CRÍTICO: El orden correcto del middleware
 app.UseRouting();
+
+// ⚠️ WebSockets debe ir DESPUÉS de UseRouting pero ANTES de UseAuthentication
+app.UseWebSockets(new WebSocketOptions
+{
+    KeepAliveInterval = TimeSpan.FromSeconds(120)
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseWebSockets();
+
+// Mapeo de endpoints
 app.MapBlazorHub();
-app.MapFallbackToPage("/_Host");
 app.MapHub<DisponibilidadHub>("/disponibilidadHub");
+app.MapFallbackToPage("/_Host");
 
 app.Run();
