@@ -77,7 +77,7 @@
     private RenderFragment LoadingComponent(string message = "Cargando...") => __builder =>
     {
         <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column;">
-            <img src="/images/world-spinner.gif" alt="Cargando..." style="height: 120px; width: 120px;" />
+            <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
             <p style="margin-top: 20px; font-size: 18px; color: #666;">@message</p>
         </div>
     };

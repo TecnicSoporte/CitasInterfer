@@ -97,7 +97,7 @@
         @if (isLoading)
         {
             <div class="spinner-container">
-                <img src="/images/world-spinner.gif" alt="Cargando..." class="spinner-image" />
+                <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
             </div>
         }
         else if (paginatedResult == null || paginatedResult.Items == null || !paginatedResult.Items.Any())
