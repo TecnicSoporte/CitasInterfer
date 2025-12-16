@@ -1,4 +1,7 @@
-﻿using CitasCoperex.Models;
+﻿// Services/AnalisisEncuestaServices/SAnalisisEncuestaService.cs
+using CitasCoperex.Models;
+using CitasCoperex.Services.AnalisisEncuestaServices;
+using CitasCoperex.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace CitasCoperex.Services.AnalisisEncuestaServices

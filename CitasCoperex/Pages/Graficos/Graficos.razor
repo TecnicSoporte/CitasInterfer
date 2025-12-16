@@ -18,10 +18,17 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h3>Análisis de Resultados</h3>
+            <h3>
+                <MudIcon Icon="@Icons.Material.Filled.Analytics" />
+                Análisis de Resultados
+            </h3>
             @if (encuesta != null && !string.IsNullOrEmpty(encuesta.Titulo))
             {
                 <MudText Typo="Typo.h6" Color="Color.Secondary">@encuesta.Titulo</MudText>
+                @if (!string.IsNullOrEmpty(encuesta.Descripcion))
+                {
+                    <MudText Typo="Typo.body2" Class="mt-1">@encuesta.Descripcion</MudText>
+                }
             }
         </div>
         <MudButton Variant="MudBlazor.Variant.Filled"
@@ -35,38 +42,191 @@
     @if (isLoading)
     {
         <div class="text-center my-5">
-            <MudProgressCircular Indeterminate="true" Size="Size.Large" />
-            <MudText Class="mt-3">Cargando gráficos...</MudText>
+            <MudProgressCircular Indeterminate="true" Size="Size.Large" Color="Color.Primary" />
+            <MudText Class="mt-3" Typo="Typo.h6">Cargando gráficos...</MudText>
         </div>
     }
     else
     {
-        <!-- Gráficos de Escala por Pregunta -->
+        <!-- GRÁFICO 1: EDADES POR MUNICIPIO (PIE) -->
+        <MudPaper Elevation="3" Class="pa-4 mb-4">
+            <MudText Typo="Typo.h5" Class="mb-4">
+                <MudIcon Icon="@Icons.Material.Filled.PieChart" Color="Color.Primary" />
+                Distribución de Edades por Municipio
+            </MudText>
+            @if (datosPieEdadesMunicipio != null && datosPieEdadesMunicipio.Any())
+            {
+                <RadzenChart Style="height: 500px;">
+                    <RadzenPieSeries Data="@datosPieEdadesMunicipio"
+                                     CategoryProperty="Categoria"
+                                     ValueProperty="Valor"
+                                     Title="Visitantes">
+                        <RadzenSeriesDataLabels Visible="true" />
+                    </RadzenPieSeries>
+                    <RadzenLegend Position="LegendPosition.Right" />
+                </RadzenChart>
+
+                <!-- Tabla de datos -->
+                <MudTable Items="@datosPieEdadesMunicipio"
+                          Dense="true"
+                          Hover="true"
+                          Class="mt-4"
+                          Elevation="0">
+                    <HeaderContent>
+                        <MudTh>Rango de Edad</MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<DataItem, object>(x => x.Valor)">Cantidad</MudTableSortLabel></MudTh>
+                        <MudTh>Porcentaje</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="Rango">@context.Categoria</MudTd>
+                        <MudTd DataLabel="Cantidad">@context.Valor</MudTd>
+                        <MudTd DataLabel="Porcentaje">@CalcularPorcentaje(context.Valor, datosPieEdadesMunicipio.Sum(x => x.Valor))%</MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+            else
+            {
+                <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info">
+                    No hay datos disponibles para este gráfico.
+                </MudAlert>
+            }
+        </MudPaper>
+
+        <!-- GRÁFICO 2: EDADES POR GÉNERO (PIE) -->
+        <MudPaper Elevation="3" Class="pa-4 mb-4">
+            <MudText Typo="Typo.h5" Class="mb-4">
+                <MudIcon Icon="@Icons.Material.Filled.PieChart" Color="Color.Secondary" />
+                Distribución de Edades por Género
+            </MudText>
+            @if (datosPieEdadesGenero != null && datosPieEdadesGenero.Any())
+            {
+                <RadzenChart Style="height: 500px;">
+                    <RadzenPieSeries Data="@datosPieEdadesGenero"
+                                     CategoryProperty="Categoria"
+                                     ValueProperty="Valor"
+                                     Title="Visitantes">
+                        <RadzenSeriesDataLabels Visible="true" />
+                    </RadzenPieSeries>
+                    <RadzenLegend Position="LegendPosition.Right" />
+                </RadzenChart>
+
+                <!-- Tabla de datos -->
+                <MudTable Items="@datosPieEdadesGenero"
+                          Dense="true"
+                          Hover="true"
+                          Class="mt-4"
+                          Elevation="0">
+                    <HeaderContent>
+                        <MudTh>Rango de Edad</MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<DataItem, object>(x => x.Valor)">Cantidad</MudTableSortLabel></MudTh>
+                        <MudTh>Porcentaje</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="Rango">@context.Categoria</MudTd>
+                        <MudTd DataLabel="Cantidad">@context.Valor</MudTd>
+                        <MudTd DataLabel="Porcentaje">@CalcularPorcentaje(context.Valor, datosPieEdadesGenero.Sum(x => x.Valor))%</MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+            else
+            {
+                <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info">
+                    No hay datos disponibles para este gráfico.
+                </MudAlert>
+            }
+        </MudPaper>
+
+        <!-- GRÁFICO 3: VISITANTES POR MUNICIPIO (BARRAS) -->
+        <MudPaper Elevation="3" Class="pa-4 mb-4">
+            <MudText Typo="Typo.h5" Class="mb-4">
+                <MudIcon Icon="@Icons.Material.Filled.BarChart" Color="Color.Success" />
+                Visitantes por Municipio
+            </MudText>
+            @if (datosBarMunicipios != null && datosBarMunicipios.Any())
+            {
+                <RadzenChart Style="height: 500px;">
+                    <RadzenColumnSeries Data="@datosBarMunicipios"
+                                        CategoryProperty="Categoria"
+                                        ValueProperty="Valor"
+                                        Title="Visitantes"
+                                        Fill="#4CAF50">
+                        <RadzenSeriesDataLabels Visible="true" />
+                    </RadzenColumnSeries>
+                    <RadzenColumnOptions Radius="5" />
+                    <RadzenValueAxis>
+                        <RadzenGridLines Visible="true" />
+                        <RadzenAxisTitle Text="Cantidad de Visitantes" />
+                    </RadzenValueAxis>
+                    <RadzenCategoryAxis Padding="20">
+                        <RadzenAxisTitle Text="Municipio" />
+                    </RadzenCategoryAxis>
+                    <RadzenLegend Visible="false" />
+                </RadzenChart>
+
+                <!-- Tabla de datos -->
+                <MudTable Items="@datosBarMunicipios"
+                          Dense="true"
+                          Hover="true"
+                          Class="mt-4"
+                          Elevation="0">
+                    <HeaderContent>
+                        <MudTh>Municipio</MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<DataItem, object>(x => x.Valor)">Cantidad de Visitantes</MudTableSortLabel></MudTh>
+                        <MudTh>Porcentaje</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="Municipio">@context.Categoria</MudTd>
+                        <MudTd DataLabel="Cantidad">
+                            <MudChip T="string" Color="Color.Success" Size="Size.Small">@context.Valor</MudChip>
+                        </MudTd>
+                        <MudTd DataLabel="Porcentaje">@CalcularPorcentaje(context.Valor, datosBarMunicipios.Sum(x => x.Valor))%</MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+            else
+            {
+                <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info">
+                    No hay datos disponibles para este gráfico.
+                </MudAlert>
+            }
+        </MudPaper>
+
+        <!-- GRÁFICOS DE ESCALA POR PREGUNTA -->
         @if (preguntasEscala != null && preguntasEscala.Any())
         {
+            <MudDivider Class="my-4" />
             <MudPaper Elevation="3" Class="pa-4 mb-4">
                 <MudText Typo="Typo.h5" Class="mb-4">
-                    <MudIcon Icon="@Icons.Material.Filled.BarChart" /> Respuestas por Pregunta (Escala)
+                    <MudIcon Icon="@Icons.Material.Filled.QuestionAnswer" Color="Color.Info" />
+                    Respuestas por Pregunta (Escala Numérica)
                 </MudText>
 
                 <MudGrid>
                     @foreach (var pregunta in preguntasEscala)
                     {
                         <MudItem xs="12" md="6">
-                            <MudCard>
+                            <MudCard Elevation="2">
                                 <MudCardHeader>
                                     <CardHeaderContent>
-                                        <MudText Typo="Typo.subtitle1">@pregunta.TextoPregunta</MudText>
+                                        <MudText Typo="Typo.subtitle1">
+                                            <strong>@pregunta.TextoPregunta</strong>
+                                        </MudText>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Info" Class="mt-1">
+                                            Escala Numérica
+                                        </MudChip>
                                     </CardHeaderContent>
                                 </MudCardHeader>
                                 <MudCardContent>
-                                    @if (datosEscalaPorPregunta.ContainsKey(pregunta.IdPregunta))
+                                    @if (datosEscalaPorPregunta.ContainsKey(pregunta.IdPregunta) && datosEscalaPorPregunta[pregunta.IdPregunta].Any())
                                     {
+                                        var chartData = GetChartData(pregunta.IdPregunta);
+
                                         <RadzenChart Style="height: 300px;">
-                                            <RadzenColumnSeries Data="@GetChartData(pregunta.IdPregunta)"
+                                            <RadzenColumnSeries Data="@chartData"
                                                                 CategoryProperty="Categoria"
                                                                 ValueProperty="Valor"
-                                                                Title="Respuestas">
+                                                                Title="Respuestas"
+                                                                Fill="#2196F3">
                                                 <RadzenSeriesDataLabels Visible="true" />
                                             </RadzenColumnSeries>
                                             <RadzenColumnOptions Radius="5" />
@@ -78,10 +238,26 @@
                                                 <RadzenAxisTitle Text="Escala" />
                                             </RadzenCategoryAxis>
                                         </RadzenChart>
+
+                                        <!-- Estadísticas -->
+                                        <MudGrid Class="mt-3">
+                                            <MudItem xs="6">
+                                                <MudText Typo="Typo.body2">
+                                                    <strong>Total respuestas:</strong> @chartData.Sum(x => x.Valor)
+                                                </MudText>
+                                            </MudItem>
+                                            <MudItem xs="6">
+                                                <MudText Typo="Typo.body2">
+                                                    <strong>Promedio:</strong> @CalcularPromedio(chartData)
+                                                </MudText>
+                                            </MudItem>
+                                        </MudGrid>
                                     }
                                     else
                                     {
-                                        <MudAlert Severity="Severity.Info">No hay datos para esta pregunta.</MudAlert>
+                                        <MudAlert Severity="Severity.Info" Dense="true">
+                                            No hay respuestas para esta pregunta.
+                                        </MudAlert>
                                     }
                                 </MudCardContent>
                             </MudCard>
@@ -93,88 +269,72 @@
         else
         {
             <MudPaper Elevation="3" Class="pa-4 mb-4">
-                <MudAlert Severity="Severity.Info">
+                <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info">
                     No hay preguntas de tipo "Escala Numérica" en esta encuesta.
                 </MudAlert>
             </MudPaper>
         }
 
-        <!-- Gráfico de Edades por Municipio -->
+        <!-- Resumen General -->
         <MudPaper Elevation="3" Class="pa-4 mb-4">
-            <MudText Typo="Typo.h5" Class="mb-4">
-                <MudIcon Icon="@Icons.Material.Filled.PieChart" /> Distribución de Edades por Municipio
+            <MudText Typo="Typo.h5" Class="mb-3">
+                <MudIcon Icon="@Icons.Material.Filled.Assessment" />
+                Resumen General
             </MudText>
-            @if (datosPieEdadesMunicipio != null && datosPieEdadesMunicipio.Any())
-            {
-                <RadzenChart Style="height: 500px;">
-                    <RadzenPieSeries Data="@datosPieEdadesMunicipio"
-                                     CategoryProperty="Categoria"
-                                     ValueProperty="Valor"
-                                     Title="Edades">
-                        <RadzenSeriesDataLabels Visible="true" />
-                    </RadzenPieSeries>
-                    <RadzenLegend Position="LegendPosition.Right" />
-                </RadzenChart>
-            }
-            else
-            {
-                <MudAlert Severity="Severity.Info">No hay datos disponibles para este gráfico.</MudAlert>
-            }
-        </MudPaper>
-
-        <!-- Gráfico de Edades por Género -->
-        <MudPaper Elevation="3" Class="pa-4 mb-4">
-            <MudText Typo="Typo.h5" Class="mb-4">
-                <MudIcon Icon="@Icons.Material.Filled.PieChart" /> Distribución de Edades por Género
-            </MudText>
-            @if (datosPieEdadesGenero != null && datosPieEdadesGenero.Any())
-            {
-                <RadzenChart Style="height: 500px;">
-                    <RadzenPieSeries Data="@datosPieEdadesGenero"
-                                     CategoryProperty="Categoria"
-                                     ValueProperty="Valor"
-                                     Title="Edades">
-                        <RadzenSeriesDataLabels Visible="true" />
-                    </RadzenPieSeries>
-                    <RadzenLegend Position="LegendPosition.Right" />
-                </RadzenChart>
-            }
-            else
-            {
-                <MudAlert Severity="Severity.Info">No hay datos disponibles para este gráfico.</MudAlert>
-            }
-        </MudPaper>
-
-        <!-- Gráfico de Visitantes por Municipio -->
-        <MudPaper Elevation="3" Class="pa-4 mb-4">
-            <MudText Typo="Typo.h5" Class="mb-4">
-                <MudIcon Icon="@Icons.Material.Filled.BarChart" /> Visitantes por Municipio
-            </MudText>
-            @if (datosBarMunicipios != null && datosBarMunicipios.Any())
-            {
-                <RadzenChart Style="height: 500px;">
-                    <RadzenColumnSeries Data="@datosBarMunicipios"
-                                        CategoryProperty="Categoria"
-                                        ValueProperty="Valor"
-                                        Title="Visitantes"
-                                        Fill="#2196F3">
-                        <RadzenSeriesDataLabels Visible="true" />
-                    </RadzenColumnSeries>
-                    <RadzenColumnOptions Radius="5" />
-                    <RadzenValueAxis>
-                        <RadzenGridLines Visible="true" />
-                        <RadzenAxisTitle Text="Cantidad de Visitantes" />
-                    </RadzenValueAxis>
-                    <RadzenCategoryAxis>
-                        <RadzenAxisTitle Text="Municipio" />
-                    </RadzenCategoryAxis>
-                    <RadzenLegend Visible="false" />
-                </RadzenChart>
-            }
-            else
-            {
-                <MudAlert Severity="Severity.Info">No hay datos disponibles para este gráfico.</MudAlert>
-            }
+            <MudGrid>
+                <MudItem xs="12" md="3">
+                    <MudCard Elevation="0" Style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <MudCardContent Class="text-center">
+                            <MudIcon Icon="@Icons.Material.Filled.People" Size="Size.Large" Style="color: white;" />
+                            <MudText Typo="Typo.h4" Style="color: white;" Class="mt-2">
+                                @(datosPieEdadesMunicipio?.Sum(x => x.Valor) ?? 0)
+                            </MudText>
+                            <MudText Typo="Typo.body2" Style="color: white;">
+                                Total Visitantes
+                            </MudText>
+                        </MudCardContent>
+                    </MudCard>
+                </MudItem>
+                <MudItem xs="12" md="3">
+                    <MudCard Elevation="0" Style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <MudCardContent Class="text-center">
+                            <MudIcon Icon="@Icons.Material.Filled.LocationCity" Size="Size.Large" Style="color: white;" />
+                            <MudText Typo="Typo.h4" Style="color: white;" Class="mt-2">
+                                @(datosBarMunicipios?.Count ?? 0)
+                            </MudText>
+                            <MudText Typo="Typo.body2" Style="color: white;">
+                                Municipios Representados
+                            </MudText>
+                        </MudCardContent>
+                    </MudCard>
+                </MudItem>
+                <MudItem xs="12" md="3">
+                    <MudCard Elevation="0" Style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <MudCardContent Class="text-center">
+                            <MudIcon Icon="@Icons.Material.Filled.Wc" Size="Size.Large" Style="color: white;" />
+                            <MudText Typo="Typo.h4" Style="color: white;" Class="mt-2">
+                                @(datosPieEdadesGenero?.Count ?? 0)
+                            </MudText>
+                            <MudText Typo="Typo.body2" Style="color: white;">
+                                Rangos de Edad
+                            </MudText>
+                        </MudCardContent>
+                    </MudCard>
+                </MudItem>
+                <MudItem xs="12" md="3">
+                    <MudCard Elevation="0" Style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <MudCardContent Class="text-center">
+                            <MudIcon Icon="@Icons.Material.Filled.Quiz" Size="Size.Large" Style="color: white;" />
+                            <MudText Typo="Typo.h4" Style="color: white;" Class="mt-2">
+                                @(preguntasEscala?.Count ?? 0)
+                            </MudText>
+                            <MudText Typo="Typo.body2" Style="color: white;">
+                                Preguntas Analizadas
+                            </MudText>
+                        </MudCardContent>
+                    </MudCard>
+                </MudItem>
+            </MudGrid>
         </MudPaper>
     }
 
@@ -217,6 +377,7 @@
             if (encuesta == null)
             {
                 Snackbar.Add("No se encontró la encuesta", Severity.Error);
+                NavigationManager.NavigateTo("/");
                 return;
             }
 
@@ -224,6 +385,8 @@
             var todasPreguntas = await preguntaService.GetByEncuestaAsync(IdEncuesta);
             preguntasEscala = todasPreguntas
                 .Where(p => p.IdTipoPreguntaNavigation?.NombreTipoPregunta == "Escala Numérica")
+                .OrderBy(p => p.OrdenPregunta ?? int.MaxValue)
+                .ThenBy(p => p.IdPregunta)
                 .ToList();
 
             // Cargar datos de escala por pregunta
@@ -233,10 +396,12 @@
                 datosEscalaPorPregunta[pregunta.IdPregunta] = datos;
             }
 
-            // Cargar gráficos
+            // Cargar gráficos principales
             await LoadPieChartEdadesMunicipio();
             await LoadPieChartEdadesGenero();
             await LoadBarChartMunicipios();
+
+            Snackbar.Add("Datos cargados correctamente", Severity.Success);
         }
         catch (Exception ex)
         {
@@ -268,11 +433,11 @@
             var datos = await analisisService.GetEdadesPorMunicipioAsync(IdEncuesta);
 
             datosPieEdadesMunicipio = datos
-                .Select(rangoEdad => new DataItem
+                .SelectMany(rangoEdad => rangoEdad.Value.Select(municipio => new DataItem
                 {
-                    Categoria = $"{rangoEdad.Key} ({rangoEdad.Value.Sum(m => m.Value)})",
-                    Valor = rangoEdad.Value.Sum(m => m.Value)
-                })
+                    Categoria = $"{rangoEdad.Key} - {municipio.Key}",
+                    Valor = municipio.Value
+                }))
                 .Where(d => d.Valor > 0)
                 .OrderBy(x => GetOrdenRangoEdad(x.Categoria))
                 .ToList();
@@ -280,6 +445,7 @@
         catch (Exception ex)
         {
             Console.WriteLine($"Error en LoadPieChartEdadesMunicipio: {ex.Message}");
+            Snackbar.Add("Error al cargar distribución de edades por municipio", Severity.Warning);
             datosPieEdadesMunicipio = new List<DataItem>();
         }
     }
@@ -291,11 +457,11 @@
             var datos = await analisisService.GetEdadesPorGeneroAsync(IdEncuesta);
 
             datosPieEdadesGenero = datos
-                .Select(rangoEdad => new DataItem
+                .SelectMany(rangoEdad => rangoEdad.Value.Select(genero => new DataItem
                 {
-                    Categoria = $"{rangoEdad.Key} ({rangoEdad.Value.Sum(g => g.Value)})",
-                    Valor = rangoEdad.Value.Sum(g => g.Value)
-                })
+                    Categoria = $"{rangoEdad.Key} - {genero.Key}",
+                    Valor = genero.Value
+                }))
                 .Where(d => d.Valor > 0)
                 .OrderBy(x => GetOrdenRangoEdad(x.Categoria))
                 .ToList();
@@ -303,6 +469,7 @@
         catch (Exception ex)
         {
             Console.WriteLine($"Error en LoadPieChartEdadesGenero: {ex.Message}");
+            Snackbar.Add("Error al cargar distribución de edades por género", Severity.Warning);
             datosPieEdadesGenero = new List<DataItem>();
         }
     }
@@ -316,11 +483,13 @@
             datosBarMunicipios = datos
                 .Select(d => new DataItem { Categoria = d.Key, Valor = d.Value })
                 .OrderByDescending(d => d.Valor)
+                .Take(15) // Top 15 municipios
                 .ToList();
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error en LoadBarChartMunicipios: {ex.Message}");
+            Snackbar.Add("Error al cargar visitantes por municipio", Severity.Warning);
             datosBarMunicipios = new List<DataItem>();
         }
     }
@@ -339,6 +508,34 @@
             var r when r.Contains("Longevos") => 8,
             _ => 9
         };
+    }
+
+    private string CalcularPorcentaje(int valor, int total)
+    {
+        if (total == 0) return "0.00";
+        return ((valor * 100.0) / total).ToString("F2");
+    }
+
+    private string CalcularPromedio(List<DataItem> datos)
+    {
+        if (datos == null || !datos.Any()) return "0.00";
+
+        double suma = 0;
+        int totalRespuestas = 0;
+
+        foreach (var item in datos)
+        {
+            // Extraer el número de escala (ejemplo: "Escala 3" -> 3)
+            var escalaStr = item.Categoria.Replace("Escala ", "");
+            if (int.TryParse(escalaStr, out int escala))
+            {
+                suma += escala * item.Valor;
+                totalRespuestas += item.Valor;
+            }
+        }
+
+        if (totalRespuestas == 0) return "0.00";
+        return (suma / totalRespuestas).ToString("F2");
     }
 
     private void Regresar()

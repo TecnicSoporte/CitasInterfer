@@ -89,8 +89,7 @@
 
             <MudDivider Class="mb-4" />
 
-            <EditForm Model="respuestaEncuesta" OnValidSubmit="HandleSubmit">
-                <DataAnnotationsValidator />
+            <MudForm @ref="form" Model="respuestaEncuesta">
 
                 <!-- Datos del Encuestado -->
                 <MudText Typo="Typo.h5" Class="mb-3">Datos Personales</MudText>
@@ -102,7 +101,8 @@
                                    Value="@respuestaEncuesta.IdTipoDocuementoIdentificacion"
                                    ValueChanged="@((int? valor) => OnTipoIdentificacionChanged(valor))"
                                    Variant="Variant.Outlined"
-                                   Required="true">
+                                   Required="true"
+                                   RequiredError="El tipo de identificación es obligatorio">
                             <MudSelectItem T="int?" Value="null">Seleccione...</MudSelectItem>
                             @foreach (var tipo in tiposIdentificacion)
                             {
@@ -119,6 +119,7 @@
                                       ValueChanged="@((string valor) => OnNumeroIdentificacionChanged(valor))"
                                       Variant="Variant.Outlined"
                                       Required="true"
+                                      RequiredError="El número de identificación es obligatorio"
                                       MaxLength="13"
                                       Counter="13"
                                       Immediate="true"
@@ -137,7 +138,8 @@
                                          Variant="Variant.Outlined"
                                          Min="1"
                                          Max="120"
-                                         Required="true" />
+                                         Required="true"
+                                         RequiredError="La edad es obligatoria" />
                     </MudItem>
 
                     <MudItem xs="12" md="4">
@@ -145,7 +147,8 @@
                                    Label="Género"
                                    @bind-Value="respuestaEncuesta.IdGenero"
                                    Variant="Variant.Outlined"
-                                   Required="true">
+                                   Required="true"
+                                   RequiredError="El género es obligatorio">
                             <MudSelectItem T="int?" Value="null">Seleccione...</MudSelectItem>
                             @foreach (var genero in generos)
                             {
@@ -160,7 +163,9 @@
                         <MudSelect T="int?"
                                    Label="Municipio"
                                    @bind-Value="respuestaEncuesta.IdMunicipio"
-                                   Variant="Variant.Outlined">
+                                   Variant="Variant.Outlined"
+                                   Required="true"
+                                   RequiredError="El municipio es obligatorio">
                             <MudSelectItem T="int?" Value="null">Seleccione...</MudSelectItem>
                             @foreach (var mun in municipios)
                             {
@@ -233,7 +238,7 @@
                         Cancelar
                     </MudButton>
 
-                    <MudButton ButtonType="ButtonType.Submit"
+                    <MudButton OnClick="ValidarYEnviar"
                                Variant="Variant.Filled"
                                Color="Color.Success"
                                StartIcon="@Icons.Material.Filled.Send"
@@ -251,7 +256,7 @@
                     </MudButton>
                 </div>
 
-            </EditForm>
+            </MudForm>
         </MudPaper>
     }
 
@@ -259,6 +264,9 @@
 
 @code {
     [Parameter] public int? IdEncuesta { get; set; }
+
+    // Referencia al formulario
+    private MudForm form;
 
     // Estado
     private bool encuestaSeleccionada = false;
@@ -705,16 +713,45 @@
         respuestasFechas.Clear();
     }
 
+    private async Task ValidarYEnviar()
+    {
+        errorMessage = "";
+
+        // Validar el formulario primero
+        await form.Validate();
+
+        if (!form.IsValid)
+        {
+            errorMessage = "Por favor complete todos los campos obligatorios de datos personales.";
+            Snackbar.Add(errorMessage, Severity.Warning);
+            return;
+        }
+
+        // Si el formulario es válido, proceder con el envío
+        await HandleSubmit();
+    }
+
     private async Task HandleSubmit()
     {
         errorMessage = "";
 
+        // Validación adicional de datos personales
         if (!respuestaEncuesta.IdTipoDocuementoIdentificacion.HasValue ||
             string.IsNullOrWhiteSpace(respuestaEncuesta.NumeroIdentificacion) ||
             !respuestaEncuesta.EdadActual.HasValue ||
-            !respuestaEncuesta.IdGenero.HasValue)
+            !respuestaEncuesta.IdGenero.HasValue ||
+            !respuestaEncuesta.IdMunicipio.HasValue)
         {
             errorMessage = "Por favor complete todos los campos requeridos de datos personales.";
+            Snackbar.Add(errorMessage, Severity.Warning);
+            return;
+        }
+
+        // Validar que el número de identificación no tenga errores
+        if (!string.IsNullOrEmpty(errorIdentificacion))
+        {
+            errorMessage = "Por favor corrija los errores en el número de identificación.";
+            Snackbar.Add(errorMessage, Severity.Warning);
             return;
         }
 
@@ -740,6 +777,7 @@
             return;
         }
 
+        // Validar preguntas
         foreach (var pregunta in preguntas.Where(p => !preguntasOcultas.Contains(p.IdPregunta)))
         {
             var tipoPregunta = pregunta.IdTipoPreguntaNavigation?.NombreTipoPregunta;
@@ -747,26 +785,31 @@
             if (tipoPregunta == "Texto Abierto" && string.IsNullOrWhiteSpace(respuestasTexto[pregunta.IdPregunta]))
             {
                 errorMessage = $"Por favor responda la pregunta: {pregunta.TextoPregunta}";
+                Snackbar.Add(errorMessage, Severity.Warning);
                 return;
             }
             else if ((tipoPregunta == "Opción Única" || tipoPregunta == "Sí/No") && !respuestasOpcion[pregunta.IdPregunta].HasValue)
             {
                 errorMessage = $"Por favor seleccione una opción para: {pregunta.TextoPregunta}";
+                Snackbar.Add(errorMessage, Severity.Warning);
                 return;
             }
             else if (tipoPregunta == "Opción Múltiple" && !respuestasMultiples[pregunta.IdPregunta].Any(x => x.Value))
             {
                 errorMessage = $"Por favor seleccione al menos una opción para: {pregunta.TextoPregunta}";
+                Snackbar.Add(errorMessage, Severity.Warning);
                 return;
             }
             else if (tipoPregunta == "Escala Numérica" && !respuestasNumericas[pregunta.IdPregunta].HasValue)
             {
                 errorMessage = $"Por favor califique: {pregunta.TextoPregunta}";
+                Snackbar.Add(errorMessage, Severity.Warning);
                 return;
             }
             else if (tipoPregunta == "Fecha" && !respuestasFechas[pregunta.IdPregunta].HasValue)
             {
                 errorMessage = $"Por favor seleccione una fecha para: {pregunta.TextoPregunta}";
+                Snackbar.Add(errorMessage, Severity.Warning);
                 return;
             }
         }
